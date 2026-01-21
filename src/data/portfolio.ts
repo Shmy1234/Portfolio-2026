@@ -48,7 +48,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/sahilregonda/",
   github: "https://github.com/Shmy1234",
   tagline: "Building digital experiences with code & creativity",
-  intro: "I'm Sahil, upcoming ML Engineer and Software Engineer",
+  intro: "I'm Sahil, and I have over a year of programming experience working with various online, brick-and-mortar, and non-profit companies in Python, Java, JavaScript/TypeScript, and more.",
   skillCategories: [
     {
       category: "Web Development",

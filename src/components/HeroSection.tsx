@@ -50,7 +50,6 @@ export function HeroSection() {
                     transition={{ delay: 0.6 }}
                     className="font-body text-foreground/70 text-sm leading-relaxed max-w-xl"
                   >
-                    I'm Sahil, and I have over a year of programming experience working with various online, brick-and-mortar, and non-profit companies in Python, Java, JavaScript/TypeScript, and more.
                   </motion.p>
                 </div>
               </div>
