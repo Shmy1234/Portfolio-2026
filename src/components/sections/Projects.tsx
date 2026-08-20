@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { earlierProjects, projects } from "@/data/portfolio";
-import { eggForText } from "@/lib/easter-eggs";
+import { eggForProject, eggForText } from "@/lib/easter-eggs";
 import { Hotspot } from "@/components/eggs/Hotspot";
 import { Reveal } from "@/components/motion/Reveal";
 import { DemoPanel } from "@/components/demo/DemoPanel";
@@ -60,10 +60,12 @@ export function Projects() {
                     <h3 className="rule-label mb-5">
                       <span>The result</span>
                     </h3>
-                    <Hotspot eggId="refusal">
-                      <p className="leading-relaxed text-foreground">
-                        <RichText>{project.result}</RichText>
-                      </p>
+                    <Hotspot
+                      as="p"
+                      eggId={eggForProject(project.id)}
+                      className="leading-relaxed text-foreground"
+                    >
+                      <RichText>{project.result}</RichText>
                     </Hotspot>
                     {project.note && <MarginNote>{project.note}</MarginNote>}
                   </Reveal>
@@ -75,28 +77,22 @@ export function Projects() {
                       <span>What I built</span>
                     </h3>
                     <ul className="space-y-5">
-                      {project.build.map((item) => {
-                        const eggId = eggForText(item);
-                        const line = (
+                      {project.build.map((item) => (
+                        <Hotspot
+                          as="li"
+                          key={item}
+                          eggId={eggForText(item)}
+                          className="flex gap-5"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-3 h-px w-6 shrink-0 bg-border"
+                          />
                           <p className="leading-relaxed text-dim">
                             <RichText>{item}</RichText>
                           </p>
-                        );
-
-                        return (
-                          <li key={item} className="flex gap-5">
-                            <span
-                              aria-hidden="true"
-                              className="mt-3 h-px w-6 shrink-0 bg-border"
-                            />
-                            {eggId ? (
-                              <Hotspot eggId={eggId}>{line}</Hotspot>
-                            ) : (
-                              line
-                            )}
-                          </li>
-                        );
-                      })}
+                        </Hotspot>
+                      ))}
                     </ul>
                   </Reveal>
                 </div>

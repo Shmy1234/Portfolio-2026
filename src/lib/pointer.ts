@@ -46,37 +46,58 @@ export function toWorld(
   return { wx: x - width / 2, wy: height / 2 - y };
 }
 
-let listening = false;
+let subscribers = 0;
+let detach: (() => void) | null = null;
 
+/**
+ * Reference counted, because both the cursor and the field start tracking.
+ * A plain boolean guard hands the second caller a no-op cleanup and lets the
+ * first caller's unmount kill tracking for everyone.
+ */
 export function startPointerTracking(): () => void {
-  if (typeof window === "undefined" || listening) return () => {};
-  listening = true;
+  if (typeof window === "undefined") return () => {};
 
-  const onMove = (event: PointerEvent) => {
-    pointer.x = event.clientX;
-    pointer.y = event.clientY;
-    const { wx, wy } = toWorld(
-      event.clientX,
-      event.clientY,
-      window.innerWidth,
-      window.innerHeight,
-    );
-    pointer.wx = wx;
-    pointer.wy = wy;
-    pointer.active = true;
-  };
+  subscribers += 1;
 
-  const onLeave = () => {
-    pointer.active = false;
-  };
+  if (!detach) {
+    const onMove = (event: PointerEvent) => {
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      const { wx, wy } = toWorld(
+        event.clientX,
+        event.clientY,
+        window.innerWidth,
+        window.innerHeight,
+      );
+      pointer.wx = wx;
+      pointer.wy = wy;
+      pointer.active = true;
+    };
 
-  window.addEventListener("pointermove", onMove, { passive: true });
-  document.addEventListener("pointerleave", onLeave);
+    const onLeave = () => {
+      pointer.active = false;
+    };
 
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerleave", onLeave);
+
+    detach = () => {
+      window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerleave", onLeave);
+    };
+  }
+
+  let released = false;
   return () => {
-    listening = false;
-    window.removeEventListener("pointermove", onMove);
-    document.removeEventListener("pointerleave", onLeave);
+    if (released) return;
+    released = true;
+    subscribers -= 1;
+    if (subscribers <= 0) {
+      subscribers = 0;
+      detach?.();
+      detach = null;
+      pointer.active = false;
+    }
   };
 }
 

@@ -1,27 +1,43 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { ElementType, ReactNode } from "react";
 import { hideEgg, showEgg } from "@/lib/egg-bus";
 import { setFlare } from "@/lib/pointer";
 
 /**
- * Wraps a bit of content and arms it with an easter egg.
+ * Arms an element with an easter egg.
  *
- * Focus fires the same reveal as hover so the jokes are reachable by
- * keyboard. Nothing here gates the content itself — the wrapper is display:
- * contents, so it does not touch layout.
+ * It renders *as* the element rather than wrapping one, because a wrapper
+ * span between `<dl><div>` and `<dd>` is invalid HTML and severs the
+ * term/description association that screen readers rely on. Pass `as` to get
+ * the right tag for the context.
+ *
+ * `eggId` is optional so callers can render the same element armed or not
+ * without branching on the markup.
  */
 export function Hotspot({
   eggId,
+  as,
+  className,
   children,
+  ...rest
 }: {
-  eggId: string;
+  eggId?: string;
+  as?: ElementType;
+  className?: string;
   children: ReactNode;
+  /** Forwarded to the rendered element, e.g. `href` on an anchor. */
+  [key: string]: unknown;
 }) {
-  const reveal = () => {
-    showEgg(eggId);
-    setFlare(1);
-  };
+  const Tag = as ?? "span";
+
+  if (!eggId) {
+    return (
+      <Tag className={className} {...rest}>
+        {children}
+      </Tag>
+    );
+  }
 
   const clear = () => {
     hideEgg();
@@ -29,14 +45,25 @@ export function Hotspot({
   };
 
   return (
-    <span
-      className="contents"
-      onPointerEnter={reveal}
+    <Tag
+      className={className}
+      data-egg={eggId}
+      {...rest}
+      onPointerEnter={() => {
+        showEgg(eggId);
+        setFlare(1);
+      }}
       onPointerLeave={clear}
-      onFocus={reveal}
+      // Keyboard reveal only fires where the child is actually focusable
+      // (links, buttons). Non-focusable copy simply never triggers, which is
+      // fine: the jokes are decoration and the page reads without them.
+      onFocus={(event: React.FocusEvent<HTMLElement>) => {
+        showEgg(eggId, event.currentTarget.getBoundingClientRect());
+        setFlare(1);
+      }}
       onBlur={clear}
     >
       {children}
-    </span>
+    </Tag>
   );
 }

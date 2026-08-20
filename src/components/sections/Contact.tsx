@@ -26,9 +26,11 @@ export function Contact() {
 
         <Reveal className="mt-20 block">
           <ul className="border-t border-border">
-            {LINKS.map((link) => {
-              const row = (
-                <a
+            {LINKS.map((link) => (
+              <li key={link.label}>
+                <Hotspot
+                  as="a"
+                  eggId={link.eggId}
                   href={link.href}
                   target={link.href.startsWith("http") ? "_blank" : undefined}
                   rel="noopener noreferrer"
@@ -41,19 +43,9 @@ export function Contact() {
                     {link.value}
                     <ArrowUpRight className="h-5 w-5 shrink-0 text-dimmer transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-foreground" />
                   </span>
-                </a>
-              );
-
-              return (
-                <li key={link.label}>
-                  {link.eggId ? (
-                    <Hotspot eggId={link.eggId}>{row}</Hotspot>
-                  ) : (
-                    row
-                  )}
-                </li>
-              );
-            })}
+                </Hotspot>
+              </li>
+            ))}
           </ul>
         </Reveal>
 

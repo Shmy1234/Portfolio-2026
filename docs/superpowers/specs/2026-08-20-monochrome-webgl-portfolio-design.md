@@ -1,7 +1,7 @@
 # Monochrome WebGL Portfolio — Design
 
 **Date:** 2026-08-20
-**Status:** awaiting review
+**Status:** implemented
 **Supersedes:** the terminal design (`terminal-rebuild` branch, current `HEAD`)
 
 ## Context
@@ -182,3 +182,47 @@ Shader and canvas behaviour is verified by hand in a browser; unit-testing WebGL
 - **three.js cost** is real and accepted. If Lighthouse performance lands below ~70 on mobile the Field should not mount below the `hover: hover` breakpoint at all.
 - **Memes age.** The AI-slop jokes are current in 2026 and will date. They live in one data file for exactly that reason.
 - **A monochrome site lives or dies on typography and spacing.** With no color to lean on, the type scale and rhythm have to carry the whole thing.
+
+
+---
+
+## Deviations from this spec, as built
+
+Recorded here rather than quietly absorbed.
+
+1. **Easter eggs are desktop-only.** The spec promised tap-to-reveal on touch.
+   Built, that meant tapping body copy to summon a joke, which fights scrolling
+   and fires by accident. Constraint 3 already required the site to be complete
+   without a single egg firing, so touch simply gets no eggs. Nothing is lost
+   but decoration.
+
+2. **The field is lazy-mounted**, which the spec did not call for. `three` is
+   ~150 KB gzipped and the field already refuses to run without WebGL and a
+   fine pointer, so there was no reason to ship a 3D engine to a phone.
+   `next/dynamic` behind the capability check took first load from 364 KB to
+   154 KB.
+
+3. **No `IntersectionObserver` pause on the canvas.** The spec asked for one.
+   The canvas is `fixed inset-0`, so it is never off-screen, and browsers
+   already stop `requestAnimationFrame` on a hidden tab. The observer would
+   have been dead code.
+
+4. **The demo panel lays out its full transcript from the start** and fades
+   lines in, rather than appending them. Appending grew the panel ~190 px
+   mid-play, which moved every `ScrollTrigger` below it and fired those
+   reveals against stale positions. A side effect is that the transcript is
+   now server-rendered, so it reads without JavaScript.
+
+5. **`Hotspot` renders *as* its element** rather than wrapping one. A wrapper
+   `<span>` between `<dl><div>` and `<dd>` is invalid HTML and breaks the
+   term/description association for screen readers.
+
+## Verified
+
+`next build` clean, `eslint` clean, 34 tests green. Checked by hand in a
+browser: cursor light tracks and flares, every egg fires with its own caption,
+Lenis scroll and `ScrollTrigger` reveals fire, both demo panels play and hold a
+stable 577 px height throughout, light and dark both read, mobile at 390 px has
+navigation and no horizontal overflow. All page content is present in the
+server-rendered HTML with no hidden inline styles, so nothing is gated behind
+JavaScript, animation, or hover.

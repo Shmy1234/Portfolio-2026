@@ -1,13 +1,17 @@
 /**
  * Hotspots and the caption layer talk through here.
  *
- * A module-level emitter rather than context, so `<Hotspot>` can be dropped
- * inside server-rendered sections without turning them into client
- * components wholesale.
+ * A module-level emitter rather than context, so hotspots can be dropped into
+ * server-rendered sections without turning them into client components.
  */
 
 export interface EggSignal {
   id: string | null;
+  /**
+   * Set when the reveal came from keyboard focus. The caption anchors to the
+   * element instead of the cursor, which may be nowhere near it.
+   */
+  rect?: DOMRect;
 }
 
 type Listener = (signal: EggSignal) => void;
@@ -19,8 +23,8 @@ export function onEgg(listener: Listener): () => void {
   return () => listeners.delete(listener);
 }
 
-export function showEgg(id: string) {
-  listeners.forEach((l) => l({ id }));
+export function showEgg(id: string, rect?: DOMRect) {
+  listeners.forEach((l) => l({ id, rect }));
 }
 
 export function hideEgg() {

@@ -82,3 +82,13 @@ const METRIC_EGGS: Record<string, string> = {
 export function eggForMetric(value: string): string | undefined {
   return METRIC_EGGS[value];
 }
+
+/** The joke that belongs to a specific project's result. */
+const PROJECT_EGGS: Record<string, string> = {
+  "sec-copilot": "refusal",
+  accessigo: "uncertain-door",
+};
+
+export function eggForProject(id: string): string | undefined {
+  return PROJECT_EGGS[id];
+}

@@ -7,56 +7,86 @@ import { pointer } from "@/lib/pointer";
 import { getEgg } from "@/lib/easter-eggs";
 import { hasHover } from "@/lib/motion";
 
+interface Shown {
+  caption: string;
+  /** Present when the reveal came from keyboard focus. */
+  anchor?: { x: number; y: number };
+}
+
 /**
- * Prints the hovered hotspot's caption next to the cursor.
+ * Prints the hovered hotspot's caption beside the cursor.
  *
  * Never interactive and never in the accessibility tree: the captions are a
- * reward for poking around, not information anyone needs. Everything the
- * captions joke about is already readable in the page itself.
+ * reward for poking around, not information anyone needs. Everything they
+ * joke about is already readable in the page itself.
  */
 export function EggLayer() {
   const boxRef = useRef<HTMLDivElement>(null);
-  const [caption, setCaption] = useState<string | null>(null);
+  const [shown, setShown] = useState<Shown | null>(null);
   const [pointerDevice, setPointerDevice] = useState(false);
+
+  // Kept separately from `shown` so the box still has text to display while
+  // it fades out; clearing both at once made the fade a no-op.
+  const [visible, setVisible] = useState<Shown | null>(null);
 
   useEffect(() => setPointerDevice(hasHover()), []);
 
   useEffect(() => {
-    return onEgg(({ id }) => {
-      setCaption(id ? (getEgg(id)?.caption ?? null) : null);
+    return onEgg(({ id, rect }) => {
+      if (!id) return setShown(null);
+      const egg = getEgg(id);
+      if (!egg) return setShown(null);
+      setShown({
+        caption: egg.caption,
+        anchor: rect
+          ? { x: rect.left, y: rect.bottom + 10 }
+          : undefined,
+      });
     });
   }, []);
 
-  // Follow the cursor on the same rAF as everything else.
+  useEffect(() => {
+    if (shown) setVisible(shown);
+  }, [shown]);
+
+  // Follow the cursor, unless a focus reveal pinned us to an element.
   useEffect(() => {
     if (!pointerDevice) return;
-
     const node = boxRef.current;
     if (!node) return;
 
     const xTo = gsap.quickTo(node, "x", { duration: 0.35, ease: "power3" });
     const yTo = gsap.quickTo(node, "y", { duration: 0.35, ease: "power3" });
 
-    let frame = 0;
-    const tick = () => {
-      xTo(pointer.x + 20);
-      yTo(pointer.y + 22);
+    let frame = requestAnimationFrame(function tick() {
+      const anchor = shown?.anchor;
+      if (anchor) {
+        xTo(anchor.x);
+        yTo(anchor.y);
+      } else if (pointer.active) {
+        xTo(pointer.x + 20);
+        yTo(pointer.y + 22);
+      }
       frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
+    });
 
     return () => cancelAnimationFrame(frame);
-  }, [pointerDevice]);
+  }, [pointerDevice, shown]);
 
   useEffect(() => {
     const node = boxRef.current;
     if (!node) return;
+
     gsap.to(node, {
-      autoAlpha: caption ? 1 : 0,
+      autoAlpha: shown ? 1 : 0,
       duration: 0.22,
       ease: "power2.out",
+      // Hold the text until the fade finishes, then drop it.
+      onComplete: () => {
+        if (!shown) setVisible(null);
+      },
     });
-  }, [caption]);
+  }, [shown]);
 
   if (!pointerDevice) return null;
 
@@ -68,7 +98,7 @@ export function EggLayer() {
     >
       {/* Always the inverse of the page, so it reads in either theme. */}
       <span className="inline-block bg-foreground px-2.5 py-1.5 font-mono text-xs leading-snug text-background">
-        {caption}
+        {visible?.caption}
       </span>
     </div>
   );

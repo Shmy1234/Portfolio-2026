@@ -2,10 +2,12 @@ import { describe, expect, it } from "vitest";
 import {
   easterEggs,
   eggForMetric,
+  eggForProject,
   eggForText,
   eggIds,
   getEgg,
 } from "./easter-eggs";
+import { projects } from "@/data/portfolio";
 
 describe("easter egg registry", () => {
   it("has no duplicate ids", () => {
@@ -87,6 +89,55 @@ describe("eggForMetric", () => {
   it("only returns ids that exist in the registry", () => {
     for (const value of ["222", "14,382", "5.96e-08"]) {
       expect(getEgg(eggForMetric(value)!)).toBeDefined();
+    }
+  });
+});
+
+describe("eggForProject", () => {
+  it("gives each project its own joke", () => {
+    expect(eggForProject("sec-copilot")).toBe("refusal");
+    expect(eggForProject("accessigo")).toBe("uncertain-door");
+  });
+
+  it("covers every project, with no two sharing a joke", () => {
+    const ids = projects.map((p) => eggForProject(p.id));
+    expect(ids.every(Boolean)).toBe(true);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("only returns ids that exist in the registry", () => {
+    for (const project of projects) {
+      expect(getEgg(eggForProject(project.id)!)).toBeDefined();
+    }
+  });
+});
+
+describe("registry coverage", () => {
+  it("leaves no egg defined but unreachable", () => {
+    // An egg nobody can trigger is dead copy. Every id must be produced by
+    // one of the matchers or wired to a fixed hotspot.
+    const reachable = new Set<string>([
+      ...projects.map((p) => eggForProject(p.id)!),
+      "claim-estimated",
+      "gpa",
+      "resume",
+      "tests-222",
+      "lines-changed",
+      "drift",
+    ]);
+
+    for (const egg of easterEggs) {
+      const viaText = eggIds.includes(egg.id) && reachable.has(egg.id);
+      const viaMatcher = [
+        "doordash",
+        "langgraph",
+        "rls",
+        "timezone",
+        "csv",
+        "bash",
+        "migration-035",
+      ].includes(egg.id);
+      expect(viaText || viaMatcher).toBe(true);
     }
   });
 });

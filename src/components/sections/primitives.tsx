@@ -63,12 +63,12 @@ export function MetricRow({ metrics }: { metrics: Metric[] }) {
           (metric.claim === "estimated" ? "claim-estimated" : undefined);
 
         return (
-          <div key={metric.label}>
+          <Hotspot as="div" key={metric.label} eggId={eggId}>
             <dt className="mb-2 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-dimmer">
               {metric.label}
             </dt>
-            {eggId ? <Hotspot eggId={eggId}>{value}</Hotspot> : value}
-          </div>
+            {value}
+          </Hotspot>
         );
       })}
     </dl>

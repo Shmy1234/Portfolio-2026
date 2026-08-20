@@ -45,14 +45,12 @@ export function About() {
                   <dd className="text-foreground">{value}</dd>
                 </div>
               ))}
-              <div className="flex flex-wrap gap-x-6">
+              <Hotspot as="div" eggId="gpa" className="flex flex-wrap gap-x-6">
                 <dt className="w-28 shrink-0 text-dimmer">GPA</dt>
-                <Hotspot eggId="gpa">
-                  <dd className="text-foreground">
-                    {profile.gpa} / 4.00 · {profile.honours}
-                  </dd>
-                </Hotspot>
-              </div>
+                <dd className="text-foreground">
+                  {profile.gpa} / 4.00 · {profile.honours}
+                </dd>
+              </Hotspot>
             </dl>
 
             <ul className="mt-14 space-y-2 border-t border-border pt-8">

@@ -59,24 +59,22 @@ export function Work() {
                 </Reveal>
 
                 <ul className="mt-10 space-y-5">
-                  {experience.contributions.map((item) => {
-                    const eggId = eggForText(item);
-                    const line = (
+                  {experience.contributions.map((item) => (
+                    <Hotspot
+                      as="li"
+                      key={item}
+                      eggId={eggForText(item)}
+                      className="flex gap-5"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-3 h-px w-6 shrink-0 bg-border"
+                      />
                       <p className="max-w-2xl leading-relaxed text-dim">
                         <RichText>{item}</RichText>
                       </p>
-                    );
-
-                    return (
-                      <li key={item} className="flex gap-5">
-                        <span
-                          aria-hidden="true"
-                          className="mt-3 h-px w-6 shrink-0 bg-border"
-                        />
-                        {eggId ? <Hotspot eggId={eggId}>{line}</Hotspot> : line}
-                      </li>
-                    );
-                  })}
+                    </Hotspot>
+                  ))}
                 </ul>
 
                 <div className="mt-10">
