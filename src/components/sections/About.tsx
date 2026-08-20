@@ -1,90 +1,97 @@
-import Image from "next/image";
+"use client";
+
 import { awards, profile, skills } from "@/data/portfolio";
-import profileImage from "@/assets/profile.png";
-import { Hotspot } from "@/components/eggs/Hotspot";
 import { Reveal } from "@/components/motion/Reveal";
-import { SectionHeader } from "./primitives";
+import { setActiveCluster } from "@/lib/field-state";
+import { SectionLabel } from "./primitives";
 
 export function About() {
   return (
-    <section id="about" className="scroll-mt-nav border-t border-border py-28">
+    <section id="about" className="scroll-mt-nav py-28">
       <div className="container">
-        <SectionHeader index="03" title="About" />
+        <SectionLabel index="05">Toolkit</SectionLabel>
 
-        <div className="grid gap-16 lg:grid-cols-[1.15fr_1fr] lg:gap-24">
-          <Reveal>
-            <div className="mb-10 flex items-center gap-5">
-              <Image
-                src={profileImage}
-                alt=""
-                width={64}
-                height={64}
-                className="h-16 w-16 grayscale"
-                placeholder="blur"
-              />
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-dimmer">
-                {profile.name}
-                <br />
-                {profile.location}
+        <div className="grid gap-16 lg:grid-cols-[1fr_1.3fr]">
+          <div
+            onMouseEnter={() => setActiveCluster("identity")}
+            onMouseLeave={() => setActiveCluster(null)}
+          >
+            <Reveal>
+              <p className="font-display text-2xl italic leading-snug text-foreground">
+                {profile.tagline}
               </p>
-            </div>
+              <p className="mt-6 text-sm leading-relaxed text-dim">
+                {profile.intro}
+              </p>
+            </Reveal>
 
-            <p className="max-w-xl font-display text-3xl leading-tight text-foreground">
-              {profile.intro}
-            </p>
+            <Reveal delay={0.1}>
+              <dl className="mt-10 space-y-4 border-t border-border pt-8">
+                <Fact label="Programme">{profile.degree}</Fact>
+                <Fact label="Institution">{profile.university}</Fact>
+                <Fact label="GPA">
+                  {profile.gpa} · {profile.honours}
+                </Fact>
+                <Fact label="Graduating">{profile.graduation}</Fact>
+                <Fact label="Based">
+                  {profile.location} · {profile.citizenship}
+                </Fact>
+                <Fact label="Seeking">{profile.seeking}</Fact>
+              </dl>
+            </Reveal>
 
-            <dl className="mt-14 space-y-4 font-mono text-sm">
-              {[
-                ["Education", `${profile.degree}, ${profile.university}`],
-                ["Graduating", profile.graduation],
-                ["Citizenship", profile.citizenship],
-                ["Looking for", profile.seeking],
-              ].map(([label, value]) => (
-                <div key={label} className="flex flex-wrap gap-x-6">
-                  <dt className="w-28 shrink-0 text-dimmer">{label}</dt>
-                  <dd className="text-foreground">{value}</dd>
-                </div>
-              ))}
-              <Hotspot as="div" eggId="gpa" className="flex flex-wrap gap-x-6">
-                <dt className="w-28 shrink-0 text-dimmer">GPA</dt>
-                <dd className="text-foreground">
-                  {profile.gpa} / 4.00 · {profile.honours}
-                </dd>
-              </Hotspot>
-            </dl>
+            <Reveal delay={0.15}>
+              <h3 className="mt-12 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-dimmer">
+                Awards
+              </h3>
+              <ul className="mt-5 space-y-4">
+                {awards.map((award) => (
+                  <li key={award.title}>
+                    <p className="text-sm text-foreground">{award.title}</p>
+                    <p className="mt-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-dimmer">
+                      {award.issuer}
+                      {award.detail && ` · ${award.detail}`}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
 
-            <ul className="mt-14 space-y-2 border-t border-border pt-8">
-              {awards.map((award) => (
-                <li key={award.title} className="text-sm text-dim">
-                  <span className="text-foreground">{award.title}</span>
-                  {" · "}
-                  {award.issuer}
-                  {award.detail && `, ${award.detail}`}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <div className="space-y-10">
-              {skills.map((group) => (
-                <div key={group.category}>
-                  <h3 className="rule-label mb-4">
-                    <span>{group.category}</span>
-                  </h3>
-                  <ul className="flex flex-wrap gap-x-4 gap-y-2">
+          <div
+            onMouseEnter={() => setActiveCluster("toolkit")}
+            onMouseLeave={() => setActiveCluster(null)}
+          >
+            <dl className="space-y-10">
+              {skills.map((group, i) => (
+                <Reveal key={group.category} delay={i * 0.05}>
+                  <dt className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-dimmer">
+                    {group.category}
+                  </dt>
+                  <dd className="mt-4 flex flex-wrap gap-x-5 gap-y-3 border-t border-border pt-4">
                     {group.items.map((item) => (
-                      <li key={item} className="font-mono text-sm text-dim">
+                      <span key={item} className="text-sm text-dim">
                         {item}
-                      </li>
+                      </span>
                     ))}
-                  </ul>
-                </div>
+                  </dd>
+                </Reveal>
               ))}
-            </div>
-          </Reveal>
+            </dl>
+          </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function Fact({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex gap-6">
+      <dt className="w-28 shrink-0 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-dimmer">
+        {label}
+      </dt>
+      <dd className="text-sm text-dim">{children}</dd>
+    </div>
   );
 }

@@ -1,150 +1,180 @@
-import { ArrowUpRight } from "lucide-react";
+"use client";
+
 import { earlierProjects, projects } from "@/data/portfolio";
-import { eggForProject, eggForText } from "@/lib/easter-eggs";
-import { Hotspot } from "@/components/eggs/Hotspot";
 import { Reveal } from "@/components/motion/Reveal";
 import { DemoPanel } from "@/components/demo/DemoPanel";
-import {
-  MarginNote,
-  MetricRow,
-  RichText,
-  SectionHeader,
-  StackChips,
-} from "./primitives";
+import { setActiveCluster } from "@/lib/field-state";
+import { MetricGrid, Note, SectionLabel, StackList } from "./primitives";
 
 /**
- * The two flagship projects, at full case-study length.
+ * The two flagship projects, each with its recorded run.
  *
- * Each one carries an inline panel that replays a recorded run, so the work
- * gets demonstrated rather than only described. Section ids double as the
- * anchors linked from the header.
+ * The demo panels are replays, not live calls, and they say so in their first
+ * line. A page whose argument is "don't claim more than your evidence
+ * supports" cannot quietly stage a fake backend to look impressive.
  */
 export function Projects() {
   return (
-    <section id="projects" className="scroll-mt-nav border-t border-border py-28">
+    <section id="projects" className="scroll-mt-nav py-28">
       <div className="container">
-        <SectionHeader
-          index="02"
-          title="Projects"
-          lede="Two systems owned end to end — model, retrieval, API, clients and tests."
-        />
+        <SectionLabel index="04">Projects</SectionLabel>
 
-        <div className="space-y-40">
+        <div className="space-y-36">
           {projects.map((project) => (
-            <article key={project.id} id={project.id} className="scroll-mt-nav">
+            <article
+              key={project.id}
+              id={project.id}
+              className="scroll-mt-nav"
+              onMouseEnter={() => setActiveCluster(project.id)}
+              onMouseLeave={() => setActiveCluster(null)}
+            >
               <Reveal>
-                <h2 className="font-display text-display-md text-foreground">
-                  {project.title}
-                </h2>
-                <p className="mt-5 max-w-2xl text-xl leading-snug text-dim">
-                  {project.tagline}
-                </p>
+                <header className="border-b border-border pb-6">
+                  <h3 className="font-display text-4xl leading-none text-foreground sm:text-5xl">
+                    {project.title}
+                  </h3>
+                  <p className="mt-4 max-w-2xl font-display text-xl italic leading-snug text-dim">
+                    {project.tagline}
+                  </p>
+                </header>
               </Reveal>
 
-              <Reveal className="mt-14 block">
-                <MetricRow metrics={project.metrics} />
-              </Reveal>
-
-              <div className="mt-16 grid gap-16 lg:grid-cols-2">
+              <div className="mt-10 grid gap-12 lg:grid-cols-[1.15fr_1fr]">
                 <div>
-                  <Reveal>
-                    <h3 className="rule-label mb-5">
-                      <span>The problem</span>
-                    </h3>
-                    <p className="leading-relaxed text-dim">
-                      <RichText>{project.problem}</RichText>
+                  <Reveal delay={0.05}>
+                    <p className="text-base leading-relaxed text-dim">
+                      {project.problem}
                     </p>
                   </Reveal>
 
-                  <Reveal className="mt-12 block">
-                    <h3 className="rule-label mb-5">
-                      <span>The result</span>
-                    </h3>
-                    <Hotspot
-                      as="p"
-                      eggId={eggForProject(project.id)}
-                      className="leading-relaxed text-foreground"
-                    >
-                      <RichText>{project.result}</RichText>
-                    </Hotspot>
-                    {project.note && <MarginNote>{project.note}</MarginNote>}
-                  </Reveal>
-                </div>
-
-                <div>
-                  <Reveal>
-                    <h3 className="rule-label mb-5">
-                      <span>What I built</span>
-                    </h3>
-                    <ul className="space-y-5">
-                      {project.build.map((item) => (
-                        <Hotspot
-                          as="li"
-                          key={item}
-                          eggId={eggForText(item)}
-                          className="flex gap-5"
+                  <Reveal delay={0.1}>
+                    <h4 className="mt-10 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-dimmer">
+                      How it was built
+                    </h4>
+                    <ul className="mt-5 space-y-4">
+                      {project.build.map((step) => (
+                        <li
+                          key={step}
+                          className="flex gap-4 text-sm leading-relaxed text-dim"
                         >
-                          <span
-                            aria-hidden="true"
-                            className="mt-3 h-px w-6 shrink-0 bg-border"
-                          />
-                          <p className="leading-relaxed text-dim">
-                            <RichText>{item}</RichText>
-                          </p>
-                        </Hotspot>
+                          <span aria-hidden="true" className="mt-2 h-px w-4 shrink-0 bg-border" />
+                          <span>{step}</span>
+                        </li>
                       ))}
                     </ul>
                   </Reveal>
+
+                  <Reveal delay={0.15}>
+                    <h4 className="mt-10 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-dimmer">
+                      Result
+                    </h4>
+                    <p className="mt-4 text-base leading-relaxed text-foreground">
+                      {project.result}
+                    </p>
+                  </Reveal>
+                </div>
+
+                <div className="space-y-10">
+                  <Reveal delay={0.15}>
+                    <MetricGrid metrics={project.metrics} />
+                  </Reveal>
+
+                  <Reveal delay={0.2}>
+                    <StackList stack={project.stack} />
+                  </Reveal>
+
+                  {(project.github || project.liveUrl) && (
+                    <Reveal delay={0.22}>
+                      <ul className="flex gap-6">
+                        {project.github && (
+                          <li>
+                            <a
+                              href={project.github}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="link-underline font-mono text-[0.72rem] uppercase tracking-[0.16em] text-foreground"
+                            >
+                              Source ↗
+                            </a>
+                          </li>
+                        )}
+                        {project.liveUrl && (
+                          <li>
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="link-underline font-mono text-[0.72rem] uppercase tracking-[0.16em] text-foreground"
+                            >
+                              Live ↗
+                            </a>
+                          </li>
+                        )}
+                      </ul>
+                    </Reveal>
+                  )}
+
+                  {project.note && (
+                    <Reveal delay={0.25}>
+                      <Note>{project.note}</Note>
+                    </Reveal>
+                  )}
                 </div>
               </div>
 
-              <Reveal className="mt-16 block">
-                <DemoPanel slug={project.id} />
+              <Reveal delay={0.1}>
+                <div className="mt-14">
+                  <DemoPanel slug={project.id} />
+                </div>
               </Reveal>
-
-              <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
-                <StackChips stack={project.stack} />
-                {project.github && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-underline inline-flex items-center gap-1.5 font-mono text-sm text-foreground"
-                  >
-                    source
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                )}
-              </div>
             </article>
           ))}
         </div>
 
-        {/* Earlier, smaller things. Present, not competing for attention. */}
-        <div className="mt-40 border-t border-border pt-12">
-          <div className="rule-label mb-8">
-            <span>also</span>
-            <span>Earlier</span>
-          </div>
+        <div id="earlier" className="scroll-mt-nav mt-36">
+          <Reveal>
+            <h3 className="rule-label mb-8">
+              <span>Earlier</span>
+            </h3>
+          </Reveal>
+
           <ul className="grid gap-10 sm:grid-cols-2">
-            {earlierProjects.map((game) => (
-              <li key={game.id}>
-                <h3 className="font-display text-2xl text-foreground">
-                  {game.title}
-                </h3>
-                <p className="mt-3 leading-relaxed text-dim">{game.blurb}</p>
-                <div className="mt-5 flex flex-wrap items-center gap-6">
-                  <StackChips stack={game.stack} />
-                  <a
-                    href={game.liveUrl ?? game.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-underline font-mono text-xs text-foreground"
-                  >
-                    {game.liveUrl ? "play it" : "source"}
-                  </a>
+            {earlierProjects.map((project, i) => (
+              <Reveal as="li" key={project.id} delay={i * 0.05}>
+                <h4 className="font-display text-2xl text-foreground">
+                  {project.title}
+                </h4>
+                <p className="mt-3 text-sm leading-relaxed text-dim">
+                  {project.blurb}
+                </p>
+                <div className="mt-4">
+                  <StackList stack={project.stack} />
                 </div>
-              </li>
+                <ul className="mt-4 flex gap-6">
+                  <li>
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="link-underline font-mono text-[0.7rem] uppercase tracking-[0.16em] text-foreground"
+                    >
+                      Source ↗
+                    </a>
+                  </li>
+                  {project.liveUrl && (
+                    <li>
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="link-underline font-mono text-[0.7rem] uppercase tracking-[0.16em] text-foreground"
+                      >
+                        Play ↗
+                      </a>
+                    </li>
+                  )}
+                </ul>
+              </Reveal>
             ))}
           </ul>
         </div>

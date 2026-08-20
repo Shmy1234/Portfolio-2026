@@ -1,84 +1,101 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { experiences } from "@/data/portfolio";
-import { eggForText } from "@/lib/easter-eggs";
-import { Hotspot } from "@/components/eggs/Hotspot";
 import { Reveal } from "@/components/motion/Reveal";
-import {
-  MarginNote,
-  MetricRow,
-  RichText,
-  SectionHeader,
-  StackChips,
-} from "./primitives";
+import { field, setActiveCluster, subscribe } from "@/lib/field-state";
+import { MetricGrid, Note, SectionLabel, StackList } from "./primitives";
 
 /**
- * Experience, newest first.
+ * The four roles, as case studies.
  *
- * A sticky meta rail holds the company while its contributions scroll past.
- * Each entry leads with the problem it existed to solve, because a list of
- * things you did reads as a chore list without one.
+ * Each one carries the id of its cluster in the field, so hovering a case
+ * study lifts the matching region of the corpus and arriving at that region
+ * marks the case study as current. The page and the space agree about where
+ * you are.
  */
 export function Work() {
+  const [active, setActive] = useState<string | null>(null);
+
+  useEffect(() => {
+    const sync = () => setActive(field.activeCluster);
+    sync();
+    return subscribe(sync);
+  }, []);
+
   return (
-    <section id="work" className="scroll-mt-nav border-t border-border py-28">
+    <section id="work" className="scroll-mt-nav py-28">
       <div className="container">
-        <SectionHeader
-          index="01"
-          title="Work"
-          lede="Four roles across AI tooling, multi-tenant SaaS, product QA and operations automation."
-        />
+        <SectionLabel index="03">Work</SectionLabel>
 
         <div className="space-y-32">
           {experiences.map((experience) => (
             <article
               key={experience.id}
               id={experience.id}
-              className="scroll-mt-nav grid gap-10 lg:grid-cols-[minmax(0,16rem)_1fr] lg:gap-16"
+              className="scroll-mt-nav"
+              onMouseEnter={() => setActiveCluster(experience.id)}
+              onMouseLeave={() => setActiveCluster(null)}
             >
-              <Reveal className="lg:sticky lg:top-28 lg:self-start">
-                <h2 className="font-display text-4xl leading-none text-foreground">
-                  {experience.company}
-                </h2>
-                <p className="mt-3 text-sm text-dim">{experience.role}</p>
-                <p className="mt-4 font-mono text-xs uppercase tracking-[0.14em] text-dimmer">
-                  {experience.period}
-                  <br />
-                  {experience.location}
-                </p>
-                {experience.note && <MarginNote>{experience.note}</MarginNote>}
+              <Reveal>
+                <header className="flex flex-col gap-2 border-b border-border pb-6 lg:flex-row lg:items-baseline lg:justify-between">
+                  <div>
+                    <h3 className="font-display text-4xl leading-none text-foreground sm:text-5xl">
+                      {experience.company}
+                    </h3>
+                    <p className="mt-3 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-dim">
+                      {experience.role} · {experience.location}
+                    </p>
+                  </div>
+                  <p className="font-mono text-[0.72rem] uppercase tracking-[0.16em] text-dimmer">
+                    {experience.period}
+                    {active === experience.id && (
+                      <span className="ml-3 text-foreground">· in view</span>
+                    )}
+                  </p>
+                </header>
               </Reveal>
 
-              <div>
-                <Reveal>
-                  <p className="max-w-2xl text-xl leading-relaxed text-foreground">
-                    <RichText>{experience.problem}</RichText>
-                  </p>
-                </Reveal>
+              <div className="mt-10 grid gap-12 lg:grid-cols-[1.15fr_1fr]">
+                <div>
+                  <Reveal delay={0.05}>
+                    <p className="text-base leading-relaxed text-dim">
+                      {experience.problem}
+                    </p>
+                  </Reveal>
 
-                <Reveal className="mt-10 block">
-                  <MetricRow metrics={experience.metrics} />
-                </Reveal>
+                  <Reveal delay={0.1}>
+                    <h4 className="mt-10 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-dimmer">
+                      What I did
+                    </h4>
+                    <ul className="mt-5 space-y-4">
+                      {experience.contributions.map((contribution) => (
+                        <li
+                          key={contribution}
+                          className="flex gap-4 text-sm leading-relaxed text-dim"
+                        >
+                          <span aria-hidden="true" className="mt-2 h-px w-4 shrink-0 bg-border" />
+                          <span>{contribution}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </Reveal>
+                </div>
 
-                <ul className="mt-10 space-y-5">
-                  {experience.contributions.map((item) => (
-                    <Hotspot
-                      as="li"
-                      key={item}
-                      eggId={eggForText(item)}
-                      className="flex gap-5"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="mt-3 h-px w-6 shrink-0 bg-border"
-                      />
-                      <p className="max-w-2xl leading-relaxed text-dim">
-                        <RichText>{item}</RichText>
-                      </p>
-                    </Hotspot>
-                  ))}
-                </ul>
+                <div className="space-y-10">
+                  <Reveal delay={0.15}>
+                    <MetricGrid metrics={experience.metrics} />
+                  </Reveal>
 
-                <div className="mt-10">
-                  <StackChips stack={experience.stack} />
+                  <Reveal delay={0.2}>
+                    <StackList stack={experience.stack} />
+                  </Reveal>
+
+                  {experience.note && (
+                    <Reveal delay={0.25}>
+                      <Note>{experience.note}</Note>
+                    </Reveal>
+                  )}
                 </div>
               </div>
             </article>

@@ -3,67 +3,88 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { profile } from "@/data/portfolio";
+import { field, setProvenOnly, subscribe } from "@/lib/field-state";
 
-const NAV = [
-  { label: "Work", href: "#work" },
-  { label: "Projects", href: "#projects" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+const LINKS = [
+  { href: "#ask", label: "Ask" },
+  { href: "#work", label: "Work" },
+  { href: "#projects", label: "Projects" },
+  { href: "#about", label: "Toolkit" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export function SiteHeader() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
-
-  useEffect(() => setMounted(true), []);
+  const [mounted, setMounted] = useState(false);
+  const [proven, setProven] = useState(false);
+  const [live, setLive] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    setMounted(true);
+    const sync = () => {
+      setProven(field.provenOnly);
+      setLive(field.live);
+    };
+    sync();
+    return subscribe(sync);
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-20 transition-colors duration-500 ${
-        scrolled ? "border-b border-border bg-background/85 backdrop-blur-md" : ""
-      }`}
-    >
-      <div className="container flex h-20 items-center justify-between gap-6">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background/70 backdrop-blur-md">
+      <div className="container flex h-16 items-center justify-between gap-6">
         <a
           href="#top"
-          className="hidden font-display text-xl text-foreground sm:block"
+          className="font-mono text-[0.72rem] uppercase tracking-[0.18em] text-foreground"
         >
           {profile.name}
         </a>
 
-        <nav className="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-end sm:gap-8">
-          <ul className="flex items-center gap-4 sm:gap-8">
-            {NAV.map((item) => (
-              <li key={item.href}>
+        <nav aria-label="Sections" className="hidden md:block">
+          <ul className="flex gap-7">
+            {LINKS.map((link) => (
+              <li key={link.href}>
                 <a
-                  href={item.href}
-                  className="link-underline font-mono text-[0.65rem] uppercase tracking-[0.14em] text-dim hover:text-foreground sm:text-xs sm:tracking-[0.16em]"
+                  href={link.href}
+                  className="link-underline font-mono text-[0.7rem] uppercase tracking-[0.16em] text-dim hover:text-foreground"
                 >
-                  {item.label}
+                  {link.label}
                 </a>
               </li>
             ))}
           </ul>
-
-          <button
-            type="button"
-            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-            className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-dim hover:text-foreground sm:text-xs sm:tracking-[0.16em]"
-            aria-label="Toggle light and dark"
-          >
-            {/* Rendered only after mount: the server cannot know the theme,
-                and guessing produces a hydration mismatch. */}
-            {mounted ? (resolvedTheme === "dark" ? "Light" : "Dark") : " "}
-          </button>
         </nav>
+
+        <div className="flex items-center gap-5">
+          {/*
+            The one control that changes what the page asserts rather than how
+            it looks. With it on, only measured claims render — and in the
+            field behind, most of the sky goes dark.
+          */}
+          {live && (
+            <button
+              type="button"
+              onClick={() => setProvenOnly(!proven)}
+              aria-pressed={proven}
+              className={`font-mono text-[0.68rem] uppercase tracking-[0.14em] transition-colors ${
+                proven ? "text-foreground" : "text-dimmer hover:text-dim"
+              }`}
+              title="Dim every claim that isn't independently verifiable"
+            >
+              {proven ? "◼ proven only" : "◻ proven only"}
+            </button>
+          )}
+
+          {mounted && (
+            <button
+              type="button"
+              onClick={() => setTheme(resolvedTheme === "light" ? "dark" : "light")}
+              aria-label={`Switch to ${resolvedTheme === "light" ? "dark" : "light"} theme`}
+              className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-dimmer hover:text-foreground"
+            >
+              {resolvedTheme === "light" ? "dark" : "light"}
+            </button>
+          )}
+        </div>
       </div>
     </header>
   );

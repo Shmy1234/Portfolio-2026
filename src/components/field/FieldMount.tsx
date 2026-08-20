@@ -2,26 +2,29 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import { hasHover, supportsWebGL } from "@/lib/motion";
+import { supportsWebGL } from "@/lib/motion";
 
 /**
- * Keeps three.js out of the initial bundle.
+ * The gate in front of the canvas.
  *
- * The field is decoration and already refuses to mount without WebGL and a
- * real pointer, so there is no reason for a phone to download a 3D engine to
- * read a portfolio. The chunk is fetched only once we know it will be used.
+ * Three.js is a large dependency and the page must be readable without it, so
+ * the field is imported only after the browser proves it can render one. A
+ * machine without WebGL never downloads the bundle, and `document.documentElement`
+ * keeps the `no-field` class that makes the DOM hero visible instead.
  */
 const Field = dynamic(() => import("./Field").then((m) => m.Field), {
   ssr: false,
 });
 
 export function FieldMount() {
-  const [eligible, setEligible] = useState(false);
+  const [capable, setCapable] = useState<boolean | null>(null);
 
   useEffect(() => {
-    setEligible(supportsWebGL() && hasHover());
+    const ok = supportsWebGL();
+    setCapable(ok);
+    document.documentElement.classList.toggle("no-field", !ok);
   }, []);
 
-  if (!eligible) return null;
+  if (!capable) return null;
   return <Field />;
 }

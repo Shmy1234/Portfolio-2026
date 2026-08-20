@@ -1,57 +1,61 @@
 "use client";
 
-import { useRef, type ElementType, type ReactNode } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
 /**
- * Fades and lifts its children as they enter the viewport.
+ * Fades a block up as it enters the viewport, once.
  *
- * Under reduced motion the element is simply visible from the start — the
- * content is never conditional on the animation having run.
+ * An IntersectionObserver rather than a scroll library: the field already owns
+ * every frame this page has to spare, and a reveal that costs nothing until it
+ * fires is the right trade. Under reduced motion the content is simply there.
  */
 export function Reveal({
   children,
-  as: Tag = "div",
   delay = 0,
-  immediate = false,
-  className,
+  className = "",
+  as: Tag = "div",
 }: {
   children: ReactNode;
-  as?: ElementType;
+  /** Seconds. Stagger siblings by hand rather than by index maths. */
   delay?: number;
-  /** Animate on mount instead of on scroll, for content above the fold. */
-  immediate?: boolean;
   className?: string;
+  as?: "div" | "li" | "section" | "p";
 }) {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLElement | null>(null);
+  const [shown, setShown] = useState(false);
 
-  useGSAP(
-    () => {
-      if (prefersReducedMotion()) return;
+  useEffect(() => {
+    if (prefersReducedMotion()) {
+      setShown(true);
+      return;
+    }
 
-      gsap.from(ref.current, {
-        opacity: 0,
-        y: 28,
-        duration: 0.9,
-        delay,
-        ease: "power3.out",
-        // Above-the-fold content would otherwise sit invisible waiting for a
-        // scroll trigger that never fires.
-        scrollTrigger: immediate
-          ? undefined
-          : { trigger: ref.current, start: "top 88%", once: true },
-      });
-    },
-    { scope: ref, dependencies: [immediate, delay] },
-  );
+    const node = ref.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setShown(true);
+        // Once shown, stop watching — nothing re-hides on the way back up.
+        observer.disconnect();
+      },
+      // Fires a little before the block reaches the fold, so the motion has
+      // finished by the time it is properly in view.
+      { rootMargin: "0px 0px -12% 0px", threshold: 0.05 },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <Tag ref={ref} className={className}>
+    <Tag
+      ref={ref as never}
+      className={`${className} ${shown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"} transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:translate-y-0 motion-reduce:opacity-100`}
+      style={{ transitionDelay: `${delay}s` }}
+    >
       {children}
     </Tag>
   );

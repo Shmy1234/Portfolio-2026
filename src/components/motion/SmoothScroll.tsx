@@ -1,61 +1,74 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
-import { ReactLenis, type LenisRef } from "lenis/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, type ReactNode } from "react";
+import Lenis from "lenis";
 import { prefersReducedMotion } from "@/lib/motion";
-
-gsap.registerPlugin(ScrollTrigger);
+import { setScroll } from "@/lib/scroll";
 
 /**
- * Lenis driven by the GSAP ticker rather than its own rAF.
+ * Smooth scrolling, and the single source of scroll progress.
  *
- * Two independent animation loops drift apart, which shows up as
- * ScrollTrigger firing a frame late. `autoRaf: false` plus `gsap.ticker.add`
- * is the documented pairing and keeps everything on one clock.
+ * The camera rig reads `scroll.progress` every frame, so this has to publish
+ * it whether or not Lenis is running. Under reduced motion Lenis is skipped
+ * entirely and a plain listener keeps the field in sync — the page still
+ * works, it just scrolls the way the operating system intended.
  */
 export function SmoothScroll({ children }: { children: ReactNode }) {
-  const lenisRef = useRef<LenisRef>(null);
-
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    const limit = () =>
+      document.documentElement.scrollHeight - window.innerHeight;
 
-    // Captured now: by cleanup time the ref may point somewhere else.
-    const lenis = lenisRef.current?.lenis;
-    if (!lenis) return;
+    if (prefersReducedMotion()) {
+      let last = window.scrollY;
+      const onScroll = () => {
+        const y = window.scrollY;
+        setScroll(y, limit(), y - last);
+        last = y;
+      };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      return () => window.removeEventListener("scroll", onScroll);
+    }
 
-    const update = (time: number) => lenis.raf(time * 1000);
+    const lenis = new Lenis({
+      // Long and heavy. The camera is travelling a corridor, and a snappy
+      // scroll makes that read as a jump cut rather than as flight.
+      duration: 1.35,
+      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      touchMultiplier: 1.6,
+    });
 
-    gsap.ticker.add(update);
-    gsap.ticker.lagSmoothing(0);
+    lenis.on("scroll", ({ scroll: y, velocity }: { scroll: number; velocity: number }) => {
+      setScroll(y, limit(), velocity);
+    });
 
-    const onScroll = () => ScrollTrigger.update();
-    lenis.on("scroll", onScroll);
+    let frame = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      frame = requestAnimationFrame(raf);
+    };
+    frame = requestAnimationFrame(raf);
 
-    // Web fonts swap in after first paint and reflow the page. Trigger
-    // positions computed before that are wrong, sometimes by hundreds of
-    // pixels, which shows up as reveals firing late or not at all.
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    // Anchor links have to go through Lenis, or the browser's native jump
+    // fights the smooth scroll and the camera lands somewhere else.
+    const onClick = (event: MouseEvent) => {
+      const anchor = (event.target as HTMLElement)?.closest?.("a[href^='#']");
+      const href = anchor?.getAttribute("href");
+      if (!href || href === "#") return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      event.preventDefault();
+      lenis.scrollTo(target as HTMLElement, { offset: -96 });
+    };
+
+    document.addEventListener("click", onClick);
 
     return () => {
-      gsap.ticker.remove(update);
-      lenis.off("scroll", onScroll);
+      cancelAnimationFrame(frame);
+      document.removeEventListener("click", onClick);
+      lenis.destroy();
     };
   }, []);
 
-  // Reduced motion gets ordinary native scrolling, not a slower smooth one.
-  if (typeof window !== "undefined" && prefersReducedMotion()) {
-    return <>{children}</>;
-  }
-
-  return (
-    <ReactLenis
-      root
-      options={{ autoRaf: false, duration: 1.1, smoothWheel: true }}
-      ref={lenisRef}
-    >
-      {children}
-    </ReactLenis>
-  );
+  return <>{children}</>;
 }

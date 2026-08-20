@@ -1,85 +1,111 @@
-import type { ReactNode } from "react";
-import type { ClaimLevel, Metric } from "@/data/portfolio";
-import { eggForMetric } from "@/lib/easter-eggs";
-import { Hotspot } from "@/components/eggs/Hotspot";
+"use client";
+
+import { useEffect, useState, type ReactNode } from "react";
+import type { Metric } from "@/data/portfolio";
+import { isProven, marker } from "@/lib/confidence";
+import { field, subscribe } from "@/lib/field-state";
+
+/** Tracks the header's "proven only" control. */
+function useProvenOnly(): boolean {
+  const [proven, setProven] = useState(false);
+  useEffect(() => {
+    const sync = () => setProven(field.provenOnly);
+    sync();
+    return subscribe(sync);
+  }, []);
+  return proven;
+}
+
+/** Numbered section rule. Keeps every section's opening identical. */
+export function SectionLabel({ index, children }: { index: string; children: ReactNode }) {
+  return (
+    <h2 className="rule-label mb-10">
+      <span>{index}</span>
+      <span>{children}</span>
+    </h2>
+  );
+}
 
 /**
- * Shared section furniture. Everything here is server-rendered; only the
- * easter-egg wrappers cross into the client.
+ * A measured value and its label.
+ *
+ * The claim marker is not decoration. An estimate that renders identically to
+ * a measurement is a small lie told at scale, so `estimated` and `team` carry
+ * a visible tag and `verified` — the only one that needs no qualification —
+ * carries none.
  */
-
-export function SectionHeader({
-  index,
-  title,
-  lede,
+export function MetricValue({
+  metric,
+  dimmed = false,
 }: {
-  index: string;
-  title: string;
-  lede?: string;
+  metric: Metric;
+  dimmed?: boolean;
 }) {
+  const tag = marker(metric.claim);
   return (
-    <header className="mb-16">
-      <div className="rule-label mb-6">
-        <span>{index}</span>
-        <span>{title}</span>
-      </div>
-      {lede && (
-        <p className="max-w-2xl font-display text-display-sm text-foreground">
-          {lede}
+    <div
+      className={`transition-opacity duration-500 ${dimmed ? "opacity-25" : "opacity-100"}`}
+    >
+      <dt className="font-mono text-[0.66rem] uppercase tracking-[0.14em] text-dimmer">
+        {metric.label}
+      </dt>
+      <dd
+        className={`mt-1 font-display text-3xl leading-none text-foreground claim-${metric.claim}`}
+        title={
+          tag
+            ? metric.claim === "team"
+              ? "A real outcome that other people also caused"
+              : "An honest approximation, never audited"
+            : "Measured, with an artifact behind it"
+        }
+      >
+        {metric.value}
+      </dd>
+    </div>
+  );
+}
+
+/**
+ * Metrics, honouring the header's "proven only" control.
+ *
+ * The field dims its unverified points when that is on; the page has to agree,
+ * or the control is only a lighting effect. Unverified claims are dimmed
+ * rather than removed — the honest statement is "this is not measured", not a
+ * quietly shorter list that looks like a stronger record.
+ */
+export function MetricGrid({ metrics }: { metrics: Metric[] }) {
+  const provenOnly = useProvenOnly();
+  const hidden = provenOnly ? metrics.filter((m) => !isProven(m.claim)).length : 0;
+
+  return (
+    <div>
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-3 lg:grid-cols-4">
+        {metrics.map((metric) => (
+          <MetricValue
+            key={metric.label}
+            metric={metric}
+            dimmed={provenOnly && !isProven(metric.claim)}
+          />
+        ))}
+      </dl>
+
+      {hidden > 0 && (
+        <p className="mt-5 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-dimmer">
+          {hidden} of {metrics.length} dimmed — not independently verifiable
         </p>
       )}
-    </header>
+    </div>
   );
 }
 
-const claimClass: Record<ClaimLevel, string> = {
-  verified: "",
-  estimated: "claim-estimated",
-  team: "claim-team",
-};
-
-/**
- * Metrics render their claim level rather than hiding it. An estimate that
- * looks like a measurement is the kind of thing that gets caught in an
- * interview.
- */
-export function MetricRow({ metrics }: { metrics: Metric[] }) {
-  if (metrics.length === 0) return null;
-
-  return (
-    <dl className="grid grid-cols-2 gap-x-8 gap-y-7 border-y border-border py-7 sm:grid-cols-3 lg:grid-cols-4">
-      {metrics.map((metric) => {
-        const value = (
-          <dd
-            className={`font-display text-3xl leading-none text-foreground sm:text-4xl ${claimClass[metric.claim]}`}
-          >
-            {metric.value}
-          </dd>
-        );
-
-        // A value-specific joke wins over the generic "it's an estimate" one.
-        const eggId =
-          eggForMetric(metric.value) ??
-          (metric.claim === "estimated" ? "claim-estimated" : undefined);
-
-        return (
-          <Hotspot as="div" key={metric.label} eggId={eggId}>
-            <dt className="mb-2 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-dimmer">
-              {metric.label}
-            </dt>
-            {value}
-          </Hotspot>
-        );
-      })}
-    </dl>
-  );
-}
-
-export function StackChips({ stack }: { stack: string[] }) {
+export function StackList({ stack }: { stack: string[] }) {
   return (
     <ul className="flex flex-wrap gap-x-4 gap-y-2">
       {stack.map((item) => (
-        <li key={item} className="font-mono text-xs text-dimmer">
+        <li
+          key={item}
+          className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-dimmer"
+        >
           {item}
         </li>
       ))}
@@ -87,36 +113,11 @@ export function StackChips({ stack }: { stack: string[] }) {
   );
 }
 
-/** A first-person aside, set apart from the argument it comments on. */
-export function MarginNote({ children }: { children: ReactNode }) {
+/** First-person aside, set apart from the record it comments on. */
+export function Note({ children }: { children: ReactNode }) {
   return (
-    <aside className="mt-8 border-l border-border pl-5 font-display text-lg italic leading-relaxed text-dim">
+    <p className="border-l border-border pl-5 font-display text-lg italic leading-snug text-dim">
       {children}
-    </aside>
-  );
-}
-
-/**
- * Renders `backticked` spans as inline code. The copy refers to real
- * identifiers and they read as typos when the backticks render literally.
- */
-export function RichText({ children }: { children: string }) {
-  const parts = children.split(/`([^`]+)`/g);
-
-  return (
-    <>
-      {parts.map((part, index) =>
-        index % 2 === 1 ? (
-          <code
-            key={index}
-            className="font-mono text-[0.9em] text-foreground underline decoration-border underline-offset-4"
-          >
-            {part}
-          </code>
-        ) : (
-          part
-        ),
-      )}
-    </>
+    </p>
   );
 }
