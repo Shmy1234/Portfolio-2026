@@ -58,7 +58,7 @@ export function Hotspot({
       // (links, buttons). Non-focusable copy simply never triggers, which is
       // fine: the jokes are decoration and the page reads without them.
       onFocus={(event: React.FocusEvent<HTMLElement>) => {
-        showEgg(eggId, event.currentTarget.getBoundingClientRect());
+        showEgg(eggId, event.currentTarget);
         setFlare(1);
       }}
       onBlur={clear}

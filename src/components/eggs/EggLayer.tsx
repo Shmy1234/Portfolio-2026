@@ -10,7 +10,7 @@ import { hasHover } from "@/lib/motion";
 interface Shown {
   caption: string;
   /** Present when the reveal came from keyboard focus. */
-  anchor?: { x: number; y: number };
+  anchor?: HTMLElement;
 }
 
 /**
@@ -25,23 +25,23 @@ export function EggLayer() {
   const [shown, setShown] = useState<Shown | null>(null);
   const [pointerDevice, setPointerDevice] = useState(false);
 
-  // Kept separately from `shown` so the box still has text to display while
-  // it fades out; clearing both at once made the fade a no-op.
+  // Kept separately from `shown` so the box still has text while it fades out;
+  // clearing both together made the fade a no-op.
   const [visible, setVisible] = useState<Shown | null>(null);
+
+  // Read inside the fade's onComplete. Moving between two adjacent hotspots
+  // produces a null render followed by a new one, and without this the first
+  // tween's callback would blank the caption that just arrived.
+  const shownRef = useRef<Shown | null>(null);
+  shownRef.current = shown;
 
   useEffect(() => setPointerDevice(hasHover()), []);
 
   useEffect(() => {
-    return onEgg(({ id, rect }) => {
+    return onEgg(({ id, anchor }) => {
       if (!id) return setShown(null);
       const egg = getEgg(id);
-      if (!egg) return setShown(null);
-      setShown({
-        caption: egg.caption,
-        anchor: rect
-          ? { x: rect.left, y: rect.bottom + 10 }
-          : undefined,
-      });
+      setShown(egg ? { caption: egg.caption, anchor } : null);
     });
   }, []);
 
@@ -61,8 +61,11 @@ export function EggLayer() {
     let frame = requestAnimationFrame(function tick() {
       const anchor = shown?.anchor;
       if (anchor) {
-        xTo(anchor.x);
-        yTo(anchor.y);
+        // Re-measured every frame: smooth scrolling moves the element under
+        // a caption that would otherwise stay where the element used to be.
+        const rect = anchor.getBoundingClientRect();
+        xTo(rect.left);
+        yTo(rect.bottom + 10);
       } else if (pointer.active) {
         xTo(pointer.x + 20);
         yTo(pointer.y + 22);
@@ -81,9 +84,11 @@ export function EggLayer() {
       autoAlpha: shown ? 1 : 0,
       duration: 0.22,
       ease: "power2.out",
-      // Hold the text until the fade finishes, then drop it.
+      // Kill any in-flight fade so a stale callback can't fire against the
+      // caption that replaced it.
+      overwrite: true,
       onComplete: () => {
-        if (!shown) setVisible(null);
+        if (!shownRef.current) setVisible(null);
       },
     });
   }, [shown]);

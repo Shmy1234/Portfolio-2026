@@ -8,10 +8,13 @@
 export interface EggSignal {
   id: string | null;
   /**
-   * Set when the reveal came from keyboard focus. The caption anchors to the
-   * element instead of the cursor, which may be nowhere near it.
+   * Set when the reveal came from keyboard focus, so the caption can anchor
+   * to the element instead of the cursor, which may be nowhere near it.
+   *
+   * The element itself, not a measured rect: smooth scrolling means a rect
+   * taken at focus time is stale by the next frame.
    */
-  rect?: DOMRect;
+  anchor?: HTMLElement;
 }
 
 type Listener = (signal: EggSignal) => void;
@@ -23,8 +26,8 @@ export function onEgg(listener: Listener): () => void {
   return () => listeners.delete(listener);
 }
 
-export function showEgg(id: string, rect?: DOMRect) {
-  listeners.forEach((l) => l({ id, rect }));
+export function showEgg(id: string, anchor?: HTMLElement) {
+  listeners.forEach((l) => l({ id, anchor }));
 }
 
 export function hideEgg() {

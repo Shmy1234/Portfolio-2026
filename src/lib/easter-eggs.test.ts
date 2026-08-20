@@ -7,7 +7,7 @@ import {
   eggIds,
   getEgg,
 } from "./easter-eggs";
-import { projects } from "@/data/portfolio";
+import { experiences, projects } from "@/data/portfolio";
 
 describe("easter egg registry", () => {
   it("has no duplicate ids", () => {
@@ -113,31 +113,61 @@ describe("eggForProject", () => {
 });
 
 describe("registry coverage", () => {
-  it("leaves no egg defined but unreachable", () => {
-    // An egg nobody can trigger is dead copy. Every id must be produced by
-    // one of the matchers or wired to a fixed hotspot.
-    const reachable = new Set<string>([
-      ...projects.map((p) => eggForProject(p.id)!),
-      "claim-estimated",
-      "gpa",
-      "resume",
-      "tests-222",
-      "lines-changed",
-      "drift",
-    ]);
+  /**
+   * Every id the site can actually produce, derived by running the real
+   * matchers over the real copy. The previous version of this test compared
+   * eggIds against itself, which was true by construction and would have
+   * stayed green if a matcher rule were deleted.
+   */
+  const reachable = new Set<string>();
 
-    for (const egg of easterEggs) {
-      const viaText = eggIds.includes(egg.id) && reachable.has(egg.id);
-      const viaMatcher = [
-        "doordash",
-        "langgraph",
-        "rls",
-        "timezone",
-        "csv",
-        "bash",
-        "migration-035",
-      ].includes(egg.id);
-      expect(viaText || viaMatcher).toBe(true);
+  for (const experience of experiences) {
+    for (const line of [experience.problem, ...experience.contributions]) {
+      const id = eggForText(line);
+      if (id) reachable.add(id);
     }
+    for (const metric of experience.metrics) {
+      const id = eggForMetric(metric.value);
+      if (id) reachable.add(id);
+      if (metric.claim === "estimated") reachable.add("claim-estimated");
+    }
+  }
+
+  for (const project of projects) {
+    for (const line of [project.problem, project.result, ...project.build]) {
+      const id = eggForText(line);
+      if (id) reachable.add(id);
+    }
+    for (const metric of project.metrics) {
+      const id = eggForMetric(metric.value);
+      if (id) reachable.add(id);
+      if (metric.claim === "estimated") reachable.add("claim-estimated");
+    }
+    const projectEgg = eggForProject(project.id);
+    if (projectEgg) reachable.add(projectEgg);
+  }
+
+  // Armed directly in the markup rather than matched from copy.
+  const FIXED = ["gpa", "resume"];
+  FIXED.forEach((id) => reachable.add(id));
+
+  it("leaves no egg defined but unreachable", () => {
+    const orphans = easterEggs
+      .map((egg) => egg.id)
+      .filter((id) => !reachable.has(id));
+    expect(orphans).toEqual([]);
+  });
+
+  it("produces no id that is missing from the registry", () => {
+    for (const id of reachable) {
+      expect(getEgg(id)).toBeDefined();
+    }
+  });
+
+  it("actually exercises the text matcher", () => {
+    // Guards the guard: if the copy stopped matching any rule, the coverage
+    // test above would pass vacuously.
+    expect(reachable.has("doordash")).toBe(true);
+    expect(reachable.has("migration-035")).toBe(true);
   });
 });
