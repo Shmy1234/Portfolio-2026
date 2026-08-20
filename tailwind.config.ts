@@ -2,153 +2,42 @@ import type { Config } from "tailwindcss";
 
 export default {
   darkMode: ["class"],
-  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
-  prefix: "",
+  content: ["./src/**/*.{ts,tsx}"],
   theme: {
     container: {
       center: true,
-      padding: "2rem",
-      screens: {
-        "2xl": "1400px",
-      },
+      padding: "1.5rem",
+      screens: { "2xl": "1320px" },
     },
     extend: {
       fontFamily: {
-        heading: ["Playfair Display", "Georgia", "serif"],
-        body: ["Inter", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+        sans: ["var(--font-body)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
+        paper: "hsl(var(--paper))",
+        ink: {
+          DEFAULT: "hsl(var(--ink))",
+          line: "hsl(var(--line))",
         },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
+        dim: {
+          DEFAULT: "hsl(var(--dim-1))",
+          soft: "hsl(var(--dim-2))",
         },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        highlight: {
-          DEFAULT: "hsl(var(--highlight))",
-          foreground: "hsl(var(--highlight-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
-        paint: {
-          cream: "hsl(var(--paint-cream))",
-          navy: "hsl(var(--paint-navy))",
-          teal: "hsl(var(--paint-teal))",
-          sienna: "hsl(var(--paint-sienna))",
-          gold: "hsl(var(--paint-gold))",
-          ochre: "hsl(var(--paint-ochre))",
-        },
-        sidebar: {
-          DEFAULT: "hsl(var(--sidebar-background))",
-          foreground: "hsl(var(--sidebar-foreground))",
-          primary: "hsl(var(--sidebar-primary))",
-          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
-          accent: "hsl(var(--sidebar-accent))",
-          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
-          border: "hsl(var(--sidebar-border))",
-          ring: "hsl(var(--sidebar-ring))",
-        },
+        surface: "hsl(var(--surface))",
+        border: "hsl(var(--line))",
       },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+      fontSize: {
+        // Display scale, tuned for the editorial serif.
+        "display-sm": ["clamp(2.5rem, 6vw, 4rem)", { lineHeight: "0.95" }],
+        "display-md": ["clamp(3.25rem, 9vw, 7rem)", { lineHeight: "0.92" }],
+        "display-lg": ["clamp(4rem, 13vw, 11rem)", { lineHeight: "0.88" }],
       },
-      keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
-        "paint-stroke": {
-          "0%": { 
-            transform: "scaleX(0)",
-            transformOrigin: "left center",
-          },
-          "100%": { 
-            transform: "scaleX(1)",
-            transformOrigin: "left center",
-          },
-        },
-        "paint-drip": {
-          "0%": { 
-            transform: "translateY(-100%)",
-            opacity: "0",
-          },
-          "50%": {
-            opacity: "1",
-          },
-          "100%": { 
-            transform: "translateY(0)",
-            opacity: "1",
-          },
-        },
-        shimmer: {
-          "0%": {
-            backgroundPosition: "-200% 0",
-          },
-          "100%": {
-            backgroundPosition: "200% 0",
-          },
-        },
-        "float": {
-          "0%, 100%": { 
-            transform: "translateY(0)",
-          },
-          "50%": { 
-            transform: "translateY(-10px)",
-          },
-        },
-        "brush-reveal": {
-          "0%": {
-            clipPath: "inset(0 100% 0 0)",
-          },
-          "100%": {
-            clipPath: "inset(0 0 0 0)",
-          },
-        },
-      },
-      animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
-        "paint-stroke": "paint-stroke 0.8s ease-out forwards",
-        "paint-drip": "paint-drip 0.6s ease-out forwards",
-        shimmer: "shimmer 3s infinite linear",
-        float: "float 6s ease-in-out infinite",
-        "brush-reveal": "brush-reveal 1s ease-out forwards",
-      },
-      backgroundImage: {
-        "paint-shimmer": "linear-gradient(90deg, transparent 0%, hsl(var(--paint-gold) / 0.3) 50%, transparent 100%)",
-      },
+      borderRadius: { lg: "0px", md: "0px", sm: "0px" },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [],
 } satisfies Config;
