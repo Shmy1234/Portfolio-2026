@@ -87,10 +87,12 @@
     background: hsl(var(--line));
   }
 
-  /* A metric whose value is an estimate rather than a measurement. */
+  /* A metric whose value is an estimate rather than a measurement.
+     Sized to annotate the number, not to compete with it. */
   .claim-estimated::after,
   .claim-team::after {
-    @apply ml-1.5 align-super font-mono text-[0.55em] font-normal uppercase tracking-wide;
+    @apply ml-1 font-mono text-[0.3em] font-normal lowercase tracking-[0.08em];
+    vertical-align: 0.9em;
     color: hsl(var(--dim-2));
   }
 
