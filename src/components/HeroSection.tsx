@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { MapPin, GraduationCap, Mail, Linkedin, Github, Palette, Globe } from "lucide-react";
+import { MapPin, GraduationCap, Mail, Linkedin, Github, Palette, Globe, ArrowRight } from "lucide-react";
 import { profile } from "@/data/portfolio";
 import profileImage from "@/assets/profile.png";
 import { PaintCanvas } from "./PaintCanvas";
@@ -7,7 +7,7 @@ import { PaintCanvas } from "./PaintCanvas";
 export function HeroSection() {
   return (
     <section
-      id="summary"
+      id="about"
       className="min-h-fit pt-24 pb-8 scroll-mt-nav relative overflow-hidden"
     >
       {/* Background decorations */}
@@ -48,8 +48,9 @@ export function HeroSection() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.6 }}
-                    className="font-body text-foreground/70 text-sm leading-relaxed max-w-xl"
+                    className="font-body text-accent text-sm italic leading-relaxed max-w-xl"
                   >
+                    {profile.tagline}
                   </motion.p>
                 </div>
               </div>
@@ -71,7 +72,9 @@ export function HeroSection() {
                   <span className="font-body font-medium text-foreground">{profile.university}</span>
                 </div>
                 <span className="text-foreground/40">|</span>
-                <span className="font-body font-medium text-foreground">{profile.gpa} - Dean's List</span>
+                <span className="font-body font-medium text-foreground">
+                  {profile.gpa} GPA · {profile.deansList}
+                </span>
               </div>
 
               {/* Contact Links - Inline */}
@@ -103,15 +106,50 @@ export function HeroSection() {
                 </a>
               </div>
 
-              {/* Intro Paragraph */}
-              <motion.p
+              {/* Intro + About */}
+              <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.8 }}
-                className="font-body text-foreground/70 text-sm leading-relaxed"
+                className="space-y-2.5"
               >
-                {profile.intro}
-              </motion.p>
+                <p className="font-body text-foreground/70 text-sm leading-relaxed">
+                  {profile.intro}
+                </p>
+                {profile.about.map((paragraph) => (
+                  <p
+                    key={paragraph.slice(0, 24)}
+                    className="font-body text-foreground/70 text-sm leading-relaxed"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+                <p className="font-body text-sm font-medium text-primary">
+                  {profile.availability}
+                </p>
+              </motion.div>
+
+              {/* Calls to action */}
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.95 }}
+                className="flex flex-wrap gap-2 mt-4"
+              >
+                <a
+                  href="#projects"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-accent text-accent-foreground text-sm font-medium hover:bg-accent/90 transition-colors"
+                >
+                  View Projects
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-border bg-card text-sm font-medium text-foreground hover:bg-muted transition-colors"
+                >
+                  Contact Me
+                </a>
+              </motion.div>
             </div>
           </motion.div>
 
@@ -127,6 +165,9 @@ export function HeroSection() {
                 <h2 className="font-heading text-base font-semibold text-primary">
                   Notebook
                 </h2>
+                <span className="font-body text-xs text-muted-foreground">
+                  Sketchpad. Draw, drop in an image, save what you make.
+                </span>
               </div>
               <div className="flex-1">
                 <PaintCanvas />

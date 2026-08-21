@@ -25,7 +25,7 @@ export function ExperienceSection() {
             Experience
           </h2>
           <p className="font-body text-muted-foreground mt-4 max-w-2xl mx-auto">
-            A journey through my professional growth and contributions
+            Where I've worked and what I shipped.
           </p>
         </motion.div>
 
@@ -115,6 +115,11 @@ function ExperienceCard({ experience, index, isLeft }: ExperienceCardProps) {
             </span>
           </div>
 
+          {/* Headline - the one-sentence "why this mattered" */}
+          <p className="font-body text-sm text-accent italic mb-3 leading-relaxed">
+            {experience.headline}
+          </p>
+
           {/* Sub-roles if any */}
           {experience.subRoles && experience.subRoles.length > 0 && (
             <div className="mb-4 pl-3 border-l-2 border-paint-gold/40 space-y-2">
@@ -157,10 +162,17 @@ function ExperienceCard({ experience, index, isLeft }: ExperienceCardProps) {
               ) : (
                 <>
                   <ChevronDown className="w-3 h-3" />
-                  Show more
+                  {`Show ${experience.description.length - 2} more`}
                 </>
               )}
             </button>
+          )}
+
+          {/* Team context, kept separate from individual contribution */}
+          {experience.teamNote && (
+            <p className="font-body text-xs text-muted-foreground mt-3 pt-3 border-t border-border/60">
+              {experience.teamNote}
+            </p>
           )}
 
           {/* Skills */}

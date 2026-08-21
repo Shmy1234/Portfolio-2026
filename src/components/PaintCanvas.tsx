@@ -1,219 +1,175 @@
-import { useRef, useState, useCallback, useEffect } from "react";
-import { CanvasControls } from "./canvas/CanvasControls";
-import { DrawCommand, CommandManager } from "@/lib/canvas/command";
-import { COLORS, Tool, getToolSettings } from "@/lib/canvas/strategies";
-import { initializeCanvas, getCanvasPoint, preserveCanvasOnResize } from "@/lib/canvas/utils";
+"use client";
+
+import { useEffect, useRef } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { useDrawingEngine } from "@/hooks/useDrawingEngine";
+import { ToolPalette } from "./canvas/ToolPalette";
+import { ColorPanel } from "./canvas/ColorPanel";
+import { CanvasActions } from "./canvas/CanvasActions";
+import { getTool } from "@/lib/canvas/tools";
+
+/** Tools that get a crosshair rather than a size ring. */
+const CROSSHAIR_TOOLS = ["fill", "eyedropper", "text", "stamp"];
 
 export function PaintCanvas() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const commandManager = useRef(new CommandManager());
-  const currentCommand = useRef<DrawCommand | null>(null);
-  const lastPos = useRef<{ x: number; y: number } | null>(null);
+  const engine = useDrawingEngine();
+  const textInputRef = useRef<HTMLInputElement>(null);
 
-  const [isDrawing, setIsDrawing] = useState(false);
-  const [brushColor, setBrushColor] = useState(COLORS[0]);
-  const [brushSize, setBrushSize] = useState([8]);
-  const [activeTool, setActiveTool] = useState<Tool>("pen");
-  const [canUndo, setCanUndo] = useState(false);
-  const [canRedo, setCanRedo] = useState(false);
-  const [cursorPos, setCursorPos] = useState<{ x: number; y: number } | null>(null);
+  const definition = getTool(engine.tool);
+  const showRing = engine.cursorDiameter > 0 && engine.cursor !== null;
 
-  const updateUndoRedoState = useCallback(() => {
-    setCanUndo(commandManager.current.canUndo());
-    setCanRedo(commandManager.current.canRedo());
-  }, []);
-
-  const initCanvas = useCallback(() => {
-    const canvas = canvasRef.current;
-    const container = containerRef.current;
-    if (canvas && container) initializeCanvas(canvas, container);
-  }, []);
-
+  // Focus the inline text box the moment it appears.
   useEffect(() => {
-    initCanvas();
-    const handleResize = () => {
-      if (canvasRef.current && containerRef.current) {
-        preserveCanvasOnResize(canvasRef.current, containerRef.current);
-      }
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [initCanvas]);
-
-  const startDrawing = useCallback((e: React.MouseEvent | React.TouchEvent) => {
-    e.preventDefault();
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
-
-    const point = getCanvasPoint(e, canvas);
-    if (!point) return;
-
-    currentCommand.current = new DrawCommand(canvas, ctx.getImageData(0, 0, canvas.width, canvas.height));
-    setIsDrawing(true);
-    lastPos.current = point;
-
-    const settings = getToolSettings(activeTool, brushSize[0], brushColor);
-    ctx.beginPath();
-    ctx.arc(point.x, point.y, settings.size / 2, 0, Math.PI * 2);
-    ctx.fillStyle = settings.color;
-    ctx.globalAlpha = settings.opacity;
-    ctx.fill();
-    ctx.globalAlpha = 1;
-  }, [activeTool, brushSize, brushColor]);
-
-  const draw = useCallback((e: React.MouseEvent | React.TouchEvent) => {
-    if (!isDrawing) return;
-    e.preventDefault();
-
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx || !lastPos.current) return;
-
-    const point = getCanvasPoint(e, canvas);
-    if (!point) return;
-
-    const settings = getToolSettings(activeTool, brushSize[0], brushColor);
-    ctx.beginPath();
-    ctx.moveTo(lastPos.current.x, lastPos.current.y);
-    ctx.lineTo(point.x, point.y);
-    ctx.strokeStyle = settings.color;
-    ctx.lineWidth = settings.size;
-    ctx.lineCap = settings.lineCap;
-    ctx.lineJoin = "round";
-    ctx.globalAlpha = settings.opacity;
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-    lastPos.current = point;
-  }, [isDrawing, activeTool, brushSize, brushColor]);
-
-  const stopDrawing = useCallback(() => {
-    if (isDrawing && currentCommand.current) {
-      const canvas = canvasRef.current;
-      const ctx = canvas?.getContext("2d");
-      if (ctx && canvas) {
-        currentCommand.current.setAfterState(ctx.getImageData(0, 0, canvas.width, canvas.height));
-        commandManager.current.addCommand(currentCommand.current);
-        updateUndoRedoState();
-      }
-      currentCommand.current = null;
-    }
-    setIsDrawing(false);
-    lastPos.current = null;
-  }, [isDrawing, updateUndoRedoState]);
-
-  const handleUndo = useCallback(() => {
-    commandManager.current.undo();
-    updateUndoRedoState();
-  }, [updateUndoRedoState]);
-
-  const handleRedo = useCallback(() => {
-    commandManager.current.redo();
-    updateUndoRedoState();
-  }, [updateUndoRedoState]);
-
-  const clearCanvas = useCallback(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d");
-    if (!ctx || !canvas || !containerRef.current) return;
-
-    const command = new DrawCommand(canvas, ctx.getImageData(0, 0, canvas.width, canvas.height));
-    initCanvas();
-    command.setAfterState(ctx.getImageData(0, 0, canvas.width, canvas.height));
-    commandManager.current.addCommand(command);
-    updateUndoRedoState();
-  }, [initCanvas, updateUndoRedoState]);
-
-  const downloadCanvas = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const link = document.createElement("a");
-    link.download = "my-painting.png";
-    link.href = canvas.toDataURL("image/png");
-    link.click();
-  }, []);
-
-  const handleMouseMove = useCallback((e: React.MouseEvent) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
-    const x = (e.clientX - rect.left) * scaleX;
-    const y = (e.clientY - rect.top) * scaleY;
-    
-    // Update cursor position in screen coordinates for the outline
-    setCursorPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-    
-    if (isDrawing) {
-      draw(e);
-    }
-  }, [isDrawing, draw]);
-
-  const handleMouseLeave = useCallback(() => {
-    setCursorPos(null);
-    stopDrawing();
-  }, [stopDrawing]);
-
-  // Calculate eraser cursor size relative to canvas display
-  const getEraserCursorStyle = () => {
-    if (activeTool !== "eraser" || !cursorPos || !canvasRef.current) return {};
-    
-    const canvas = canvasRef.current;
-    const rect = canvas.getBoundingClientRect();
-    const scale = rect.width / canvas.width;
-    const eraserSize = brushSize[0] * 2 * scale; // eraser has 2x multiplier
-    
-    return {
-      left: `${cursorPos.x}px`,
-      top: `${cursorPos.y}px`,
-      width: `${eraserSize}px`,
-      height: `${eraserSize}px`,
-    };
-  };
+    if (engine.textDraft) textInputRef.current?.focus();
+  }, [engine.textDraft]);
 
   return (
     <div className="h-full flex flex-col gap-2">
       <div
-        ref={containerRef}
-        className="relative flex-1 min-h-[350px] w-full rounded-lg overflow-hidden border-2 border-paint-sienna/40"
+        ref={engine.containerRef}
+        onDragOver={engine.handleDragOver}
+        onDragLeave={engine.handleDragLeave}
+        onDrop={engine.handleDrop}
+        className={`relative flex-1 min-h-[380px] w-full rounded-lg overflow-hidden border-2 transition-colors ${
+          engine.isDragging
+            ? "border-accent border-dashed"
+            : "border-paint-sienna/40"
+        }`}
       >
+        {/* Paper layer — repainted on demand, never part of undo history */}
         <canvas
-          ref={canvasRef}
-          className={`absolute inset-0 w-full h-full touch-none ${
-            activeTool === "eraser" ? "cursor-none" : "cursor-crosshair"
-          }`}
-          onMouseDown={startDrawing}
-          onMouseMove={handleMouseMove}
-          onMouseUp={stopDrawing}
-          onMouseLeave={handleMouseLeave}
-          onTouchStart={startDrawing}
-          onTouchMove={draw}
-          onTouchEnd={stopDrawing}
+          ref={engine.backgroundRef}
+          className="absolute inset-0 w-full h-full pointer-events-none"
+          aria-hidden="true"
         />
-        {/* Eraser cursor outline */}
-        {activeTool === "eraser" && cursorPos && (
+
+        {/* Art layer — everything the user draws */}
+        <canvas
+          ref={engine.artRef}
+          className="absolute inset-0 w-full h-full pointer-events-none"
+          aria-label="Drawing canvas"
+          role="img"
+        />
+
+        {/* Preview layer — live shape drags, cleared on commit */}
+        <canvas
+          ref={engine.previewRef}
+          onPointerDown={engine.handlePointerDown}
+          onPointerMove={engine.handlePointerMove}
+          onPointerUp={engine.handlePointerUp}
+          onPointerCancel={engine.handlePointerUp}
+          onPointerLeave={engine.handlePointerLeave}
+          className={`absolute inset-0 w-full h-full touch-none ${
+            CROSSHAIR_TOOLS.includes(engine.tool) ? "cursor-crosshair" : "cursor-none"
+          }`}
+        />
+
+        {/* Brush size ring, so you know how big the mark will be */}
+        {showRing && (
           <div
             className="absolute pointer-events-none rounded-full border-2 border-paint-sienna/70 -translate-x-1/2 -translate-y-1/2"
-            style={getEraserCursorStyle()}
+            style={{
+              left: `${engine.cursor!.x}px`,
+              top: `${engine.cursor!.y}px`,
+              width: `${engine.cursorDiameter}px`,
+              height: `${engine.cursorDiameter}px`,
+            }}
           />
         )}
+
+        {/* Inline text entry, positioned where the canvas was clicked */}
+        {engine.textDraft && (
+          <input
+            ref={textInputRef}
+            value={engine.textDraft.value}
+            onChange={(e) => engine.updateTextDraft(e.target.value)}
+            onBlur={engine.commitText}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                engine.commitText();
+              }
+              if (e.key === "Escape") {
+                e.preventDefault();
+                engine.cancelText();
+              }
+            }}
+            placeholder="Type, then press Enter"
+            aria-label="Text to add to the canvas"
+            className="absolute z-10 bg-transparent border-b-2 border-accent outline-none px-1 -translate-y-1/2 min-w-[8rem] font-body"
+            style={{
+              left: `${engine.textDraft.x}px`,
+              top: `${engine.textDraft.y}px`,
+              color: engine.color,
+              fontSize: `${Math.max(14, engine.size * 2.5)}px`,
+            }}
+          />
+        )}
+
+        {/* Drop target hint */}
+        {engine.isDragging && (
+          <div className="absolute inset-0 flex items-center justify-center bg-accent/10 pointer-events-none">
+            <span className="font-body text-sm font-medium text-accent">
+              Drop an image to place it
+            </span>
+          </div>
+        )}
+
+        {/* Transient status line for picks, copies and import errors */}
+        <AnimatePresence>
+          {engine.status && (
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 8 }}
+              role="status"
+              className="absolute bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-primary/90 text-primary-foreground text-xs font-body pointer-events-none"
+            >
+              {engine.status}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
-      <CanvasControls
-        activeTool={activeTool}
-        setActiveTool={setActiveTool}
-        brushColor={brushColor}
-        setBrushColor={setBrushColor}
-        brushSize={brushSize}
-        setBrushSize={setBrushSize}
-        canUndo={canUndo}
-        canRedo={canRedo}
-        onUndo={handleUndo}
-        onRedo={handleRedo}
-        onClear={clearCanvas}
-        onDownload={downloadCanvas}
-      />
+
+      <div className="shrink-0 space-y-1.5">
+        <ToolPalette
+          tool={engine.tool}
+          setTool={engine.setTool}
+          filled={engine.filled}
+          setFilled={engine.setFilled}
+          stamp={engine.stamp}
+          setStamp={engine.setStamp}
+        />
+        <ColorPanel
+          tool={engine.tool}
+          color={engine.color}
+          setColor={engine.setColor}
+          recentColors={engine.recentColors}
+          size={engine.size}
+          setSize={engine.setSize}
+          opacity={engine.opacity}
+          setOpacity={engine.setOpacity}
+          tolerance={engine.tolerance}
+          setTolerance={engine.setTolerance}
+        />
+        <CanvasActions
+          background={engine.background}
+          setBackground={engine.setBackground}
+          canUndo={engine.canUndo}
+          canRedo={engine.canRedo}
+          onUndo={engine.undo}
+          onRedo={engine.redo}
+          onClear={engine.clear}
+          onImport={engine.importImage}
+          onExport={engine.exportImage}
+          onCopy={engine.copyImage}
+        />
+        <p className="text-[10px] font-body text-muted-foreground">
+          {definition.label} · shortcuts: B M H A C E for brushes, L R U O for
+          shapes, G I T S for fill, pick, text, stamp · [ ] resize · Cmd+Z undo ·
+          Cmd+S save
+        </p>
+      </div>
     </div>
   );
 }

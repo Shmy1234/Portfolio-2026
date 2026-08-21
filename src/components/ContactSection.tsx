@@ -100,10 +100,10 @@ export function ContactSection() {
           className="text-center mb-8"
         >
           <h2 className="font-heading text-4xl md:text-5xl font-bold text-primary section-heading">
-            Get in Touch
+            Contact
           </h2>
           <p className="font-body text-muted-foreground mt-4 max-w-2xl mx-auto">
-            Have a question or want to work together? Drop me a message!
+            {profile.availability}
           </p>
         </motion.div>
 

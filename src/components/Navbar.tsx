@@ -5,7 +5,7 @@ import { profile } from "@/data/portfolio";
 import { useTheme, ThemeMode } from "@/contexts/ThemeContext";
 
 const navLinks = [
-  { name: "Summary", href: "#summary" },
+  { name: "About", href: "#about" },
   { name: "Experience", href: "#experience" },
   { name: "Projects", href: "#projects" },
   { name: "Contact", href: "#contact" },
