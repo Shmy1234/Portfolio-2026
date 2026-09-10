@@ -102,8 +102,8 @@ export function ColorPanel({
         </div>
       )}
 
-      <div className="flex items-center gap-2">
-        <span className="text-[10px] font-body text-muted-foreground whitespace-nowrap">
+      <div className="flex items-center gap-2 shrink-0">
+        <span className="w-12 text-[10px] font-body text-muted-foreground whitespace-nowrap tabular-nums">
           Size {size}
         </span>
         <Slider
@@ -113,12 +113,12 @@ export function ColorPanel({
           max={60}
           step={1}
           aria-label="Brush size"
-          className="w-20"
+          className="w-20 shrink-0"
         />
       </div>
 
-      <div className="flex items-center gap-2">
-        <span className="text-[10px] font-body text-muted-foreground whitespace-nowrap">
+      <div className="flex items-center gap-2 shrink-0">
+        <span className="w-20 text-[10px] font-body text-muted-foreground whitespace-nowrap tabular-nums">
           Opacity {Math.round(opacity * 100)}%
         </span>
         <Slider
@@ -128,13 +128,13 @@ export function ColorPanel({
           max={100}
           step={5}
           aria-label="Opacity"
-          className="w-20"
+          className="w-20 shrink-0"
         />
       </div>
 
       {tool === "fill" && (
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] font-body text-muted-foreground whitespace-nowrap">
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="w-20 text-[10px] font-body text-muted-foreground whitespace-nowrap tabular-nums">
             Tolerance {tolerance}
           </span>
           <Slider
@@ -144,7 +144,7 @@ export function ColorPanel({
             max={100}
             step={1}
             aria-label="Fill tolerance"
-            className="w-20"
+            className="w-20 shrink-0"
           />
         </div>
       )}
