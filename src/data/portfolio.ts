@@ -26,7 +26,6 @@ export interface Experience {
   location?: string;
   startDate: string;
   endDate: string;
-  duration: string;
   /** One sentence of impact, shown above the bullets. */
   headline: string;
   description: string[];
@@ -37,7 +36,6 @@ export interface Experience {
     title: string;
     startDate: string;
     endDate: string;
-    duration: string;
   }[];
 }
 
@@ -165,27 +163,38 @@ export const projects: Project[] = [
 
 export const experiences: Experience[] = [
   {
+    id: "seagulls-labs",
+    title: "AI Engineering Intern",
+    company: "Seagulls Labs — OpenStage",
+    location: "Remote",
+    startDate: "Aug 25, 2026",
+    endDate: "Present",
+    headline:
+      "Improving reliable entry and workout completion for a privacy-aware social fitness platform.",
+    description: [
+      "Hardened four authenticated entry surfaces with expired-session recovery, in-place retries, and partial-failure preservation so useful content remains available when a secondary request fails.",
+      "Deferred Gym history and statistics and scoped Settings requests to the screens that use them, removing up to 12 unnecessary initial catalog requests in recorded local traces; cold and warm localhost p95 remained below 1.3 seconds across 200 loads.",
+      "Built an active-development workout-completion path with atomic validation, version checks, replay-safe receipts, autosave coordination, and private-first persistence so optional social delivery does not block private progress.",
+    ],
+    skills: ["TypeScript", "React", "Next.js", "Node.js", "Supabase", "PostgreSQL", "Vitest", "Playwright"],
+  },
+  {
     id: "applied-optimal",
-    title: "Software Engineer Intern, AI-Driven SaaS",
+    title: "Software Engineering Intern",
     company: "Applied Optimal Inc. — ClubConnect",
     location: "Remote",
     startDate: "Jul 2026",
     endDate: "Present",
-    duration: "2 mos",
     headline:
-      "Shipped membership, roster, and permission features on a paid multi-tenant club management platform during its launch month.",
+      "Shipping membership, roster, activity, and permission workflows for a multi-tenant club-management platform.",
     description: [
-      "Shipped 10+ customer-facing production features across 13 SIPs and 28 authored pull requests, spanning the Flutter client, FastAPI services, and Supabase PostgreSQL schema.",
-      "Moved age calculation and filtering out of the client and into PostgreSQL RPCs, reducing roster API latency by an estimated 30%.",
-      "Reduced cross-tenant data exposure risk across four backend domains with RLS policies, RBAC rules, PostgreSQL constraints, and Docker plus GitHub Actions CI/CD.",
-      "Made date of birth readable as a derived age without exposing the raw field, enforcing that rule consistently across RLS policies, RBAC checks, JWT claims, and the Flutter UI.",
-      "Wrote 148 test declarations against backend suites carrying 300+ Pytest unit and integration checks, and reviewed 40 pull requests across 25 SIPs, re-checking each reported fix against the original defect rather than the description of it.",
-      "Traced a failed Supabase reset to two migrations sharing a version number, renumbered the collision, and rebased four stacked branches without dropping newer permission behavior.",
-      "Built two internal LangChain and LangGraph tools for PR review and daily project tracking. Both produce findings and suggested checks; approval stayed manual.",
+      "Delivered 13 initiatives through 28 merged pull requests across the Flutter client, FastAPI services, PostgreSQL migrations, and Supabase policies.",
+      "Protected birth dates and tenant data through role-aware APIs, row-level security, and server-authoritative age filtering, including leap-day and time-zone handling.",
+      "Rebuilt roster import and export around a five-field CSV contract with normalization, partial-success imports, row-level errors, duplicate and race handling, legacy-record checks, and formula-safe exports.",
+      "Authored 148 automated test declarations and reviewed 40 pull requests across 25 work items, checking permissions, migrations, imports, API contracts, and interface behavior.",
     ],
-    teamNote:
-      "The team moved the product from pre-launch to 100+ users during this period.",
-    skills: ["Flutter", "Dart", "FastAPI", "Python", "Supabase", "PostgreSQL", "RLS/RBAC", "LangGraph", "LangChain", "Docker", "GitHub Actions", "Pytest", "Jira"],
+    teamNote: "Team/product context: ClubConnect launched to 100+ users during this period.",
+    skills: ["Flutter", "Dart", "FastAPI", "Python", "Supabase", "PostgreSQL", "RLS/RBAC", "Docker", "GitHub Actions", "Pytest", "Jira"],
   },
   {
     id: "inclusifai",
@@ -194,19 +203,14 @@ export const experiences: Experience[] = [
     location: "Toronto, Ontario",
     startDate: "Jan 2026",
     endDate: "Mar 2026",
-    duration: "3 mos",
     headline:
-      "Rebuilt the funding tracker from a static list into something founders could run a week from.",
+      "Brought meetings, calendars, reminders, and reliable date handling into the founder funding workflow.",
     description: [
-      "Embedded Jitsi calls directly inside funding opportunity cards with join and copy-link actions, wiring meeting-end events so the frame collapses on its own and returns the user to the tracker.",
-      "Fixed a parsing bug that rendered stored deadlines a day early, then migrated task due dates from DATE to TIMESTAMP so a meeting could carry an actual time.",
-      "Replaced inconsistent native date inputs with a shared calendar component, verified across Chrome, Safari, and Edge on macOS, iOS, iPadOS, and Android.",
-      "Cut meeting setup time by an estimated 80% by bringing calls into the funding-tracker workflow itself.",
-      "Automated an estimated 90% of calendar-entry workflows through OAuth 2.0 with the Google Calendar and Microsoft Outlook REST APIs, removing repetitive manual input.",
-      "Raised integration reliability to an estimated 95% and cut missed-deadline risk by an estimated 40% with cron reminders, resilient error handling, and Jest end-to-end coverage.",
-      "Reviewed the Aria chatbot's LangChain agentic RAG pipeline, covering retrieval, routing, grounding, and permissions, to inform how surrounding features integrated with it. Architecture review, not implementation.",
+      "Embedded Jitsi meetings inside funding-opportunity cards with one-click join, link sharing, lifecycle cleanup, and return-to-opportunity behavior.",
+      "Completed Google and Outlook OAuth calendar synchronization with scheduled reminders and integration testing across stored meetings, tasks, and deadlines.",
+      "Eliminated one-day deadline drift with time-zone-safe parsing and a PostgreSQL DATE-to-TIMESTAMP migration; stabilized calendar controls, state restoration, and API errors.",
     ],
-    skills: ["TypeScript", "React", "Node.js", "Express.js", "PostgreSQL", "Jitsi", "OAuth 2.0", "Google Calendar API", "Microsoft Outlook API", "Supabase", "Jest"],
+    skills: ["TypeScript", "React", "PostgreSQL", "Supabase", "Jitsi", "OAuth 2.0", "Google Calendar API", "Microsoft Outlook API", "Jest"],
   },
   {
     id: "pash-motors",
@@ -215,37 +219,31 @@ export const experiences: Experience[] = [
     location: "Remote",
     startDate: "Oct 2025",
     endDate: "Dec 2025",
-    duration: "3 mos",
     headline:
-      "Tested a vehicle theft prevention platform against the paths customers actually take, then helped fix what broke.",
+      "Improved the reliability of vehicle registration, verification, camera capture, and VIN workflows.",
     description: [
-      "Built a 25-combination compatibility matrix, five device and OS environments across five browsers, and audited every major page, auth flow, camera path, and core service against it.",
-      "Found account verification emails arriving on Gmail within seconds while silently failing on Yahoo, Outlook, and Proton Mail, a defect that blocked signup before users reached the product at all.",
-      "Documented 50+ defects with environment, reproduction steps, expected versus observed behavior, user impact, and verification criteria.",
-      "Improved JavaScript rendering and responsive CSS for an estimated 20% refresh performance gain. The platform's PageSpeed score later moved from 56 to 85.",
-      "Tested the Python and TensorFlow VIN extraction pipeline across 20+ capture scenarios, separating camera and image quality failures from genuine inference failures. Pipeline hardening, not model ownership.",
-      "Reduced issue turnaround by an estimated 30% by making defects reproducible and re-testing fixes instead of trusting a closed ticket.",
+      "Debugged registration, camera, and dashboard failures across five browsers and five documented device and operating-system environments, contributing JavaScript, Node.js, and responsive interface fixes.",
+      "Tested verification with four email providers and traced provider-specific failures across frontend state, provider behavior, and API responses.",
+      "Investigated TensorFlow-assisted VIN failures with at least 10 text inputs and 10 images, isolating capture, preprocessing, inference, and API issues and retesting fixes before the shared MVP release.",
     ],
-    skills: ["JavaScript", "Node.js", "Express.js", "HTML", "CSS", "Python", "TensorFlow", "Jest", "PageSpeed", "QA", "SCRUM"],
+    skills: ["JavaScript", "Node.js", "HTML", "CSS", "TensorFlow", "Jest", "Playwright", "PageSpeed", "QA"],
   },
   {
     id: "ontario-inc",
-    title: "AI Automation Engineer",
+    title: "AI Engineering Intern",
     company: "Ontario Inc.",
     location: "Windsor, Ontario",
     startDate: "Sep 2024",
     endDate: "Feb 2025",
-    duration: "6 mos",
-    headline: "Replaced the repeated manual checks that kept five convenience stores running.",
+    headline:
+      "Built shared operational workflows for paperwork, inventory, schedules, and delivery orders across 5+ stores.",
     description: [
-      "Automated an estimated 80% of recurring paperwork and order survey workflows across 5+ stores using TypeScript, FastAPI, PostgreSQL, and scheduled pipelines.",
-      "Reduced inventory and schedule review time by an estimated 60% with low-stock and shift-change monitoring built over persisted store data.",
-      "Co-led a DoorDash API integration, connecting delivery order data to a PERN and Prisma application and the in-store tablet workflow.",
-      "Kept manager review in front of every ordering and staffing action. LangChain and LangGraph handled the workflow steps, not the decisions.",
-      "Moved environment setup, cron jobs, and diagnostics into Bash scripts so operational knowledge stopped living in one person's memory.",
-      "Covered business-critical paths with Jest, Pytest, and Playwright, building regression tests from real production failures.",
+      "Built React and TypeScript interfaces with FastAPI and PostgreSQL services for paperwork, inventory, schedules, orders, and multi-location records.",
+      "Co-led a DoorDash API integration with another developer, connecting delivery-order data to React and PostgreSQL tablet workflows with validation, error handling, and end-to-end tests.",
+      "Standardized service startup, recurring jobs, configuration, logs, permissions, and diagnostics with Linux and Bash.",
+      "Added Jest, Pytest, and Playwright coverage around order, inventory, schedule, and tablet workflows while keeping manager review in front of AI-assisted decisions.",
     ],
-    skills: ["TypeScript", "React", "Node.js", "Express.js", "FastAPI", "Flask", "PostgreSQL", "Prisma", "SQLAlchemy", "LangChain", "LangGraph", "Bash", "Linux", "Jest", "Pytest", "Playwright"],
+    skills: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Python", "Node.js", "LangChain", "LangGraph", "Linux", "Bash", "Jest", "Pytest", "Playwright"],
   },
 ];
 

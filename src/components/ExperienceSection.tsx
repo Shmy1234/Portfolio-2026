@@ -105,13 +105,10 @@ function ExperienceCard({ experience, index, isLeft }: ExperienceCardProps) {
             </div>
           </div>
 
-          {/* Date & Duration */}
+          {/* Date */}
           <div className="flex items-center gap-2 mb-4 flex-wrap">
             <span className="text-xs font-medium px-2 py-1 rounded-full bg-paint-gold/20 text-paint-navy">
               {experience.startDate} - {experience.endDate}
-            </span>
-            <span className="text-xs text-muted-foreground">
-              ({experience.duration})
             </span>
           </div>
 
