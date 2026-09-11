@@ -1,3 +1,5 @@
+> Historical revision 1. For the approved integrated implementation, use `REVISION_2.md`. New art, five employers, six projects, no public GPA and delivered assets supersede conflicting requirements below. Other worker branches are not modified.
+
 # Implementation and parallel-chat plan
 
 Revision 1 — owner direction: watercolor studio, coordinated cartoony project art, Blender models, varied but cohesive mixed media, meaningful scroll/section animation, no weather particles, no nonworking contact form.

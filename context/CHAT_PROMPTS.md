@@ -1,3 +1,5 @@
+> Historical revision 1. For the approved integrated implementation, use `REVISION_2.md`. New art, five employers, six projects, no public GPA and delivered assets supersede conflicting requirements below. Other worker branches are not modified.
+
 # Copy/paste chat prompts
 
 Use six separate chats. All use Shmy1234/Portfolio-2026. Start with the preparation branch design/atelier-redesign-plan, NOT an old main snapshot. Attach the approved watercolor desk mockup to the design/asset chats when it is not available in the repo. Check each chat has actual repository access; tools and model availability differ by environment. Blender work needs a Blender-capable environment. GitHub-only chats may edit files but cannot claim local rendering/testing.

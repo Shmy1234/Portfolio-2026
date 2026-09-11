@@ -1,9 +1,11 @@
+> Historical revision 1. For the approved integrated implementation, use `REVISION_2.md`. New art, five employers, six projects, no public GPA and delivered assets supersede conflicting requirements below. Other worker branches are not modified.
+
 # Portfolio context and content guardrails
 
 Inspected baseline: main commit `1eed74dc51fdc1d575bce584c1fcc46f916173b0` (merge of PR #2, notebook slider-width jitter fix), 2026-09-10. Root tree: `2afbd1435b2cda50b98a0d2dd01d08aa1c2b397d`. Refresh live refs before beginning work. Leave the separate terminal-rebuild branch/PR alone.
 
 ## What exists
-- Next.js App Router, React 18, TypeScript, Tailwind 3, shadcn/Radix components.
+- Original baseline: Next.js App Router, React 18, TypeScript, Tailwind 3, shadcn/Radix components. Revision 2 uses patched Next 15.5.24 with the compatible React 19.2 / Fiber 9 / Drei 10 graph; see RESEARCH.md.
 - package.json declares Next ^14.2.5, React Three Fiber ^8.18.0, drei ^9.122.0, three ^0.160.1 and framer-motion ^12.23.26. The lockfile determines resolved versions. This is not a request to migrate frameworks or blindly upgrade dependencies.
 - src/app/page.tsx delegates to src/screens/Index.tsx. That screen composes the intro, navbar, about/notebook, experience, projects and contact.
 - src/components/ScrollRevealIntro.tsx: existing fixed full-screen intro with scroll transforms and duplicated literal copy. Replace its visual treatment, not the application architecture.

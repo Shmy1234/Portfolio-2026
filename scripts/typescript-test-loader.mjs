@@ -17,6 +17,10 @@ export async function resolve(specifier, context, nextResolve) {
   return nextResolve(specifier, context);
 }
 export async function load(url, context, nextLoad) {
+  if (url.startsWith('file:') && url.endsWith('.json') && url.includes('/src/')) {
+    const source = await readFile(fileURLToPath(url), 'utf8');
+    return { format: 'module', shortCircuit: true, source: `export default ${source};` };
+  }
   if (url.startsWith('file:') && /\.tsx?$/.test(url) && !url.includes('/node_modules/')) {
     const source = await readFile(fileURLToPath(url), 'utf8');
     return { format: 'module', shortCircuit: true, source: ts.transpileModule(source, {

@@ -1,22 +1,14 @@
-import { Palette } from "lucide-react";
-import { PaintCanvas } from "./PaintCanvas";
-
-/** Stationary wrapper only. No motion, key, remount or drawing-engine changes. */
+import {PaintCanvas} from './PaintCanvas';
+import {NotebookDecoration} from './atelier/editorial/NotebookDecoration';
 export function CreativeLabSection() {
-  return (
-    <section id="notebook" aria-labelledby="notebook-heading" tabIndex={-1} className="py-12 scroll-mt-nav relative" data-notebook-plane>
-      <div className="container mx-auto px-4">
-        <div className="painted-card oil-frame p-4 flex flex-col min-w-0">
-          <div className="flex flex-wrap items-center gap-2 mb-3">
-            <Palette className="w-5 h-5 text-paint-sienna" aria-hidden="true" />
-            <h2 id="notebook-heading" className="font-heading text-2xl font-semibold text-primary">Creative Lab</h2>
-            <p className="font-body text-sm text-muted-foreground">Your notebook. Draw, drop in an image, save what you make.</p>
-          </div>
-          <div className="min-w-0">
-            <PaintCanvas />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+ return <section id="notebook" aria-labelledby="notebook-heading" tabIndex={-1} className="studio-section lab-section" data-notebook-plane>
+  <div className="studio-container">
+   <div className="section-heading-row"><div className="section-index"><span>04 / YOUR TURN</span><h2 id="notebook-heading">Leave an idea<br/><em>on the page.</em></h2></div><p>This notebook actually works.<br/>Draw, import an image, undo, and save your work.</p></div>
+   <div className="notebook-shell">
+    <NotebookDecoration/>
+    <div className="notebook-drawing"><PaintCanvas /></div>
+   </div>
+   <p className="notebook-footnote">A little room to experiment. Drawings stay in this browser session unless you export them.</p>
+  </div>
+ </section>;
 }

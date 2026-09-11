@@ -28,6 +28,7 @@ export function AtelierArtwork({ asset, className = "", priority = false, decora
           width={asset.width}
           height={asset.height}
           loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
           decoding="async"
           onError={() => setFailedSrc(asset.src)}
         />
@@ -35,8 +36,8 @@ export function AtelierArtwork({ asset, className = "", priority = false, decora
         <div className="atelier-artwork-fallback">
           <span className="atelier-paper-mark" aria-hidden="true" />
           <span className="atelier-kicker">From the sketchbook</span>
-          <span className="font-heading text-xl">Illustration in progress</span>
-          {!decorative && <span className="sr-only">Planned artwork: {asset.alt}. No illustration is loaded.</span>}
+          <span className="font-heading text-xl">Artwork unavailable</span>
+          {!decorative && <span className="sr-only">Artwork description: {asset.alt}. No illustration is loaded.</span>}
         </div>
       )}
     </div>

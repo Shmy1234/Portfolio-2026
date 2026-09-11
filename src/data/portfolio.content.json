@@ -1,0 +1,358 @@
+{
+  "profile": {
+    "name": "Sahil Regonda",
+    "location": "Toronto, Ontario",
+    "citizenship": "U.S. and Canadian citizen",
+    "university": "University of Toronto",
+    "degree": "B.Sc. — Computer Science major; Mathematics and Statistics minors",
+    "deansList": "Dean’s List (2×)",
+    "graduation": "Expected May 2028",
+    "email": "sahil.regonda@mail.utoronto.ca",
+    "linkedin": "https://www.linkedin.com/in/sahilregonda/",
+    "github": "https://github.com/Shmy1234",
+    "website": "https://www.sahilregonda.com",
+    "resume": "/resume/Sahil-Regonda-SWE.pdf",
+    "tagline": "Software engineer building full-stack products and applied AI systems.",
+    "intro": "I build useful software—and work through the details that make it reliable.",
+    "about": [
+      "I’m a Computer Science student at the University of Toronto. I work across product interfaces, APIs, databases, and the models inside them.",
+      "I like the moment an idea becomes something people can use. The less glamorous details matter just as much: a recoverable error, a permission that holds, a test that catches the next regression."
+    ],
+    "availability": "Seeking software and AI engineering internships for Summer 2027.",
+    "skillCategories": [
+      {
+        "category": "Build",
+        "items": [
+          "Python",
+          "TypeScript",
+          "JavaScript",
+          "SQL",
+          "Dart",
+          "Java",
+          "C++",
+          "C"
+        ]
+      },
+      {
+        "category": "Connect",
+        "items": [
+          "React",
+          "Next.js",
+          "React Native",
+          "Flutter",
+          "FastAPI",
+          "Node.js",
+          "PostgreSQL",
+          "Supabase"
+        ]
+      },
+      {
+        "category": "Explore",
+        "items": [
+          "TensorFlow",
+          "ONNX",
+          "PyTorch",
+          "pgvector",
+          "LangChain",
+          "LangGraph"
+        ]
+      },
+      {
+        "category": "Prove",
+        "items": [
+          "Pytest",
+          "Vitest",
+          "Jest",
+          "Playwright",
+          "Docker",
+          "GitHub Actions",
+          "Linux",
+          "Git"
+        ]
+      }
+    ]
+  },
+  "experiences": [
+    {
+      "id": "seagulls",
+      "company": "Seagulls Labs",
+      "title": "AI Engineering Intern",
+      "startDate": "Aug 2026",
+      "endDate": "Present",
+      "duration": "",
+      "product": "OpenStage · social fitness",
+      "headline": "Making the first useful screen easier to reach—and failures easier to recover from.",
+      "description": [
+        "Implemented authenticated-entry recovery and lighter data loading across Gym, Threads, direct messages and Settings in TypeScript and Next.js.",
+        "Preserved loaded inbox content through secondary request failures and added focused session-expiry and retry regression checks.",
+        "Designed two Vitest/Playwright workout-completion audit files covering editing, replay and response recovery. The completion-hardening work remains in progress."
+      ],
+      "skills": [
+        "TypeScript",
+        "Next.js",
+        "Supabase",
+        "Vitest",
+        "Playwright"
+      ],
+      "teamNote": "ENTRY-01 is completed production-code work; deployment is not established by the supplied record. Workout-completion auditing is ongoing.",
+      "art": "teal"
+    },
+    {
+      "id": "applied-optimal",
+      "company": "Applied Optimal Inc.",
+      "title": "Software Engineering Intern",
+      "startDate": "Jul 2026",
+      "endDate": "Present",
+      "duration": "",
+      "product": "ClubConnect · multi-tenant SaaS",
+      "headline": "From partially connected requirements to secure, usable membership workflows.",
+      "description": [
+        "Delivered membership, roster, activity and role-control work across Flutter, FastAPI and PostgreSQL through 28 merged pull requests.",
+        "Kept birth dates private while exposing derived ages through server-side calculations, role-aware APIs and Supabase policies.",
+        "Rebuilt CSV import/export with row-level errors, duplicate handling and partial success; authored 148 test declarations and reviewed 40 PRs across 25 work items.",
+        "Built two private, human-reviewed LangChain/LangGraph tools for review preparation and engineering catch-up."
+      ],
+      "skills": [
+        "Flutter",
+        "FastAPI",
+        "PostgreSQL",
+        "RLS / RBAC",
+        "Pytest"
+      ],
+      "teamNote": "The product’s launch to 100+ users was a team outcome. PR merge status is user-confirmed; test counts describe authored declarations, not a new passing run.",
+      "art": "clay"
+    },
+    {
+      "id": "inclusifai",
+      "company": "Inclusifai",
+      "title": "Software Engineering Intern",
+      "startDate": "Jan 2026",
+      "endDate": "Mar 2026",
+      "duration": "",
+      "product": "Funding platform · 10+ startups",
+      "headline": "Keeping meetings, funding opportunities and accurate dates in the same workflow.",
+      "description": [
+        "Embedded Jitsi meetings in funding-opportunity cards with join/copy-link actions and automatic cleanup after the call.",
+        "Completed Google and Outlook calendar synchronization with OAuth 2.0, scheduled reminders and integration tests.",
+        "Corrected one-day date drift and enabled exact meeting times through time-zone-safe parsing and a PostgreSQL DATE-to-TIMESTAMP migration."
+      ],
+      "skills": [
+        "React",
+        "TypeScript",
+        "OAuth 2.0",
+        "PostgreSQL",
+        "Jitsi"
+      ],
+      "teamNote": "Calendar completion is confirmed in the updated record. Aria’s AI architecture was reviewed, not implemented by me.",
+      "art": "ochre"
+    },
+    {
+      "id": "pash-motors",
+      "company": "PashMotors",
+      "title": "Software Engineering Intern",
+      "startDate": "Oct 2025",
+      "endDate": "Dec 2025",
+      "duration": "",
+      "product": "VINSecure · vehicle security",
+      "headline": "Tracing customer-facing failures to the layer that actually needed fixing.",
+      "description": [
+        "Investigated registration, verification-provider, camera and dashboard failures through JavaScript, API and device behavior.",
+        "Tested VIN text and image inputs, separating capture and preprocessing failures from TensorFlow inference issues.",
+        "Contributed responsive UI fixes, reproducible defect reports and regression checks with product engineers during release preparation."
+      ],
+      "skills": [
+        "JavaScript",
+        "Node.js",
+        "TensorFlow",
+        "Jest",
+        "API debugging"
+      ],
+      "teamNote": "Shared debugging and pipeline-hardening work—not original model ownership or a count of personally fixed defects.",
+      "art": "navy"
+    },
+    {
+      "id": "ontario-inc",
+      "company": "Ontario Inc.",
+      "title": "AI Engineering Intern",
+      "startDate": "Sep 2024",
+      "endDate": "Feb 2025",
+      "duration": "",
+      "product": "Operational software · 5+ stores",
+      "headline": "Replacing repeated manual checks with tools that managers can review and reuse.",
+      "description": [
+        "Built shared paperwork, inventory and scheduling workflows with React/TypeScript, Python/FastAPI and PostgreSQL.",
+        "Co-led a DoorDash integration with another developer, connecting delivery-order data to store-tablet workflows.",
+        "Added testing, scheduled jobs and Linux/Bash diagnostics, with human review retained in AI-assisted operational tools."
+      ],
+      "skills": [
+        "React",
+        "FastAPI",
+        "PostgreSQL",
+        "Linux",
+        "LangGraph"
+      ],
+      "teamNote": "Co-led integration with Alan. The supplied record does not establish sole ownership of the complete store platform or audited labor savings.",
+      "art": "sage"
+    }
+  ],
+  "projects": [
+    {
+      "id": "sec-document-copilot",
+      "title": "SEC Document Copilot",
+      "year": "2026",
+      "category": "ai",
+      "blurb": "Research the filing. Inspect the evidence.",
+      "description": "A research workspace over 25 annual SEC filings across five companies and five fiscal years. Search, saved conversations and source inspection live together.\n\nFinancial-table extraction preserves row labels, reporting periods and units. Hybrid retrieval combines pgvector similarity with PostgreSQL full-text search through Reciprocal Rank Fusion. Registered evidence and citation/value checks support inspectable answers and no-evidence fallbacks.",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "pgvector",
+        "React"
+      ],
+      "github": "https://github.com/Shmy1234/SEC-Document-Copilot",
+      "metrics": [
+        {
+          "value": "25",
+          "label": "annual filings"
+        },
+        {
+          "value": "4",
+          "label": "routing paths"
+        }
+      ],
+      "highlights": [
+        "Deterministic SEC ingestion and source locators keep values attached to their table context.",
+        "Deep runs are bounded to six model requests, eight tool calls and one grounding retry; these are budgets, not measured savings.",
+        "Public-source capabilities are described here without conflating the separate, user-described LangGraph version. Citation checks do not guarantee factual accuracy."
+      ],
+      "ownership": "Personal project",
+      "model": "sec-document-copilot",
+      "priority": 1
+    },
+    {
+      "id": "accessigo",
+      "title": "AccessiGo",
+      "year": "2025",
+      "category": "ml",
+      "blurb": "Taking an image model beyond the notebook.",
+      "description": "A team-built entrance-photo classification workflow with shared web and mobile clients. I contributed across the model, inference API, interfaces and data protection.\n\nONNX inference export reduced the artifact from 44.4 MB to 14.8 MB. A Flask-to-FastAPI migration preserved existing upload contracts, while in-memory preprocessing and a reused model session kept the serving boundary small.",
+      "tags": [
+        "TensorFlow",
+        "ONNX",
+        "FastAPI",
+        "React Native",
+        "Supabase"
+      ],
+      "github": "https://github.com/AccessiGo/AccessiGo",
+      "metrics": [
+        {
+          "value": "67%",
+          "label": "smaller model artifact"
+        },
+        {
+          "value": "2",
+          "label": "clients · shared API"
+        }
+      ],
+      "highlights": [
+        "The model distinguishes entrance from non-entrance photos. It does not certify wheelchair accessibility or safe physical access.",
+        "Conversion parity checks use eight synthetic inputs at a tolerance of 1e-5; this is not a held-out real-image accuracy benchmark.",
+        "230 documented test cases cover backend, frontend and mocked end-to-end flows. Private storage and per-user PostgreSQL policies protect saved records."
+      ],
+      "ownership": "Team project",
+      "model": "accessigo",
+      "priority": 2
+    },
+    {
+      "id": "skillsnap",
+      "title": "SkillSnapAI",
+      "year": "",
+      "category": "tool",
+      "blurb": "A résumé, a role, and a more useful second look.",
+      "description": "A résumé-feedback application that pairs a PDF with a job description. Users can view structured feedback, keep prior analyses and remove their stored files.\n\nThe application integrates Puter’s feedback, authentication and storage APIs; the displayed ATS score is application feedback, not an independently validated prediction of hiring outcomes.",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Tailwind",
+        "Puter SDK"
+      ],
+      "github": "https://github.com/Shmy1234/SkillSnapAI",
+      "metrics": [],
+      "highlights": [
+        "PDF-to-image previews keep the document beside its analysis.",
+        "Saved feedback, session-aware access and a data-wipe utility complete the product workflow."
+      ],
+      "ownership": "Web application",
+      "model": "skillsnap",
+      "priority": 3
+    },
+    {
+      "id": "pathfinder",
+      "title": "Pathfinder Mastery",
+      "year": "",
+      "category": "tool",
+      "blurb": "Watch a search algorithm find its way.",
+      "description": "An interactive grid for exploring BFS, DFS, Dijkstra and A*. Ordered waypoints make the search visible one segment at a time.\n\nThe original Java Swing application also has a React/TypeScript browser implementation, preserving the algorithm and interaction model while moving rendering to the web.",
+      "tags": [
+        "Java",
+        "React",
+        "TypeScript",
+        "Algorithms"
+      ],
+      "github": "https://github.com/Shmy1234/Pathfinder-Mastery",
+      "metrics": [],
+      "highlights": [
+        "Place a start and ordered waypoints; inspect the resulting paths.",
+        "The illustrated grid in this portfolio is a model; the actual algorithm visualizer is in the linked repository."
+      ],
+      "ownership": "Algorithm visualizer",
+      "model": "pathfinder",
+      "priority": 4
+    },
+    {
+      "id": "trial-of-knight",
+      "title": "Trial of the Knight",
+      "year": "2023",
+      "category": "game",
+      "blurb": "A small knight. A hand-built game loop.",
+      "description": "A 2D platformer in Python and Pygame, with collision handling, sprite states, room puzzles and traps. Building without a game engine made the rendering and input loop part of the project.",
+      "tags": [
+        "Python",
+        "Pygame"
+      ],
+      "github": "https://github.com/Shmy1234/Trial-of-The-Knight-2",
+      "metrics": [],
+      "highlights": [
+        "An early exploration of interactive systems, animation and game state.",
+        "The watercolor diorama is original portfolio artwork, not a screenshot from the game."
+      ],
+      "ownership": "Game project",
+      "model": "trial-of-knight",
+      "priority": 5
+    },
+    {
+      "id": "dungeon-runner",
+      "title": "Dungeon Runner",
+      "year": "2023",
+      "category": "game",
+      "blurb": "A browser adventure without a framework.",
+      "description": "A dungeon crawler written in HTML, CSS and JavaScript. Rendering, input handling and level state are implemented directly against browser primitives.",
+      "tags": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "github": "https://github.com/Shmy1234/Runner-Dungeon-2",
+      "metrics": [],
+      "highlights": [
+        "Explore the live browser game or inspect the source.",
+        "The diorama is an illustration of the project rather than a live game simulation."
+      ],
+      "ownership": "Game project",
+      "model": "dungeon-runner",
+      "priority": 6,
+      "liveUrl": "https://runner-dungeon-2.vercel.app/web/"
+    }
+  ]
+}
