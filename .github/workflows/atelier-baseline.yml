@@ -1,0 +1,39 @@
+name: Atelier preparation baseline
+on:
+  push:
+    branches: [design/atelier-redesign-plan]
+    paths: [.github/workflows/atelier-baseline.yml]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d9d0cbbc6b7cd43583810f120ccfcc636201f5e6
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Clean install of unchanged lockfile
+        run: npm ci
+      - name: Source guards at PREP
+        continue-on-error: true
+        run: node --test scripts/check-atelier-baseline.test.mjs
+      - name: Type check at PREP
+        continue-on-error: true
+        run: ./node_modules/.bin/tsc --noEmit --incremental false
+      - name: Lint at PREP (noninteractive)
+        continue-on-error: true
+        run: timeout 90s npm run lint < /dev/null
+      - name: Build at PREP (fresh output, no tracked cache evidence)
+        continue-on-error: true
+        run: |
+          rm -rf .next
+          npm run build < /dev/null
