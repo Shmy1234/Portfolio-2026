@@ -1,6 +1,4 @@
-"use client";
-
-import { createContext, useContext, useState, useCallback, useEffect, ReactNode } from "react";
+import { createContext, useContext, useState, useCallback, ReactNode } from "react";
 
 export type ThemeMode = "autumn" | "night" | "winter";
 
@@ -14,13 +12,6 @@ const ThemeContext = createContext<ThemeContextType | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<ThemeMode>("autumn");
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.remove("theme-autumn", "theme-night", "theme-winter");
-    root.classList.add(`theme-${theme}`);
-    return () => { root.classList.remove(`theme-${theme}`); };
-  }, [theme]);
 
   const cycleTheme = useCallback(() => {
     setTheme((current) => {
