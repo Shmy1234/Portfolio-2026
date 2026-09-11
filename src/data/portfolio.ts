@@ -53,18 +53,18 @@ export interface Award {
 export const profile = {
   name: "Sahil Regonda",
   location: "Toronto, Ontario",
-  citizenship: "USA & Canada",
+  citizenship: "U.S. and Canadian citizen",
   university: "University of Toronto",
-  degree: "B.S. Computer Science and Mathematics",
+  degree: "B.Sc. — Computer Science major; Mathematics and Statistics minors",
   deansList: "Dean's List (2x)",
-  gpa: "3.54",
+  gpa: "3.49/4.00",
   graduation: "Expected May 2028",
   email: "sahil.regonda@mail.utoronto.ca",
   linkedin: "https://www.linkedin.com/in/sahilregonda/",
   github: "https://github.com/Shmy1234",
   tagline: "Software engineer working on full-stack products and the machine learning inside them.",
   intro:
-    "CS and Mathematics at the University of Toronto, 3.54 GPA, two-time Dean's List, graduating May 2028. Four engineering internships so far, across multi-tenant SaaS, product quality, and operations automation. On my own time I train and deploy models end to end: a CNN that scores building accessibility from a photo in under two seconds, and a retrieval system over SEC filings that cites its sources or reports that it has none.",
+    "Four engineering internships so far, across multi-tenant SaaS, product quality, and operations automation. On my own time I train and deploy models end to end: a CNN that scores building accessibility from a photo in under two seconds, and a retrieval system over SEC filings that cites its sources or reports that it has none.",
   about: [
     "Most of my work sits between product code and model code, and I'm comfortable on either side of that line.",
     "The parts I tend to own are the ones that get skipped. Converting a trained model into something small enough to actually deploy, then proving the conversion didn't change its output. Making a permission rule agree across the client, the API, the JWT claims, and the database policy instead of just the first one. Writing the regression test from the production failure that caused it.",
@@ -269,7 +269,7 @@ export const awards: Award[] = [
 ];
 
 export const chatbotKnowledge = {
-  summary: `Sahil Regonda is a software engineer studying Computer Science and Mathematics at the University of Toronto, with a 3.54 GPA, two-time Dean's List recognition, and graduation expected May 2028. He holds dual USA and Canada citizenship and is based in Toronto. His work sits between product code and model code: full-stack features on multi-tenant SaaS, plus training and deploying models end to end.`,
+  summary: `${profile.name} is a software engineer studying at ${profile.university}: ${profile.degree}. GPA ${profile.gpa}; ${profile.deansList}; ${profile.graduation}. ${profile.citizenship}, based in ${profile.location}. His work sits between product code and model code: full-stack features on multi-tenant SaaS, plus training and deploying models end to end.`,
 
   skills: `Sahil's technical skills:
 - Languages: Python, TypeScript, JavaScript, Java, C++, C, SQL, HTML/CSS
@@ -289,13 +289,13 @@ export const chatbotKnowledge = {
 - Software Engineer Intern, PashMotors (VINSecure), Oct-Dec 2025. Built a 25-combination browser and device compatibility matrix, documented 50+ defects, found verification emails silently failing on Yahoo, Outlook, and Proton Mail, and improved refresh performance an estimated 20%. Improved VIN recognition an estimated 10% across 20+ capture scenarios and cut issue turnaround an estimated 30%. Pipeline hardening, not model ownership.
 - AI Automation Engineer, Ontario Inc., Sep 2024-Feb 2025. Automated an estimated 80% of recurring paperwork across 5+ convenience stores, reduced inventory and schedule review time an estimated 60%, and co-led a DoorDash API integration. Kept manager review in front of every ordering and staffing action.`,
 
-  contact: `You can reach Sahil at:
-- Email: sahil.regonda@mail.utoronto.ca
-- LinkedIn: linkedin.com/in/sahilregonda
-- GitHub: github.com/Shmy1234
-He is open to software engineering, AI engineering, and machine learning roles.`,
+  contact: `You can reach ${profile.name} at:
+- Email: ${profile.email}
+- LinkedIn: ${profile.linkedin}
+- GitHub: ${profile.github}
+${profile.availability}`,
 
-  education: `Sahil is pursuing a B.S. in Computer Science and Mathematics at the University of Toronto, graduating May 2028, with a 3.54 GPA and two-time Dean's List recognition. Relevant coursework includes Data Structures and Algorithms, Object-Oriented Programming, Software Engineering, Computer Architecture, Databases, Artificial Intelligence, Machine Learning, and Deep Learning.`,
+  education: `${profile.name} is pursuing a ${profile.degree} at ${profile.university}. ${profile.graduation}; GPA ${profile.gpa}; ${profile.deansList}. Relevant coursework includes Data Structures and Algorithms, Object-Oriented Programming, Software Engineering, Computer Architecture, Databases, Artificial Intelligence, Machine Learning, and Deep Learning.`,
 };
 
 export const suggestedPrompts = [

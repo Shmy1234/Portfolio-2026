@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local verification artifacts (tracked .next cleanup is a separate task)
+.next/
+*.tsbuildinfo
+test-results/
+__pycache__/

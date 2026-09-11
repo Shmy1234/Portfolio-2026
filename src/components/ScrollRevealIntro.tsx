@@ -1,117 +1,31 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import { ChevronDown } from "lucide-react";
+import { ArrowDown, ArrowRight, Mail } from "lucide-react";
+import { profile } from "@/data/portfolio";
+import { AtelierScene } from "@/components/atelier/scene/AtelierScene";
 
-interface ScrollRevealIntroProps {
+export interface ScrollRevealIntroProps {
+  /** Compatibility hook for the explicit Explore link; never a loading gate. */
   onScrollComplete?: () => void;
 }
 
+/** Visible-first foundation. Chat 5 owns the signature choreography, not this gate. */
 export function ScrollRevealIntro({ onScrollComplete }: ScrollRevealIntroProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end start"]
-  });
-
-  // Transform values based on scroll
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.8]);
-  const y = useTransform(scrollYProgress, [0, 0.5], [0, -100]);
-  const blur = useTransform(scrollYProgress, [0, 0.5], [0, 10]);
-
   return (
-    <div ref={containerRef} className="h-screen relative">
-      <motion.div
-        style={{ opacity, scale, y }}
-        className="fixed inset-0 flex flex-col items-center justify-center z-40 pointer-events-none"
-      >
-        <motion.div
-          style={{ 
-            filter: useTransform(blur, (v) => `blur(${v}px)`)
-          }}
-          className="text-center px-4"
-        >
-          {/* Animated greeting */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="mb-4"
-          >
-            <span className="font-heading text-lg md:text-xl text-accent italic">
-              Welcome to my portfolio
-            </span>
-          </motion.div>
-
-          {/* Main name with paint effect */}
-          <motion.h1
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.5, type: "spring", stiffness: 100 }}
-            className="font-heading text-4xl md:text-6xl lg:text-7xl font-bold text-primary mb-6"
-          >
-            <span className="relative">
-              Sahil Regonda
-              <motion.span
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.8, delay: 1.2 }}
-                className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-paint-gold via-paint-sienna to-paint-teal origin-left"
-              />
-            </span>
-          </motion.h1>
-
-          {/* Tagline */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.9 }}
-            className="font-body text-base md:text-lg text-foreground/80 max-w-2xl mx-auto leading-relaxed"
-          >
-            I'm Sahil, and I have over a year of programming experience working with various online, brick-and-mortar, and non-profit companies in Python, Java, JavaScript/TypeScript, and more.
-          </motion.p>
-
-          {/* Scroll indicator */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 1.5 }}
-            className="mt-12"
-          >
-            <motion.div
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-              className="flex flex-col items-center gap-2 text-foreground/50"
-            >
-              <span className="font-body text-sm">Scroll to explore</span>
-              <ChevronDown className="w-5 h-5" />
-            </motion.div>
-          </motion.div>
-        </motion.div>
-
-        {/* Background paint splatters */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <motion.div
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 0.1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.3 }}
-            className="absolute top-1/4 left-1/4 w-64 h-64 rounded-full bg-paint-gold blur-3xl"
-          />
-          <motion.div
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 0.1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.5 }}
-            className="absolute bottom-1/4 right-1/4 w-48 h-48 rounded-full bg-paint-teal blur-3xl"
-          />
-          <motion.div
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 0.08, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.7 }}
-            className="absolute top-1/3 right-1/3 w-32 h-32 rounded-full bg-paint-sienna blur-2xl"
-          />
+    <section id="intro" aria-labelledby="intro-heading" tabIndex={-1} className="atelier-intro scroll-mt-nav">
+      <div className="container mx-auto px-4 atelier-intro-grid">
+        <div className="atelier-intro-copy">
+          <p className="atelier-kicker">The Engineer’s Atelier</p>
+          <h1 id="intro-heading" className="font-heading text-5xl md:text-6xl lg:text-7xl font-bold text-primary">{profile.name}</h1>
+          <p className="font-body text-lg leading-relaxed text-foreground max-w-xl">{profile.tagline}</p>
+          <div className="flex flex-wrap gap-3">
+            <a href="#projects" className="atelier-button atelier-button-primary">View Projects <ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
+            <a href={`mailto:${profile.email}`} className="atelier-button"><Mail className="w-4 h-4" aria-hidden="true" /> Email Sahil</a>
+          </div>
+          <a href="#about" onClick={onScrollComplete} className="inline-flex items-center gap-2 text-sm text-foreground underline underline-offset-4">
+            Explore the studio <ArrowDown className="w-4 h-4" aria-hidden="true" />
+          </a>
         </div>
-      </motion.div>
-    </div>
+        <AtelierScene />
+      </div>
+    </section>
   );
 }
