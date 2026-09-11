@@ -151,7 +151,7 @@ export const projects: Project[] = [
     description:
       "A pathfinding visualizer with ordered waypoints, segment-by-segment routes, coordinate controls, undo, and restart. The browser version ports the original Java Swing application to React and TypeScript while preserving the algorithms and interaction model.",
     github: "https://github.com/Shmy1234/Pathfinder-Mastery",
-    liveUrl: "https://pathfinding-algorithms-olive.vercel.app",
+    liveUrl: "https://pathfinder-mastery.vercel.app/",
     year: "2026",
     category: "algorithms",
     tags: ["React", "TypeScript", "Java", "Vite", "Graph Algorithms"],
@@ -181,7 +181,6 @@ export const projects: Project[] = [
     description:
       "Procedural mazes and puzzles with no framework and no build step. Rendering, input handling, and level state are written directly against the DOM and canvas.",
     github: "https://github.com/Shmy1234/Runner-Dungeon-2",
-    liveUrl: "https://runner-dungeon-2.vercel.app/web/",
     year: "2023",
     category: "game",
     tags: ["JavaScript", "HTML", "CSS"],

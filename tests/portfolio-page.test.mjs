@@ -47,7 +47,8 @@ test("renders the approved six projects and links", () => {
   assert.match(page, /https:\/\/github\.com\/Shmy1234\/SkillSnapAI/);
   assert.match(page, /https:\/\/skill-snap-ai-theta\.vercel\.app\//);
   assert.match(page, /https:\/\/github\.com\/Shmy1234\/Pathfinder-Mastery/);
-  assert.match(page, /https:\/\/pathfinding-algorithms-olive\.vercel\.app/);
+  assert.match(page, /https:\/\/pathfinder-mastery\.vercel\.app\//);
+  assert.doesNotMatch(page, /pathfinding-algorithms-olive|runner-dungeon-2\.vercel\.app/i);
   assert.doesNotMatch(page, /98%|under two seconds|222.*passing backend tests/i);
 });
 

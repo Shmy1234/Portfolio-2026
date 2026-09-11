@@ -110,7 +110,7 @@ Do not invent accuracy, placement, user, or hiring-outcome metrics.
 Describe a pathfinding visualizer implementing BFS, DFS, Dijkstra, and A* with ordered waypoints and animated grid exploration. Note that the browser version ports the original Java Swing application to React and TypeScript while preserving algorithm behavior. Include:
 
 - Source: `https://github.com/Shmy1234/Pathfinder-Mastery`
-- Live application: `https://pathfinding-algorithms-olive.vercel.app`
+- Live application: `https://pathfinder-mastery.vercel.app/`
 - Year: 2026
 
 Do not invent educational-effectiveness or runtime-performance results.
@@ -164,7 +164,7 @@ Removing the fake form removes a misleading success state and eliminates a silen
 - `npm run build` succeeds.
 - The rendered page contains five experience entries, with Seagulls Labs first.
 - The rendered page contains exactly six projects, including SkillSnapAI and Pathfinder Mastery with correct source links.
-- Pathfinder Mastery and SkillSnapAI expose their verified live links.
+- Pathfinder Mastery and SkillSnapAI expose their verified live links; Dungeon Runner does not expose its retired 404 deployment.
 - No source or rendered copy contains GPA, Dean's List, "aspiring," "Welcome to my portfolio," or "over a year of programming experience."
 - No contact form, artificial submission delay, browser-console submission, or false success message remains.
 - Every LinkedIn link uses `https://www.linkedin.com/in/sahilrr/`.

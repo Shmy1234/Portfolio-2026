@@ -68,7 +68,8 @@ test("renders the approved six projects and links", () => {
   assert.match(page, /https:\/\/github\.com\/Shmy1234\/SkillSnapAI/);
   assert.match(page, /https:\/\/skill-snap-ai-theta\.vercel\.app\//);
   assert.match(page, /https:\/\/github\.com\/Shmy1234\/Pathfinder-Mastery/);
-  assert.match(page, /https:\/\/pathfinding-algorithms-olive\.vercel\.app/);
+  assert.match(page, /https:\/\/pathfinder-mastery\.vercel\.app\//);
+  assert.doesNotMatch(page, /pathfinding-algorithms-olive|runner-dungeon-2\.vercel\.app/i);
   assert.doesNotMatch(page, /98%|under two seconds|222.*passing backend tests/i);
 });
 
@@ -493,7 +494,7 @@ Use these objects:
   description:
     "A pathfinding visualizer with ordered waypoints, segment-by-segment routes, coordinate controls, undo, and restart. The browser version ports the original Java Swing application to React and TypeScript while preserving the algorithms and interaction model.",
   github: "https://github.com/Shmy1234/Pathfinder-Mastery",
-  liveUrl: "https://pathfinding-algorithms-olive.vercel.app",
+  liveUrl: "https://pathfinder-mastery.vercel.app/",
   year: "2026",
   category: "algorithms",
   tags: ["React", "TypeScript", "Java", "Vite", "Graph Algorithms"],
@@ -618,7 +619,7 @@ Expected: no output. If VS Code still displays MD012, save or reload the editor 
 
 - [ ] **Step 5: Check public project and demo links**
 
-Run `curl -IL --max-time 20` against all six repository URLs and each configured `liveUrl`.
+Run `curl -IL --max-time 20` against all six repository URLs and each configured `liveUrl`. Remove a configured demo link if its deployment is retired and no working canonical replacement exists.
 
 Expected: every URL resolves to an HTTP success or redirect response without DNS or connection failure.
 
