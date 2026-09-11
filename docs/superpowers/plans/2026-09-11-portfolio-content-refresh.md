@@ -23,74 +23,60 @@
 
 ---
 
-### Task 1: Add editorial and structure contract tests
+### Task 1: Add rendered-page contract tests
 
 **Files:**
-- Create: `tests/portfolio-content.test.mjs`
+- Create: `tests/portfolio-page.test.mjs`
 - Modify: `package.json:6-11`
 
 **Interfaces:**
-- Consumes: Portfolio source files as UTF-8 text.
-- Produces: `npm run test:content`, a dependency-free validation command used by all later tasks.
+- Consumes: The portfolio's rendered HTML at `PORTFOLIO_URL`.
+- Produces: `npm run test:content`, a dependency-free smoke-test command used by all later tasks while the Next.js development server is running.
 
-- [ ] **Step 1: Write the failing source-contract tests**
+- [ ] **Step 1: Write the failing rendered-page tests**
 
-Create `tests/portfolio-content.test.mjs`:
+Create `tests/portfolio-page.test.mjs`:
 
 ```js
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import test from "node:test";
 
-const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-const portfolio = read("src/data/portfolio.ts");
-const intro = read("src/components/ScrollRevealIntro.tsx");
-const hero = read("src/components/HeroSection.tsx");
-const experienceComponent = read("src/components/ExperienceSection.tsx");
-const contact = read("src/components/ContactSection.tsx");
-const section = (source, start, end) => source.slice(source.indexOf(start), source.indexOf(end));
+const portfolioUrl = process.env.PORTFOLIO_URL ?? "http://127.0.0.1:3100";
+const response = await fetch(portfolioUrl);
+assert.equal(response.ok, true, `Expected ${portfolioUrl} to respond successfully`);
+const page = await response.text();
 
-test("professional positioning excludes requested and unsupported copy", () => {
-  const copy = `${portfolio}\n${intro}\n${hero}`;
-  assert.doesNotMatch(copy, /3\.54|dean(?:'|’)s list|welcome to my portfolio|over a year of programming experience|\baspiring\b/i);
-  assert.match(portfolio, /https:\/\/www\.linkedin\.com\/in\/sahilrr\//);
-  assert.doesNotMatch(portfolio, /linkedin\.com\/in\/sahilregonda/);
+test("renders the approved professional positioning", () => {
+  assert.match(page, /Software engineer building dependable full-stack and AI products\./);
+  assert.doesNotMatch(page, /3\.54|dean(?:'|’)s list|welcome to my portfolio|over a year of programming experience|\baspiring\b/i);
+  assert.match(page, /https:\/\/www\.linkedin\.com\/in\/sahilrr\//);
+  assert.doesNotMatch(page, /linkedin\.com\/in\/sahilregonda/);
 });
 
-test("experience data contains five roles in reverse chronological order", () => {
-  const block = section(portfolio, "export const experiences", "export const awards");
-  const ids = [...block.matchAll(/\bid:\s*"([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(ids, ["seagulls-labs", "applied-optimal", "inclusifai", "pash-motors", "ontario-inc"]);
-  assert.doesNotMatch(block, /\bduration:/);
-  assert.doesNotMatch(block, /estimated\s+\d+%/i);
-  assert.doesNotMatch(experienceComponent, /experience\.duration/);
+test("renders five experience entries in reverse chronological order", () => {
+  const companies = ["Seagulls Labs", "Applied Optimal Inc.", "Inclusifai", "PashMotors", "Ontario Inc."];
+  const positions = companies.map((company) => page.indexOf(company));
+  positions.forEach((position, index) => assert.notEqual(position, -1, `${companies[index]} is missing`));
+  assert.deepEqual([...positions].sort((a, b) => a - b), positions);
+  assert.doesNotMatch(page, /estimated\s+\d+%|\(\d+\s+mos\)/i);
 });
 
-test("project data contains the approved six projects and links", () => {
-  const block = section(portfolio, "export const projects", "export const experiences");
-  const ids = [...block.matchAll(/\bid:\s*"([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(ids, ["accessigo", "sec-document-copilot", "skillsnap-ai", "pathfinder-mastery", "trial-of-knight", "dungeon-runner"]);
-  assert.match(block, /https:\/\/github\.com\/Shmy1234\/SkillSnapAI/);
-  assert.match(block, /https:\/\/skill-snap-ai-theta\.vercel\.app\//);
-  assert.match(block, /https:\/\/github\.com\/Shmy1234\/Pathfinder-Mastery/);
-  assert.match(block, /https:\/\/pathfinding-algorithms-olive\.vercel\.app/);
-  assert.doesNotMatch(block, /98%|under two seconds|222.*passing backend tests/i);
+test("renders the approved six projects and links", () => {
+  ["AccessiGo", "SEC Document Copilot", "SkillSnapAI", "Pathfinder Mastery", "Trial of the Knight", "Dungeon Runner"].forEach((project) => {
+    assert.match(page, new RegExp(project), `${project} is missing`);
+  });
+  assert.match(page, /https:\/\/github\.com\/Shmy1234\/SkillSnapAI/);
+  assert.match(page, /https:\/\/skill-snap-ai-theta\.vercel\.app\//);
+  assert.match(page, /https:\/\/github\.com\/Shmy1234\/Pathfinder-Mastery/);
+  assert.match(page, /https:\/\/pathfinding-algorithms-olive\.vercel\.app/);
+  assert.doesNotMatch(page, /98%|under two seconds|222.*passing backend tests/i);
 });
 
-test("contact section has direct links and no simulated form", () => {
-  assert.doesNotMatch(contact, /<form|setTimeout|console\.log|contactSchema|Message Sent/i);
-  assert.match(contact, /mailto:/);
-  assert.match(contact, /profile\.linkedin/);
-  assert.match(contact, /profile\.github/);
-});
-
-test("TypeScript aliases do not rely on deprecated baseUrl", () => {
-  const rootConfig = JSON.parse(read("tsconfig.json"));
-  const appConfig = JSON.parse(read("tsconfig.app.json"));
-  assert.equal(rootConfig.compilerOptions.baseUrl, undefined);
-  assert.equal(appConfig.compilerOptions.baseUrl, undefined);
-  assert.deepEqual(rootConfig.compilerOptions.paths["@/*"], ["./src/*"]);
-  assert.deepEqual(appConfig.compilerOptions.paths["@/*"], ["./src/*"]);
+test("renders direct contact actions without a message form", () => {
+  assert.doesNotMatch(page, /<form\b|Message Sent/i);
+  assert.match(page, /mailto:sahil\.regonda@mail\.utoronto\.ca/);
+  assert.match(page, /https:\/\/www\.linkedin\.com\/in\/sahilrr\//);
+  assert.match(page, /https:\/\/github\.com\/Shmy1234/);
 });
 ```
 
@@ -99,19 +85,19 @@ test("TypeScript aliases do not rely on deprecated baseUrl", () => {
 Add this script to `package.json`:
 
 ```json
-"test:content": "node --test tests/portfolio-content.test.mjs"
+"test:content": "node --test tests/portfolio-page.test.mjs"
 ```
 
 - [ ] **Step 3: Run the tests to verify the current site violates the new contract**
 
-Run: `npm run test:content`
+Start the current app with `npm run dev -- -p 3100`, then run `npm run test:content` in a second terminal.
 
-Expected: FAIL for professional positioning, five-role experience order, six-project inventory, contact form removal, and `baseUrl` removal.
+Expected: 4 FAIL for professional positioning, five-role experience order, six-project inventory, and contact form removal.
 
 - [ ] **Step 4: Commit the tests**
 
 ```bash
-git add tests/portfolio-content.test.mjs package.json
+git add tests/portfolio-page.test.mjs package.json
 git commit -m "test: define portfolio content contract"
 ```
 
@@ -122,7 +108,7 @@ git commit -m "test: define portfolio content contract"
 **Files:**
 - Modify: `tsconfig.json:20`
 - Modify: `tsconfig.app.json:24`
-- Test: `tests/portfolio-content.test.mjs`
+- Test: TypeScript resolved configuration and compiler output
 
 **Interfaces:**
 - Consumes: Existing `@/* -> ./src/*` path aliases.
@@ -130,9 +116,9 @@ git commit -m "test: define portfolio content contract"
 
 - [ ] **Step 1: Run the focused test to confirm the diagnostic source**
 
-Run: `node --test --test-name-pattern="TypeScript aliases" tests/portfolio-content.test.mjs`
+Run: `./node_modules/.bin/tsc --showConfig -p tsconfig.json | rg 'baseUrl'`
 
-Expected: FAIL because both configurations define `compilerOptions.baseUrl`.
+Expected: output contains `"baseUrl": "./"`, confirming the diagnostic source.
 
 - [ ] **Step 2: Remove only the two `baseUrl` properties**
 
@@ -148,9 +134,9 @@ Use the existing expanded formatting in `tsconfig.json` and compact formatting i
 
 - [ ] **Step 3: Verify aliases and configuration**
 
-Run: `node --test --test-name-pattern="TypeScript aliases" tests/portfolio-content.test.mjs`
+Run: `./node_modules/.bin/tsc --showConfig -p tsconfig.json | rg 'baseUrl'`
 
-Expected: PASS.
+Expected: `rg` exits 1 with no output because the resolved configuration no longer contains `baseUrl`.
 
 Run: `./node_modules/.bin/tsc --noEmit --incremental false`
 
@@ -171,7 +157,7 @@ git commit -m "fix: remove deprecated TypeScript baseUrl"
 - Modify: `src/data/portfolio.ts:53-92,271-308`
 - Modify: `src/components/ScrollRevealIntro.tsx:39-74`
 - Modify: `src/components/HeroSection.tsx:55-156`
-- Test: `tests/portfolio-content.test.mjs`
+- Test: `tests/portfolio-page.test.mjs`
 
 **Interfaces:**
 - Consumes: Existing `profile` fields used by the Navbar, Hero, and Contact components.
@@ -179,7 +165,7 @@ git commit -m "fix: remove deprecated TypeScript baseUrl"
 
 - [ ] **Step 1: Run the focused positioning test**
 
-Run: `node --test --test-name-pattern="professional positioning" tests/portfolio-content.test.mjs`
+Run: `node --test --test-name-pattern="professional positioning" tests/portfolio-page.test.mjs`
 
 Expected: FAIL on GPA, Dean's List, short-tenure copy, unsupported estimates, and the old LinkedIn URL.
 
@@ -250,7 +236,7 @@ education: `Sahil is pursuing a B.Sc. in Computer Science at the University of T
 
 - [ ] **Step 5: Re-run the focused positioning test**
 
-Run: `node --test --test-name-pattern="professional positioning" tests/portfolio-content.test.mjs`
+Run: `node --test --test-name-pattern="professional positioning" tests/portfolio-page.test.mjs`
 
 Expected: PASS.
 
@@ -268,7 +254,7 @@ git commit -m "feat: strengthen portfolio positioning"
 **Files:**
 - Modify: `src/data/portfolio.ts:22-42,169-253`
 - Modify: `src/components/ExperienceSection.tsx:88-105`
-- Test: `tests/portfolio-content.test.mjs`
+- Test: `tests/portfolio-page.test.mjs`
 
 **Interfaces:**
 - Consumes: `Experience` fields `id`, `title`, `company`, optional `location`, `startDate`, `endDate`, `headline`, `description`, optional `teamNote`, and optional `skills`.
@@ -276,7 +262,7 @@ git commit -m "feat: strengthen portfolio positioning"
 
 - [ ] **Step 1: Run the focused experience test**
 
-Run: `node --test --test-name-pattern="experience data" tests/portfolio-content.test.mjs`
+Run: `node --test --test-name-pattern="experience entries" tests/portfolio-page.test.mjs`
 
 Expected: FAIL because Seagulls is missing and duration values remain.
 
@@ -382,7 +368,7 @@ Follow the Seagulls object with these exact entries:
 
 - [ ] **Step 4: Run the experience test**
 
-Run: `node --test --test-name-pattern="experience data" tests/portfolio-content.test.mjs`
+Run: `node --test --test-name-pattern="experience entries" tests/portfolio-page.test.mjs`
 
 Expected: PASS.
 
@@ -400,7 +386,7 @@ git commit -m "feat: add Seagulls experience"
 **Files:**
 - Modify: `src/data/portfolio.ts:6-20,94-167,280-285`
 - Modify: `src/components/ProjectsSection.tsx:6-10`
-- Test: `tests/portfolio-content.test.mjs`
+- Test: `tests/portfolio-page.test.mjs`
 
 **Interfaces:**
 - Consumes: Existing `Project` card contract.
@@ -408,7 +394,7 @@ git commit -m "feat: add Seagulls experience"
 
 - [ ] **Step 1: Run the focused project test**
 
-Run: `node --test --test-name-pattern="project data" tests/portfolio-content.test.mjs`
+Run: `node --test --test-name-pattern="six projects" tests/portfolio-page.test.mjs`
 
 Expected: FAIL because SkillSnapAI and Pathfinder Mastery are missing.
 
@@ -524,7 +510,7 @@ Set Trial of the Knight and Dungeon Runner priorities to 5 and 6. Keep their des
 
 - [ ] **Step 5: Run the project and positioning tests**
 
-Run: `node --test --test-name-pattern="project data|professional positioning" tests/portfolio-content.test.mjs`
+Run: `node --test --test-name-pattern="six projects|professional positioning" tests/portfolio-page.test.mjs`
 
 Expected: PASS.
 
@@ -541,7 +527,7 @@ git commit -m "feat: expand portfolio to six projects"
 
 **Files:**
 - Modify: `src/components/ContactSection.tsx:1-320`
-- Test: `tests/portfolio-content.test.mjs`
+- Test: `tests/portfolio-page.test.mjs`
 
 **Interfaces:**
 - Consumes: `profile.email`, `profile.linkedin`, `profile.github`, and `profile.availability`.
@@ -549,7 +535,7 @@ git commit -m "feat: expand portfolio to six projects"
 
 - [ ] **Step 1: Run the focused contact test**
 
-Run: `node --test --test-name-pattern="contact section" tests/portfolio-content.test.mjs`
+Run: `node --test --test-name-pattern="direct contact" tests/portfolio-page.test.mjs`
 
 Expected: FAIL because the component contains a form, artificial delay, console log, and false success message.
 
@@ -575,7 +561,7 @@ Use visible labels `Email me`, `LinkedIn`, and `GitHub`. End with `profile.avail
 
 - [ ] **Step 3: Run the focused contact test**
 
-Run: `node --test --test-name-pattern="contact section" tests/portfolio-content.test.mjs`
+Run: `node --test --test-name-pattern="direct contact" tests/portfolio-page.test.mjs`
 
 Expected: PASS.
 
@@ -592,7 +578,7 @@ git commit -m "fix: replace simulated contact form"
 
 **Files:**
 - Modify if verification finds an issue: files already listed above only
-- Test: `tests/portfolio-content.test.mjs`
+- Test: `tests/portfolio-page.test.mjs`
 
 **Interfaces:**
 - Consumes: Completed content and component changes.
@@ -602,7 +588,7 @@ git commit -m "fix: replace simulated contact form"
 
 Run: `npm run test:content`
 
-Expected: 5 tests pass, 0 fail.
+Expected: 4 tests pass, 0 fail.
 
 - [ ] **Step 2: Run TypeScript and whitespace checks**
 
@@ -656,6 +642,6 @@ Expected: all commands pass.
 If verification required a correction:
 
 ```bash
-git add tests/portfolio-content.test.mjs package.json tsconfig.json tsconfig.app.json src/data/portfolio.ts src/components/ScrollRevealIntro.tsx src/components/HeroSection.tsx src/components/ExperienceSection.tsx src/components/ProjectsSection.tsx src/components/ContactSection.tsx
+git add tests/portfolio-page.test.mjs package.json tsconfig.json tsconfig.app.json src/data/portfolio.ts src/components/ScrollRevealIntro.tsx src/components/HeroSection.tsx src/components/ExperienceSection.tsx src/components/ProjectsSection.tsx src/components/ContactSection.tsx
 git commit -m "fix: address portfolio verification findings"
 ```
