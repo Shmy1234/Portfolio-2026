@@ -1,3 +1,7 @@
+# Current authorization: integrated revision 2
+
+Read `context/REVISION_2.md` first. It supersedes revision 1’s worker dispatch, four-entry content lock and pending asset status for `feat/atelier-interactive-v2`. The owner authorized full integrated implementation and a PR to main, not an automatic merge/deployment. Preserve notebook engine/control hashes. Other worker branches remain untouched.
+
 # Sahil's Atelier: repository instructions
 
 Read `context/README.md`, `context/PORTFOLIO.md`, `context/DESIGN.md`, `context/PLAN.md`, and your role in `context/CHAT_PROMPTS.md` before editing. Read `context/STATE.md` and the current task/PR again at each checkpoint. This is a redesign of the existing Next.js portfolio, not a new application.

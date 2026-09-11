@@ -1,3 +1,5 @@
+> Historical revision 1. For the approved integrated implementation, use `REVISION_2.md`. New art, five employers, six projects, no public GPA and delivered assets supersede conflicting requirements below. Other worker branches are not modified.
+
 # Motion storyboard
 
 Design proposals, not implemented effects. Chat 5 owns reusable motion/runtime; section owners use documented components or local variants. Reuse installed framer-motion first. Do not import from motion/react unless the coordinator deliberately installs/migrates that package. Do not add GSAP/Lenis/another scroll scheduler without a measured need and coordinator approval.

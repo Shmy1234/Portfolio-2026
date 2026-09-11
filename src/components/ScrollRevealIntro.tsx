@@ -1,31 +1,29 @@
-import { ArrowDown, ArrowRight, Mail } from "lucide-react";
-import { profile } from "@/data/portfolio";
-import { AtelierScene } from "@/components/atelier/scene/AtelierScene";
-
-export interface ScrollRevealIntroProps {
-  /** Compatibility hook for the explicit Explore link; never a loading gate. */
-  onScrollComplete?: () => void;
-}
-
-/** Visible-first foundation. Chat 5 owns the signature choreography, not this gate. */
-export function ScrollRevealIntro({ onScrollComplete }: ScrollRevealIntroProps) {
-  return (
-    <section id="intro" aria-labelledby="intro-heading" tabIndex={-1} className="atelier-intro scroll-mt-nav">
-      <div className="container mx-auto px-4 atelier-intro-grid">
-        <div className="atelier-intro-copy">
-          <p className="atelier-kicker">The Engineer’s Atelier</p>
-          <h1 id="intro-heading" className="font-heading text-5xl md:text-6xl lg:text-7xl font-bold text-primary">{profile.name}</h1>
-          <p className="font-body text-lg leading-relaxed text-foreground max-w-xl">{profile.tagline}</p>
-          <div className="flex flex-wrap gap-3">
-            <a href="#projects" className="atelier-button atelier-button-primary">View Projects <ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
-            <a href={`mailto:${profile.email}`} className="atelier-button"><Mail className="w-4 h-4" aria-hidden="true" /> Email Sahil</a>
-          </div>
-          <a href="#about" onClick={onScrollComplete} className="inline-flex items-center gap-2 text-sm text-foreground underline underline-offset-4">
-            Explore the studio <ArrowDown className="w-4 h-4" aria-hidden="true" />
-          </a>
+'use client';
+import {useRef} from 'react';
+import {useScroll} from 'framer-motion';
+import {ArrowDown,ArrowUpRight,Download} from 'lucide-react';
+import {profile} from '@/data/portfolio';
+import {AtelierScene} from './atelier/scene/AtelierScene';
+export interface ScrollRevealIntroProps {onScrollComplete?:()=>void;}
+export function ScrollRevealIntro({onScrollComplete}:ScrollRevealIntroProps) {
+  const ref=useRef<HTMLElement>(null);
+  const {scrollYProgress}=useScroll({target:ref,offset:['start start','end start']});
+  return <section ref={ref} id="intro" aria-labelledby="intro-heading" tabIndex={-1} className="atelier-intro studio-hero">
+    <div className="studio-hero-grid">
+      <div className="studio-hero-copy">
+        <span className="hero-edition">ENGINEERING / WITH A LITTLE IMAGINATION</span>
+        <p className="hero-greeting">Hello, I’m</p>
+        <h1 id="intro-heading">{profile.name}</h1>
+        <p className="hero-position">{profile.tagline}</p>
+        <p className="hero-note">{profile.intro}</p>
+        <div className="hero-actions">
+          <a href="#projects" className="atelier-button atelier-button-primary">Explore my work <ArrowUpRight size={18} aria-hidden="true"/></a>
+          <a href={profile.resume} className="atelier-button" download><Download size={17} aria-hidden="true"/> Résumé</a>
         </div>
-        <AtelierScene />
+        <div className="hero-location"><span className="ink-dot" aria-hidden="true"/>{profile.location} <span aria-hidden="true">/</span> University of Toronto</div>
       </div>
-    </section>
-  );
+      <AtelierScene className="hero-sculpture" progress={scrollYProgress}/>
+    </div>
+    <div className="hero-bottom"><a href="#about" onClick={onScrollComplete}>Scroll to turn the page <ArrowDown size={15} aria-hidden="true"/></a><span>A studio for ideas that become software.</span></div>
+  </section>;
 }

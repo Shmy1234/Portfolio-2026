@@ -1,3 +1,5 @@
+> Historical revision 1. For the approved integrated implementation, use `REVISION_2.md`. New art, five employers, six projects, no public GPA and delivered assets supersede conflicting requirements below. Other worker branches are not modified.
+
 # Portfolio context and content guardrails
 
 Inspected baseline: main commit `1eed74dc51fdc1d575bce584c1fcc46f916173b0` (merge of PR #2, notebook slider-width jitter fix), 2026-09-10. Root tree: `2afbd1435b2cda50b98a0d2dd01d08aa1c2b397d`. Refresh live refs before beginning work. Leave the separate terminal-rebuild branch/PR alone.

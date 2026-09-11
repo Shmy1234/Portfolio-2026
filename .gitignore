@@ -28,3 +28,8 @@ dist-ssr
 *.tsbuildinfo
 test-results/
 __pycache__/
+
+# Asset build intermediates; packed .blend and fingerprinted web exports are intentional sources.
+assets/source/atelier/*-render.png
+assets/source/atelier/exports.json
+assets/source/atelier/scenes/*.blend1

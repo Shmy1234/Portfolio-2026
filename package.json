@@ -12,7 +12,9 @@
     "test:source": "node --test scripts/check-atelier-baseline.test.mjs",
     "test": "node --import ./scripts/register-tests.mjs --test tests/atelier/*.test.mjs",
     "test:browser": "python3 tests/atelier/browser.py",
-    "verify": "npm run lint && npm run typecheck && npm run test:source && npm test && npm run build"
+    "verify": "npm run lint && npm run typecheck && npm run test:source && npm test && npm run test:assets && npm run build",
+    "test:assets": "node scripts/atelier/check-assets.mjs",
+    "test:interactive": "python3 tests/atelier/interactive.py"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -54,7 +56,7 @@
     "framer-motion": "^12.23.26",
     "input-otp": "^1.4.2",
     "lucide-react": "^0.462.0",
-    "next": "^14.2.5",
+    "next": "15.5.24",
     "next-themes": "^0.3.0",
     "react": "^18.3.1",
     "react-day-picker": "^8.10.1",
@@ -76,13 +78,17 @@
     "@types/react": "^18.3.23",
     "@types/react-dom": "^18.3.7",
     "autoprefixer": "^10.4.21",
-    "eslint": "^8.57.0",
-    "eslint-config-next": "^14.2.5",
+    "eslint": "^9.32.0",
     "eslint-plugin-react-hooks": "^5.2.0",
     "globals": "^15.15.0",
-    "postcss": "^8.5.6",
+    "postcss": "^8.5.23",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.38.0"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "$postcss"
+    }
   }
 }

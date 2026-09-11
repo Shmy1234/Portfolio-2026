@@ -10,7 +10,6 @@ import { atelierAssets, canLoadAsset } from '../../src/lib/atelier/assets.ts';
 import { shouldReduceEffects, parseEffectsPreference } from '../../src/lib/atelier/effects.ts';
 import { EffectsProvider } from '../../src/contexts/EffectsContext.tsx';
 import { AtelierArtwork } from '../../src/components/atelier/shared/AtelierArtwork.tsx';
-import { AtelierScene } from '../../src/components/atelier/scene/AtelierScene.tsx';
 import { AtelierReveal, InkReveal, WatercolorReveal, PaperLift } from '../../src/components/atelier/motion/index.tsx';
 const read = (path) => readFileSync(path, 'utf8');
 
@@ -22,21 +21,23 @@ test('all notebook engine/control files preserve the reviewed slider-fix blobs',
     assert.equal(actual, expected, path);
   }
 });
-test('four projects, four employers, awards, metrics, dates and qualifiers are unchanged', () => {
-  const source = read('src/data/portfolio.ts');
-  const block = source.slice(source.indexOf('export const projects:'), source.indexOf('export const chatbotKnowledge'));
-  const expected = JSON.parse(read('scripts/fixtures/portfolio-baseline.json')).projectsExperiencesAwardsSha256;
-  assert.equal(createHash('sha256').update(block).digest('hex'), expected);
-  assert.deepEqual(projects.map(p => p.id), ['accessigo', 'sec-document-copilot', 'trial-of-knight', 'dungeon-runner']);
-  assert.equal(experiences.length, 4);
+test('approved revision 2 preserves all original work and includes the updated five-role / six-project inventory', () => {
+  assert.deepEqual(projects.map(p=>p.id), ['sec-document-copilot','accessigo','skillsnap','pathfinder','trial-of-knight','dungeon-runner']);
+  assert.deepEqual(experiences.map(e=>e.id), ['seagulls','applied-optimal','inclusifai','pash-motors','ontario-inc']);
+  assert.equal(experiences.find(e=>e.id==='ontario-inc').title,'AI Engineering Intern');
+  assert.match(experiences[0].teamNote,/ongoing/);
+  const accessi=projects.find(p=>p.id==='accessigo');
+  assert.equal(accessi.ownership,'Team project');assert.equal(accessi.metrics[0].value,'67%');
+  assert.match(accessi.highlights.join(' '),/does not certify wheelchair accessibility/);
+  assert.doesNotMatch(JSON.stringify({projects,experiences}),/98%|14\.1 MB|estimated 30%|222.*passing/);
+  assert.deepEqual(projects.find(p=>p.id==='dungeon-runner').tags,['JavaScript','HTML','CSS']);
 });
-test('canonical biography and derived knowledge agree', () => {
-  assert.equal(profile.gpa, '3.49/4.00');
+test('canonical biography and derived knowledge agree without a public academic score', () => {
+  assert.ok(!('gpa' in profile));
   assert.equal(profile.degree, 'B.Sc. — Computer Science major; Mathematics and Statistics minors');
-  assert.match(chatbotKnowledge.summary, /3\.49\/4\.00/);
+  assert.doesNotMatch(JSON.stringify({profile,chatbotKnowledge}), /GPA|3\.49|3\.54/);
   assert.ok(chatbotKnowledge.education.includes(profile.degree));
-  for (const key of ['email', 'linkedin', 'github']) assert.ok(chatbotKnowledge.contact.includes(profile[key]));
-  assert.doesNotMatch(read('src/data/portfolio.ts'), /3\.54|B\.S\. Computer Science and Mathematics/);
+  for (const key of ['email','linkedin','github']) assert.ok(chatbotKnowledge.contact.includes(profile[key]));
 });
 test('composition has one notebook mount and no transformed page ancestor', () => {
   const screen = read('src/screens/Index.tsx');
@@ -73,21 +74,18 @@ test('motion exports render visible HTML without opacity gates on the server', (
     assert.doesNotMatch(html, /opacity|transform|hidden/);
   }
 });
-test('all pending artwork renders a real HTML fallback without asset requests', () => {
-  for (const asset of [atelierAssets.hero.poster, ...Object.values(atelierAssets.projects)]) {
-    assert.equal(asset.status, 'pending');
-    assert.equal(canLoadAsset(asset), false);
-    assert.equal(asset.width / asset.height, 1.6);
-    const html = renderToStaticMarkup(h(AtelierArtwork, { asset }));
-    assert.match(html, /Illustration in progress/);
-    assert.doesNotMatch(html, /<img|<canvas/);
-  }
-  assert.equal(atelierAssets.hero.model.status, 'pending');
-  assert.equal(ATELIER_MODEL_NODES.root, 'AtelierRoot');
-  assert.doesNotMatch(renderToStaticMarkup(h(AtelierScene)), /\.glb|<canvas|<img/);
+test('unavailable artwork preserves a designed fallback without a broken fetch', () => {
+  const asset={...atelierAssets.hero.poster,status:'pending'};
+  assert.equal(canLoadAsset(asset),false);
+  const html=renderToStaticMarkup(h(AtelierArtwork,{asset}));
+  assert.match(html,/Artwork unavailable/);assert.doesNotMatch(html,/<img|<canvas/);
+  assert.equal(ATELIER_MODEL_NODES.root,'AtelierRoot');
 });
-test('delivered images have reserved dimensions, alt text and lazy loading', () => {
-  const html = renderToStaticMarkup(h(AtelierArtwork, { asset: { ...atelierAssets.projects.accessigo, status: 'ready' } }));
-  assert.match(html, /<img/); assert.match(html, /loading="lazy"/);
-  assert.match(html, /width="1600"/); assert.match(html, /alt="Concept illustration/);
+test('all delivered posters reserve dimensions, describe their subject and load lazily', () => {
+  for (const asset of [atelierAssets.hero.poster,...Object.values(atelierAssets.projects)]) {
+    assert.equal(asset.status,'ready');assert.equal(canLoadAsset(asset),true);
+    const html=renderToStaticMarkup(h(AtelierArtwork,{asset}));
+    assert.match(html,/<img/);assert.match(html,/loading="lazy"/);
+    assert.ok(html.includes(`width="${asset.width}"`));assert.ok(asset.alt.length>20);
+  }
 });
