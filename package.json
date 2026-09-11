@@ -14,7 +14,7 @@
     "test:browser": "python3 tests/atelier/browser.py",
     "verify": "npm run lint && npm run typecheck && npm run test:source && npm test && npm run test:assets && npm run build",
     "test:assets": "node scripts/atelier/check-assets.mjs",
-    "test:interactive": "python3 tests/atelier/interactive.py"
+    "test:interactive": "python3 tests/atelier/run_interactive.py"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

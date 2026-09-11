@@ -9,9 +9,9 @@ export interface StudioViewerProps {
   url: string; active: boolean; reduced: boolean; studio?: boolean;
   progress?: MotionValue<number>; pointer?: {x: MotionValue<number>; y: MotionValue<number>};
   lidOpen?: boolean; lampOn?: boolean; notebookOpen?: boolean; exploded?: boolean;
-  turn?: number; onAction?: (action: string) => void; onReady: () => void; onFailure: () => void;
+  turn?: number; resetVersion?: number; onAction?: (action: string) => void; onReady: () => void; onFailure: () => void;
 }
-function Scene({url,active,reduced,studio=false,progress,pointer,lidOpen=true,lampOn=true,notebookOpen=false,exploded=false,turn=0,onAction,onReady,onFailure}: StudioViewerProps) {
+function Scene({url,active,reduced,studio=false,progress,pointer,lidOpen=true,lampOn=true,notebookOpen=false,exploded=false,turn=0,resetVersion=0,onAction,onReady,onFailure}: StudioViewerProps) {
   const gltf = useGLTF(url);
   // Clone the object hierarchy, not the cached immutable geometry/material resources.
   const model = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
@@ -26,7 +26,7 @@ function Scene({url,active,reduced,studio=false,progress,pointer,lidOpen=true,la
     model.traverse(object => {
       if (object.name.startsWith('Layer') && object.type === 'Object3D') layers.push({object,position:object.position.clone(),index:layers.length});
     });
-    return {center, span, layers, lid:model.getObjectByName('LaptopLidPivot'), cover:model.getObjectByName('NotebookCoverPivot')};
+    return {box, center, span, layers, lid:model.getObjectByName('LaptopLidPivot'), cover:model.getObjectByName('NotebookCoverPivot')};
   }, [model]);
   useEffect(() => {
     if (!(camera instanceof OrthographicCamera)) return;
@@ -36,13 +36,14 @@ function Scene({url,active,reduced,studio=false,progress,pointer,lidOpen=true,la
     camera.position.copy(center).add(new Vector3(5,4.9,7).normalize().multiplyScalar(extent*2.6));
     camera.lookAt(center);camera.zoom=1;camera.updateMatrixWorld(true);
     const corners: Vector3[]=[];
-    const box=new Box3().setFromObject(model);
+    // Fit the original undeformed bounds, even if Reset follows a layer expansion.
+    const box=layout.box;
     for (const x of [box.min.x,box.max.x]) for(const y of [box.min.y,box.max.y]) for(const z of [box.min.z,box.max.z]) corners.push(new Vector3(x,y,z).applyMatrix4(camera.matrixWorldInverse));
     const width=Math.max(...corners.map(p=>p.x))-Math.min(...corners.map(p=>p.x));
     const height=Math.max(...corners.map(p=>p.y))-Math.min(...corners.map(p=>p.y));
     camera.zoom=Math.min(size.width/(width*1.14),size.height/(height*1.14));
     camera.near=.01;camera.far=100;camera.updateProjectionMatrix();invalidate();
-  }, [camera,size.width,size.height,layout,model,invalidate]);
+  }, [camera,size.width,size.height,layout,invalidate,resetVersion]);
   useEffect(() => {
     if (!active) return;
     invalidate();
@@ -87,6 +88,8 @@ function Scene({url,active,reduced,studio=false,progress,pointer,lidOpen=true,la
       parent.dataset.layerCount=String(layout.layers.length);
       parent.dataset.layerOffset=String(Math.max(0,...layout.layers.map(layer=>Math.abs(layer.object.position.y-layer.position.y))));
       parent.dataset.sceneTurn=String(root.current.rotation.y);
+      parent.dataset.cameraPosition=JSON.stringify(camera.position.toArray());
+      parent.dataset.cameraZoom=String(camera instanceof OrthographicCamera ? camera.zoom : 1);
     }
     if (moving) invalidate();
   });
@@ -116,7 +119,8 @@ function Scene({url,active,reduced,studio=false,progress,pointer,lidOpen=true,la
         onPointerOver={() => {gl.domElement.style.cursor='pointer';}}
         onPointerOut={() => {gl.domElement.style.cursor='';}} />
     </group>
-    {!studio && <OrbitControls target={layout.center} enableZoom={false} enablePan={false}
+    {/* Reset only the orbit controller, clearing its damping inertia; cached models remain mounted. */}
+    {!studio && <OrbitControls key={resetVersion} target={layout.center} enableZoom={false} enablePan={false}
       enableDamping={!reduced} dampingFactor={.12} enabled={active && !reduced && matchMedia('(pointer:fine)').matches}
       minPolarAngle={.5} maxPolarAngle={1.5} minAzimuthAngle={-.6} maxAzimuthAngle={1.6} />}
   </>;

@@ -91,10 +91,12 @@ with sync_playwright() as pw:
    assert int(model.get_attribute('data-draw-calls') or '0')>0
    assert int(model.get_attribute('data-layer-count') or '0')>0,'Exported semantic layers must be loaded'
    dialog.get_by_role('button',name='Explore layers',exact=True).click();expect(model).to_have_attribute('data-exploded','true')
-   page.wait_for_timeout(900)
+   page.wait_for_function("id=>Number(document.querySelector(`[data-scene-id=\"${id}\"] [data-model-viewport]`).dataset.layerOffset)>.1",arg=project['model'],timeout=12000)
    assert float(model.get_attribute('data-layer-offset') or '0')>.1,'Actual model geometry must separate'
-   dialog.get_by_role('button',name='Rotate model right').click();page.wait_for_timeout(600)
-   assert float(model.get_attribute('data-scene-turn') or '0')>.15,'Actual scene must turn, not just update control state'
+   dialog.get_by_role('button',name='Rotate model right').click()
+   # Wait for measured scene convergence, not a wall-clock sleep on a software GPU.
+   page.wait_for_function("id=>Math.abs(Number(document.querySelector(`[data-scene-id=\"${id}\"] [data-model-viewport]`).dataset.sceneTurn)-.22)<.002",arg=project['model'],timeout=12000)
+   assert abs(float(model.get_attribute('data-scene-turn') or '0')-.22)<.002,'Actual scene must converge to the requested angle'
    dialog.screenshot(path=str(OUT/f"project-{project['id']}.png"))
    evidence.append({'project':project['id'],'drawCalls':model.get_attribute('data-draw-calls'),'layerCount':model.get_attribute('data-layer-count'),'layerOffset':model.get_attribute('data-layer-offset')})
    page.keyboard.press('Escape');expect(dialog).to_have_count(0);expect(button).to_be_focused()
@@ -210,8 +212,9 @@ with sync_playwright() as pw:
  check('updated SWE and AI résumé downloads are real PDFs and revalidate',downloads)
  def zoom():
   page.goto(BASE,wait_until='networkidle');page.evaluate("document.body.style.zoom='2'");page.wait_for_timeout(800)
-  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
   page.screenshot(path=str(OUT/'atelier-css-200-percent.png'),full_page=True)
+  overflow=page.evaluate("({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,wide:Array.from(document.querySelectorAll('body *')).filter(e=>{const r=e.getBoundingClientRect();return r.width>0 && (r.right>innerWidth+1 || r.left<-1)}).slice(0,30).map(e=>({tag:e.tagName,id:e.id,cls:typeof e.className==='string'?e.className:'svg',x:e.getBoundingClientRect().x,width:e.getBoundingClientRect().width}))})")
+  assert overflow['scrollWidth']<=overflow['width']+1,overflow
   return {'css200PercentLayoutStress':'passed','physicalBrowserZoom':'not claimed'}
  check('200% CSS zoom layout stress without horizontal document overflow',zoom)
  browser.close()

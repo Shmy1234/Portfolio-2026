@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "../index.css";
 import "../styles/atelier-foundation.css";
 import "../styles/atelier-v2.css";
+import "../styles/atelier-responsive.css";
 import { profile } from "@/data/portfolio";
 import { Providers } from "./providers";
 

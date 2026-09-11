@@ -1,0 +1,40 @@
+/* Respond to the available reading width, not only the viewport. This also
+   keeps enlarged text/CSS zoom from stranding desktop grids in narrow space.
+   Containment is local to sections/header; main and the drawing plane are not transformed. */
+.atelier-header { container: atelier-nav / inline-size; }
+.studio-hero { container: atelier-hero / inline-size; }
+.studio-container { container: atelier-section / inline-size; }
+.studio-hero::before { height:auto; aspect-ratio:1; }
+
+@container atelier-nav (max-width: 1000px) {
+  .atelier-header nav > ul { display:none; }
+  .atelier-header nav > div > div { display:none; }
+  .atelier-header button[aria-controls='atelier-mobile-nav'] { display:inline-flex; }
+  #atelier-mobile-nav:not([hidden]) { display:block; }
+}
+@container atelier-hero (max-width: 800px) {
+  .studio-hero-grid { grid-template-columns:minmax(0,1fr); }
+  .studio-hero-copy { max-width:650px; padding-bottom:0; }
+  .studio-hero h1 { font-size:clamp(57px,10cqi,83px); max-width:15ch; }
+  .hero-sculpture { width:min(700px,100%); margin-inline:auto; }
+  .hero-bottom { flex-wrap:wrap; }
+  .hero-bottom > span { display:none; }
+}
+@container atelier-section (max-width: 800px) {
+  .about-layout,.experience-grid,.correspondence { grid-template-columns:minmax(0,1fr); gap:35px; }
+  .experience-entry:last-child .experience-card { grid-template-columns:130px minmax(0,1fr); }
+  .experience-entry:last-child .experience-content { display:block; }
+  .experience-entry:last-child .experience-summary { margin:18px 0 11px; }
+  .skills-strip { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .section-heading-row { align-items:flex-start; flex-wrap:wrap; }
+  .studio-footer { flex-wrap:wrap; }
+  .studio-footer > span { order:3; width:100%; }
+}
+@container atelier-section (max-width: 560px) {
+  .project-gallery,.biography-grid { grid-template-columns:minmax(0,1fr); }
+  .project-entry,.project-featured { grid-column:auto; }
+  .experience-card,.experience-entry:last-child .experience-card { grid-template-columns:83px minmax(0,1fr); }
+  .experience-content { padding:22px 18px; }
+  .experience-content h3 { font-size:23px; }
+  .about-note { padding:31px 25px; }
+}

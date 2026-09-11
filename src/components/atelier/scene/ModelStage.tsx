@@ -27,6 +27,7 @@ export function ModelStage({assetId,studio=false,progress}:{assetId:string;studi
   const [saveData,setSaveData]=useState(true);
   const [lidOpen,setLidOpen]=useState(true),[lampOn,setLampOn]=useState(true),[notebookOpen,setNotebookOpen]=useState(false);
   const [exploded,setExploded]=useState(false),[turn,setTurn]=useState(0);
+  const [resetVersion,setResetVersion]=useState(0);
   const [status,setStatus]=useState('');
   const [failureReason,setFailureReason]=useState('');
   const x=useMotionValue(0),y=useMotionValue(0);
@@ -56,7 +57,7 @@ export function ModelStage({assetId,studio=false,progress}:{assetId:string;studi
     else if(name==='notebook') {setNotebookOpen(v=>!v);setStatus('Sketchbook cover changed.');}
     else {setExploded(v=>!v);setStatus(studio?'Paint palette study changed.':'Illustration layers changed.');}
   },[studio]);
-  const reset=()=>{setLidOpen(true);setLampOn(true);setNotebookOpen(false);setExploded(false);setTurn(0);x.set(0);y.set(0);setStatus('View reset.');};
+  const reset=()=>{setLidOpen(true);setLampOn(true);setNotebookOpen(false);setExploded(false);setTurn(0);setResetVersion(v=>v+1);x.set(0);y.set(0);setStatus('View reset.');};
   if(!asset) return null;
   return <div ref={ref} className={`model-stage ${studio?'model-stage-studio':'model-stage-exhibit'}`} data-scene-id={assetId}>
     <div className="model-viewport" data-model-viewport data-model-error={failureReason || undefined} data-model-state={failed?'error':ready?'ready':requested?'loading':'poster'}
@@ -71,7 +72,7 @@ export function ModelStage({assetId,studio=false,progress}:{assetId:string;studi
         <ModelBoundary key={attempt} onFailure={onFailure}>
           <Suspense fallback={null}><StudioViewer url={asset.model.src} studio={studio} active={visible} reduced={reduceEffects}
             progress={progress} pointer={pointer} lidOpen={lidOpen} lampOn={lampOn} notebookOpen={notebookOpen}
-            exploded={exploded} turn={turn} onAction={action} onReady={onReady} onFailure={onFailure} />
+            exploded={exploded} turn={turn} resetVersion={resetVersion} onAction={action} onReady={onReady} onFailure={onFailure} />
           </Suspense>
         </ModelBoundary>
       </div>}
