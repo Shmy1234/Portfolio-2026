@@ -23,6 +23,19 @@ jobs:
           cache: npm
       - name: Clean install of unchanged lockfile
         run: npm ci
+      - name: Package isolated test workspace (no Git credentials or build output)
+        run: >-
+          tar -czf "$RUNNER_TEMP/atelier-prep-workspace.tgz"
+          src public scripts context node_modules AGENTS.md README.md
+          package.json package-lock.json tsconfig.json tsconfig.app.json
+          next.config.mjs next-env.d.ts postcss.config.js tailwind.config.ts
+          eslint.config.js components.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atelier-prep-workspace
+          path: ${{ runner.temp }}/atelier-prep-workspace.tgz
+          compression-level: 0
+          retention-days: 1
       - name: Source guards at PREP
         continue-on-error: true
         run: node --test scripts/check-atelier-baseline.test.mjs
