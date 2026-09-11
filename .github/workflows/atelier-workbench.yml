@@ -21,7 +21,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/atelier-react19/source" "$RUNNER_TEMP/atelier-react19/deps"
           npm view @react-three/fiber@9 peerDependencies --json > "$RUNNER_TEMP/atelier-react19/source/fiber-peers.json"
           npm view @react-three/drei@10 peerDependencies --json > "$RUNNER_TEMP/atelier-react19/source/drei-peers.json"
-          npm pkg set 'dependencies.react=^19.2.0' 'dependencies.react-dom=^19.2.0' 'dependencies.@react-three/fiber=^9.0.0' 'dependencies.@react-three/drei=^10.0.0' 'dependencies.next-themes=^0.4.6' 'dependencies.vaul=^1.1.2' 'dependencies.react-day-picker=^9.11.1' 'dependencies.sonner=^2.0.7' 'devDependencies.@types/react=^19.2.0' 'devDependencies.@types/react-dom=^19.2.0'
+          npm pkg set 'dependencies.react=~19.2.0' 'dependencies.react-dom=~19.2.0' 'dependencies.@react-three/fiber=^9.0.0' 'dependencies.@react-three/drei=^10.0.0' 'dependencies.next-themes=^0.4.6' 'dependencies.vaul=^1.1.2' 'dependencies.react-day-picker=^9.11.1' 'dependencies.sonner=^2.0.7' 'devDependencies.@types/react=~19.2.0' 'devDependencies.@types/react-dom=~19.2.0'
           npm install 2>&1 | tee "$RUNNER_TEMP/atelier-react19/source/install.log"
           npm audit fix
           npm ci
@@ -34,7 +34,7 @@ jobs:
           git diff --cached --check
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'fix(atelier): align React 19, Fiber 9 and Drei 10 with patched App Router'
+          git commit -m 'fix(atelier): align React 19.2, Fiber 9 and Drei 10 with patched App Router'
           git push origin HEAD:refs/heads/feat/atelier-interactive-v2
           git rev-parse HEAD > "$RUNNER_TEMP/atelier-react19/source/candidate-sha.txt"
       - name: Export dependencies and compiler evidence for the follow-up fixes
