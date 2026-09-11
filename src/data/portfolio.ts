@@ -55,22 +55,19 @@ export const profile = {
   location: "Toronto, Ontario",
   citizenship: "USA & Canada",
   university: "University of Toronto",
-  degree: "B.S. Computer Science and Mathematics",
-  deansList: "Dean's List (2x)",
-  gpa: "3.54",
+  degree: "B.Sc. Computer Science · Mathematics and Statistics minors",
   graduation: "Expected May 2028",
   email: "sahil.regonda@mail.utoronto.ca",
-  linkedin: "https://www.linkedin.com/in/sahilregonda/",
+  linkedin: "https://www.linkedin.com/in/sahilrr/",
   github: "https://github.com/Shmy1234",
-  tagline: "Software engineer working on full-stack products and the machine learning inside them.",
+  tagline: "Full-stack and AI engineer focused on reliable product delivery.",
   intro:
-    "CS and Mathematics at the University of Toronto, 3.54 GPA, two-time Dean's List, graduating May 2028. Four engineering internships so far, across multi-tenant SaaS, product quality, and operations automation. On my own time I train and deploy models end to end: a CNN that scores building accessibility from a photo in under two seconds, and a retrieval system over SEC filings that cites its sources or reports that it has none.",
+    "I study Computer Science at the University of Toronto, with minors in Mathematics and Statistics, and graduate in May 2028. Across five engineering internships, I've worked on social fitness, multi-tenant SaaS, founder tools, vehicle verification, and multi-store operations.",
   about: [
-    "Most of my work sits between product code and model code, and I'm comfortable on either side of that line.",
-    "The parts I tend to own are the ones that get skipped. Converting a trained model into something small enough to actually deploy, then proving the conversion didn't change its output. Making a permission rule agree across the client, the API, the JWT claims, and the database policy instead of just the first one. Writing the regression test from the production failure that caused it.",
-    "What interests me is how a system behaves when it's wrong. That shaped the SEC research assistant, which returns a no-evidence response rather than an unsupported answer, and the roster work at ClubConnect, where a demographic field had to stay readable as a derived age without ever exposing the raw value.",
+    "My work spans product interfaces, backend services, data contracts, permissions, integrations, testing, and ML deployment. I am most effective where those layers have to behave as one dependable system.",
+    "That has meant recovering expired sessions without losing useful state, enforcing privacy rules from the API through PostgreSQL, preserving evidence in financial research, and making trained models smaller without changing their output.",
   ],
-  availability: "Open to software engineering, AI engineering, and machine learning roles.",
+  availability: "Open to Summer 2027 software engineering internship opportunities.",
   skillCategories: [
     {
       category: "Languages",
@@ -269,7 +266,7 @@ export const awards: Award[] = [
 ];
 
 export const chatbotKnowledge = {
-  summary: `Sahil Regonda is a software engineer studying Computer Science and Mathematics at the University of Toronto, with a 3.54 GPA, two-time Dean's List recognition, and graduation expected May 2028. He holds dual USA and Canada citizenship and is based in Toronto. His work sits between product code and model code: full-stack features on multi-tenant SaaS, plus training and deploying models end to end.`,
+  summary: `Sahil Regonda is a software engineer studying Computer Science at the University of Toronto, with minors in Mathematics and Statistics and graduation expected in May 2028. Across five engineering internships, he has worked on social fitness, multi-tenant SaaS, founder tools, vehicle verification, and multi-store operations. His work connects product interfaces, backend services, data contracts, permissions, testing, and applied AI.`,
 
   skills: `Sahil's technical skills:
 - Languages: Python, TypeScript, JavaScript, Java, C++, C, SQL, HTML/CSS
@@ -278,24 +275,27 @@ export const chatbotKnowledge = {
 - Developer and testing tools: Git, GitHub, GitHub Actions, Docker, Linux, Jest, Pytest, Playwright, Jira, VS Code, Cursor`,
 
   projects: `Sahil's projects:
-1. AccessiGo - Classifies a building entrance photo as accessible, uncertain, or not a usable entrance in under two seconds at 98% accuracy. The uncertain band routes ambiguous doors to human review. He trained the Keras CNN, exported it to ONNX to fit a serverless environment (44 MB down to 14.1 MB, a 68% reduction) behind a parity check that rejects the artifact if predictions drift past 0.00001, and migrated the backend from Flask to FastAPI while preserving the upload contract so the released React Native client kept working. 230 automated tests.
-2. SEC Document Copilot - A research assistant over 25 official 10-K filings from Apple, Microsoft, NVIDIA, Amazon, and Alphabet. Citations are a validation contract: the model may only cite evidence registered for that question, and unsupported answers return an explicit no-evidence response instead. Retrieval pairs pgvector semantic search with PostgreSQL full-text search through Reciprocal Rank Fusion, and a deterministic lxml extractor keeps SEC table figures attached to their row labels, units, and periods. A four-lane LangGraph router bounds cost. 222 passing backend tests.
-3. Trial of the Knight - A 2D platformer in Python and Pygame, written without an engine.
-4. Dungeon Runner - A browser dungeon crawler in plain HTML, CSS, and JavaScript, no framework and no build step.`,
+1. AccessiGo - A team-built entrance-image classifier with web and mobile clients. Sahil helped reduce the deployment artifact from 44.4 MB to 14.8 MB through ONNX export, checked conversion parity across eight synthetic inputs at 1e-5 tolerance, migrated serving from Flask to FastAPI, and protected saved results with private storage and PostgreSQL row-level security.
+2. SEC Document Copilot - An authenticated research workspace over 25 annual filings. It combines pgvector and full-text retrieval through Reciprocal Rank Fusion, preserves financial row, period, unit, and source context, validates citations and values against registered evidence, and returns an explicit no-evidence response when support is missing.
+3. SkillSnapAI - A React and TypeScript resume-analysis application that compares a PDF resume with a job description, returns structured ATS-oriented feedback, stores authenticated users' analysis history, and supports full data deletion through the Puter SDK.
+4. Pathfinder Mastery - A React and TypeScript pathfinding visualizer for BFS, DFS, Dijkstra, and A* with ordered waypoints. It ports an earlier Java Swing application to the browser while preserving the algorithm behavior.
+5. Trial of the Knight - A 2D platformer in Python and Pygame with a hand-built game loop, collision handling, and sprite state.
+6. Dungeon Runner - A browser dungeon crawler built directly with JavaScript, HTML, CSS, DOM rendering, and canvas.`,
 
   experience: `Sahil's professional experience:
-- Software Engineer Intern, AI-Driven SaaS at Applied Optimal Inc. (ClubConnect), Jul 2026 to present. Shipped 10+ customer-facing production features across 13 SIPs and 28 authored pull requests on Flutter, FastAPI, and Supabase PostgreSQL. Reduced roster API latency an estimated 30% by moving age calculation into PostgreSQL RPCs. Reduced cross-tenant data exposure risk across four backend domains with RLS, RBAC, PostgreSQL constraints, and Docker plus GitHub Actions CI/CD. Wrote 148 test declarations against suites carrying 300+ Pytest checks and reviewed 40 pull requests. Built two internal LangChain and LangGraph tools for PR review and project tracking, with approval kept manual. The team moved the product from pre-launch to 100+ users during this period.
-- Software Engineer Intern, Inclusifai, Jan-Mar 2026. Embedded Jitsi calls inside funding opportunity cards, cutting meeting setup time an estimated 80%. Automated an estimated 90% of calendar-entry workflows with OAuth 2.0 and the Google Calendar and Microsoft Outlook REST APIs. Raised integration reliability to an estimated 95% and cut missed-deadline risk an estimated 40% with cron reminders and Jest end-to-end coverage. Fixed a parsing bug that rendered deadlines a day early and migrated task due dates from DATE to TIMESTAMP. Reviewed the Aria chatbot's LangChain agentic RAG pipeline as architecture review, not implementation.
-- Software Engineer Intern, PashMotors (VINSecure), Oct-Dec 2025. Built a 25-combination browser and device compatibility matrix, documented 50+ defects, found verification emails silently failing on Yahoo, Outlook, and Proton Mail, and improved refresh performance an estimated 20%. Improved VIN recognition an estimated 10% across 20+ capture scenarios and cut issue turnaround an estimated 30%. Pipeline hardening, not model ownership.
-- AI Automation Engineer, Ontario Inc., Sep 2024-Feb 2025. Automated an estimated 80% of recurring paperwork across 5+ convenience stores, reduced inventory and schedule review time an estimated 60%, and co-led a DoorDash API integration. Kept manager review in front of every ordering and staffing action.`,
+- AI Engineering Intern at Seagulls Labs (OpenStage), Aug 2026 to present. Hardened four authenticated entry surfaces with session recovery and partial-failure preservation, reduced unnecessary initial requests in recorded local traces, and is building a replay-safe, private-first workout-completion path.
+- Software Engineering Intern at Applied Optimal Inc. (ClubConnect), Jul 2026 to present. Delivered 13 initiatives through 28 merged pull requests, strengthened tenant privacy and server-authoritative roster logic, rebuilt a partial-success CSV workflow, authored 148 test declarations, and reviewed 40 pull requests. ClubConnect's launch to 100+ users is team/product context.
+- Software Engineering Intern at Inclusifai, Jan to Mar 2026. Embedded Jitsi meetings, completed Google and Outlook calendar synchronization with reminders, and fixed date/time reliability with time-zone-safe parsing and a PostgreSQL migration.
+- Software Engineering Intern at PashMotors (VINSecure), Oct to Dec 2025. Debugged registration, verification, camera, dashboard, and TensorFlow-assisted VIN workflows across documented browsers, environments, providers, and capture inputs.
+- AI Engineering Intern at Ontario Inc., Sep 2024 to Feb 2025. Built shared operations workflows across 5+ stores, co-led a DoorDash integration, standardized Linux/Bash operations, and added Jest, Pytest, and Playwright coverage.`,
 
   contact: `You can reach Sahil at:
 - Email: sahil.regonda@mail.utoronto.ca
-- LinkedIn: linkedin.com/in/sahilregonda
+- LinkedIn: linkedin.com/in/sahilrr
 - GitHub: github.com/Shmy1234
-He is open to software engineering, AI engineering, and machine learning roles.`,
+He is open to Summer 2027 software engineering internship opportunities.`,
 
-  education: `Sahil is pursuing a B.S. in Computer Science and Mathematics at the University of Toronto, graduating May 2028, with a 3.54 GPA and two-time Dean's List recognition. Relevant coursework includes Data Structures and Algorithms, Object-Oriented Programming, Software Engineering, Computer Architecture, Databases, Artificial Intelligence, Machine Learning, and Deep Learning.`,
+  education: `Sahil is pursuing a B.Sc. in Computer Science at the University of Toronto, with minors in Mathematics and Statistics and graduation expected in May 2028. Relevant coursework includes Data Structures and Algorithms, Object-Oriented Programming, Software Engineering, Computer Architecture, Databases, Artificial Intelligence, Machine Learning, and Deep Learning.`,
 };
 
 export const suggestedPrompts = [

@@ -71,10 +71,6 @@ export function HeroSection() {
                   <GraduationCap className="w-3.5 h-3.5 text-accent shrink-0" />
                   <span className="font-body font-medium text-foreground">{profile.university}</span>
                 </div>
-                <span className="text-foreground/40">|</span>
-                <span className="font-body font-medium text-foreground">
-                  {profile.gpa} GPA · {profile.deansList}
-                </span>
               </div>
 
               {/* Contact Links - Inline */}
@@ -147,7 +143,7 @@ export function HeroSection() {
                   href="#contact"
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-border bg-card text-sm font-medium text-foreground hover:bg-muted transition-colors"
                 >
-                  Contact Me
+                  Get in touch
                 </a>
               </motion.div>
             </div>

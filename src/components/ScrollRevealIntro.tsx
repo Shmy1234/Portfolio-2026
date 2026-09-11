@@ -32,18 +32,6 @@ export function ScrollRevealIntro({ onScrollComplete }: ScrollRevealIntroProps) 
           }}
           className="text-center px-4"
         >
-          {/* Animated greeting */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="mb-4"
-          >
-            <span className="font-heading text-lg md:text-xl text-accent italic">
-              Welcome to my portfolio
-            </span>
-          </motion.div>
-
           {/* Main name with paint effect */}
           <motion.h1
             initial={{ opacity: 0, scale: 0.9 }}
@@ -69,7 +57,9 @@ export function ScrollRevealIntro({ onScrollComplete }: ScrollRevealIntroProps) 
             transition={{ duration: 0.8, delay: 0.9 }}
             className="font-body text-base md:text-lg text-foreground/80 max-w-2xl mx-auto leading-relaxed"
           >
-            I'm Sahil, and I have over a year of programming experience working with various online, brick-and-mortar, and non-profit companies in Python, Java, JavaScript/TypeScript, and more.
+            Software engineer building dependable full-stack and AI products. My
+            work spans product interfaces, backend services, data contracts,
+            testing, and ML deployment across five engineering internships.
           </motion.p>
 
           {/* Scroll indicator */}
