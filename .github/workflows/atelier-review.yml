@@ -1,0 +1,68 @@
+name: Atelier integrated review
+on:
+  push:
+    branches: [feat/atelier-interactive-v2]
+    paths-ignore: ['context/**', '**.md', '_delivery/**', '.github/workflows/atelier-publish.yml']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: atelier-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: ${{ !contains(github.event.head_commit.message, 'transport') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CI: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+      ATELIER_BASE_URL: http://127.0.0.1:3101
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record exact candidate and install locked dependencies
+        run: |
+          mkdir -p test-results/atelier
+          git rev-parse HEAD > test-results/atelier/candidate-sha.txt
+          npm ci
+          npm audit --audit-level=low --json > test-results/atelier/audit.json
+          python -m pip install -r scripts/requirements-browser.txt
+          python -m playwright install --with-deps chromium
+      - name: Verify source, unchanged drawing engine, content, actual assets and production build
+        run: |
+          rm -rf .next
+          npm run verify
+          git diff --check
+      - name: Browser regression and 3D review on the production server
+        run: |
+          npm run start -- -p 3101 > test-results/atelier/server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          for i in $(seq 1 45); do
+            if curl --fail --silent "$ATELIER_BASE_URL" >/dev/null; then break; fi
+            sleep 1
+          done
+          set +e
+          npm run test:browser
+          CORE=$?
+          npm run test:interactive
+          INTERACTIVE=$?
+          set -e
+          test "$CORE" -eq 0 && test "$INTERACTIVE" -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atelier-review-${{ github.sha }}
+          path: test-results/atelier/
+          if-no-files-found: error
+          retention-days: 14
