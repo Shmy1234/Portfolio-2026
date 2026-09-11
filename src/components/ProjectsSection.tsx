@@ -15,7 +15,7 @@ export function ProjectsSection() {
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <motion.div
-          initial={false}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6 }}
@@ -34,7 +34,7 @@ export function ProjectsSection() {
           {projects.map((project, index) => (
             <motion.div
               key={project.id}
-              initial={false}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -118,7 +118,7 @@ function ProjectCard({ project }: ProjectCardProps) {
             <AnimatePresence initial={false}>
               {isExpanded && (
                 <motion.ul
-                  initial={false}
+                  initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.25 }}

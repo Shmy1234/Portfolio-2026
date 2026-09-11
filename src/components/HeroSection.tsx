@@ -1,14 +1,13 @@
 import { motion } from "framer-motion";
-import { MapPin, GraduationCap, Mail, Linkedin, Github, Globe, ArrowRight } from "lucide-react";
+import { MapPin, GraduationCap, Mail, Linkedin, Github, Palette, Globe, ArrowRight } from "lucide-react";
 import { profile } from "@/data/portfolio";
 import profileImage from "@/assets/profile.png";
+import { PaintCanvas } from "./PaintCanvas";
 
 export function HeroSection() {
   return (
     <section
       id="about"
-      aria-labelledby="about-heading"
-      tabIndex={-1}
       className="min-h-fit pt-24 pb-8 scroll-mt-nav relative overflow-hidden"
     >
       {/* Background decorations */}
@@ -22,7 +21,7 @@ export function HeroSection() {
         <div className="flex flex-col gap-4">
           {/* About Card - Full Width */}
           <motion.div
-            initial={false}
+            initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
@@ -37,17 +36,16 @@ export function HeroSection() {
                   />
                 </div>
                 <div>
-                  <motion.h2
-                    id="about-heading"
-                    initial={false}
+                  <motion.h1
+                    initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.4 }}
                     className="font-heading text-xl md:text-2xl font-bold text-primary leading-tight"
                   >
                     {profile.name}
-                  </motion.h2>
+                  </motion.h1>
                   <motion.p
-                    initial={false}
+                    initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.6 }}
                     className="font-body text-accent text-sm italic leading-relaxed max-w-xl"
@@ -78,10 +76,6 @@ export function HeroSection() {
                   {profile.gpa} GPA · {profile.deansList}
                 </span>
               </div>
-
-              <p className="font-body text-sm text-foreground mb-3">
-                {profile.degree} · {profile.graduation}
-              </p>
 
               {/* Contact Links - Inline */}
               <div className="flex flex-wrap gap-1.5 mb-2">
@@ -114,7 +108,7 @@ export function HeroSection() {
 
               {/* Intro + About */}
               <motion.div
-                initial={false}
+                initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.8 }}
                 className="space-y-2.5"
@@ -137,7 +131,7 @@ export function HeroSection() {
 
               {/* Calls to action */}
               <motion.div
-                initial={false}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.95 }}
                 className="flex flex-wrap gap-2 mt-4"
@@ -159,7 +153,27 @@ export function HeroSection() {
             </div>
           </motion.div>
 
-
+          {/* Paint Canvas - Full Width */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+          >
+            <div className="painted-card oil-frame p-4 flex flex-col">
+              <div className="flex items-center gap-2 mb-2">
+                <Palette className="w-4 h-4 text-paint-sienna" />
+                <h2 className="font-heading text-base font-semibold text-primary">
+                  Notebook
+                </h2>
+                <span className="font-body text-xs text-muted-foreground">
+                  Sketchpad. Draw, drop in an image, save what you make.
+                </span>
+              </div>
+              <div className="flex-1">
+                <PaintCanvas />
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
