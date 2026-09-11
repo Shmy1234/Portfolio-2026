@@ -50,10 +50,10 @@ jobs:
           for path,text in writes:
               path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text)
           workflow=Path('.github/workflows/atelier-review.yml')
-          text=workflow.read_text()
-          gate="    if: ${{ !contains(github.event.head_commit.message, 'transport') }}\n"
-          assert gate in text
-          workflow.write_text(text.replace(gate,''))
+          lines=workflow.read_text().splitlines(keepends=True)
+          gates=[line for line in lines if line.strip().startswith('if:') and 'transport' in line]
+          assert len(gates)==1, 'Expected exactly one temporary transport gate'
+          workflow.write_text(''.join(line for line in lines if line not in gates))
           print('Applied all exact-base source repairs; removed the temporary transport-only CI skip.')
       - name: Clean-install, audit and verify the complete repaired candidate
         run: |
@@ -95,6 +95,7 @@ jobs:
       - name: Save exact source and evidence, never build outputs
         if: always()
         run: |
+          set -euo pipefail
           mkdir -p test-results/atelier
           git rev-parse HEAD > test-results/atelier/checkout-sha.txt
           git diff > test-results/atelier/unpublished-diff.patch
