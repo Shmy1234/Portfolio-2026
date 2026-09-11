@@ -39,7 +39,8 @@ with sync_playwright() as pw:
             results.append({'check': name, 'status': 'PASSED', 'details': details})
             print('PASSED:', name, flush=True)
         except Exception as error:
-            results.append({'check': name, 'status': 'FAILED', 'details': str(error)})
+            states = page.locator('[data-model-viewport]').evaluate_all('es => es.map(e => ({...e.dataset}))')
+            results.append({'check': name, 'status': 'FAILED', 'details': {'error': str(error), 'modelStates': states}})
             print('FAILED:', name, error, flush=True)
             page.screenshot(path=str(OUT / f'recovery-failure-{len(results)}.png'))
         finally:
@@ -65,12 +66,17 @@ with sync_playwright() as pw:
         dialog.get_by_role('button', name='Rotate model right').click()
         page.wait_for_timeout(900)
         dialog.get_by_role('button', name='Reset model view').click()
-        page.wait_for_timeout(1400)
+        # Software-rendered CI does not guarantee a particular frame rate. Wait
+        # for measured geometry to settle, retaining strict final tolerances.
+        page.wait_for_function("""() => {
+          const e=document.querySelector('[data-scene-id=\"accessigo\"] [data-model-viewport]');
+          return e && Math.abs(Number(e.dataset.sceneTurn))<.001 && Number(e.dataset.layerOffset)<.001;
+        }""", timeout=12000)
         restored = json.loads(model.get_attribute('data-camera-position'))
         assert max(abs(a-b) for a, b in zip(start, restored)) < .01, (start, restored)
-        assert abs(float(model.get_attribute('data-camera-zoom')) - zoom) < .01
-        assert abs(float(model.get_attribute('data-scene-turn'))) < .001
-        assert float(model.get_attribute('data-layer-offset')) < .001
+        assert abs(float(model.get_attribute('data-camera-zoom')) - zoom) < .01, ('zoom', zoom, model.get_attribute('data-camera-zoom'))
+        assert abs(float(model.get_attribute('data-scene-turn'))) < .001, ('turn', model.get_attribute('data-scene-turn'))
+        assert float(model.get_attribute('data-layer-offset')) < .001, ('layers', model.get_attribute('data-layer-offset'))
         dialog.screenshot(path=str(OUT / 'orbit-reset.png'))
         page.keyboard.press('Escape')
         expect(opener).to_be_focused()
