@@ -22,25 +22,37 @@ jobs:
         run: npm ci
       - name: Package source and local verification dependencies (no credentials or build cache)
         run: |
-          mkdir -p "$RUNNER_TEMP/atelier-workbench"
-          git archive HEAD src public scripts tests context AGENTS.md README.md package.json package-lock.json tsconfig.json tsconfig.app.json tailwind.config.ts components.json next.config.mjs next-env.d.ts postcss.config.js eslint.config.js .gitignore .github | gzip > "$RUNNER_TEMP/atelier-workbench/source.tgz"
-          tar -czf "$RUNNER_TEMP/atelier-workbench/dependencies.tgz" node_modules
-          git rev-parse HEAD > "$RUNNER_TEMP/atelier-workbench/source-sha.txt"
+          mkdir -p "$RUNNER_TEMP/atelier-workbench/source" "$RUNNER_TEMP/atelier-workbench/deps" "$RUNNER_TEMP/atelier-workbench/blender"
+          git archive HEAD src public scripts tests context AGENTS.md README.md package.json package-lock.json tsconfig.json tsconfig.app.json tailwind.config.ts components.json next.config.mjs next-env.d.ts postcss.config.js eslint.config.js .gitignore .github | gzip > "$RUNNER_TEMP/atelier-workbench/source/source.tgz"
+          tar -czf "$RUNNER_TEMP/atelier-workbench/deps/dependencies.tgz" node_modules
+          git rev-parse HEAD > "$RUNNER_TEMP/atelier-workbench/source/source-sha.txt"
           set +e
-          npm audit --json > "$RUNNER_TEMP/atelier-workbench/audit-baseline.json"
+          npm audit --json > "$RUNNER_TEMP/atelier-workbench/source/audit-baseline.json"
           result=$?
           set -e
           test "$result" -le 1
-          npm view next@14 version --json > "$RUNNER_TEMP/atelier-workbench/next14-versions.json"
+          npm view next@14 version --json > "$RUNNER_TEMP/atelier-workbench/source/next14-versions.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atelier-source
+          path: ${{ runner.temp }}/atelier-workbench/source/
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atelier-dependencies
+          path: ${{ runner.temp }}/atelier-workbench/deps/
+          compression-level: 0
+          retention-days: 1
       - name: Obtain checksum-verified Blender toolchain for actual asset production
         run: |
-          cd "$RUNNER_TEMP/atelier-workbench"
+          cd "$RUNNER_TEMP/atelier-workbench/blender"
           curl --fail --location --retry 3 --output blender-4.5.3-linux-x64.tar.xz https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz
           curl --fail --location --retry 3 --output blender-4.5.3.sha256 https://download.blender.org/release/Blender4.5/blender-4.5.3.sha256
           grep 'blender-4.5.3-linux-x64.tar.xz' blender-4.5.3.sha256 | sha256sum --check -
       - uses: actions/upload-artifact@v4
         with:
-          name: atelier-private-workbench
-          path: ${{ runner.temp }}/atelier-workbench/
+          name: atelier-blender-toolchain
+          path: ${{ runner.temp }}/atelier-workbench/blender/
           compression-level: 0
           retention-days: 1
