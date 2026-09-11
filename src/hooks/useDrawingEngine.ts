@@ -53,10 +53,10 @@ interface TextDraft {
 }
 
 export interface DrawingEngine {
-  containerRef: React.RefObject<HTMLDivElement | null>;
-  backgroundRef: React.RefObject<HTMLCanvasElement | null>;
-  artRef: React.RefObject<HTMLCanvasElement | null>;
-  previewRef: React.RefObject<HTMLCanvasElement | null>;
+  containerRef: React.RefObject<HTMLDivElement>;
+  backgroundRef: React.RefObject<HTMLCanvasElement>;
+  artRef: React.RefObject<HTMLCanvasElement>;
+  previewRef: React.RefObject<HTMLCanvasElement>;
 
   tool: ToolId;
   setTool: (tool: ToolId) => void;
@@ -158,7 +158,7 @@ export function useDrawingEngine(): DrawingEngine {
     []
   );
 
-  const ctxOf = (ref: React.RefObject<HTMLCanvasElement | null>) => get2d(ref.current);
+  const ctxOf = (ref: React.RefObject<HTMLCanvasElement>) => get2d(ref.current);
 
   const syncHistoryFlags = useCallback(() => {
     setCanUndo(history.current.canUndo());

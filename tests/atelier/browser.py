@@ -43,10 +43,10 @@ def art_pixels(page):
 with sync_playwright() as pw:
     executable = os.environ.get('CHROMIUM_PATH') or shutil.which('chromium')
     browser = pw.chromium.launch(headless=True, executable_path=executable,
-                                args=['--no-sandbox', '--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+                                args=['--no-sandbox', '--disable-dev-shm-usage'])
     context = browser.new_context(viewport={'width':1440, 'height':900}, reduced_motion='no-preference')
     page = context.new_page()
-    page.set_default_timeout(30000)
+    page.set_default_timeout(10000)
     errors: list[str] = []
     requests: list[str] = []
     page.on('pageerror', lambda error: errors.append(str(error)))
@@ -60,17 +60,16 @@ with sync_playwright() as pw:
             expect(page.locator(f'#{name}')).to_have_count(1)
         expect(page.locator('#notebook canvas')).to_have_count(3)
         expect(page.locator('canvas[aria-label="Drawing canvas"]')).to_have_count(1)
-        expect(page.locator('#projects h3')).to_have_count(6)
-        expect(page.locator('#experience h3')).to_have_count(5)
+        expect(page.locator('#projects h3')).to_have_count(4)
+        expect(page.locator('#experience h3')).to_have_count(4)
         expect(page.locator('#contact form, #contact input, #contact textarea')).to_have_count(0)
-        assert 'GPA' not in page.locator('body').inner_text()
-        assert '3.49' not in page.locator('body').inner_text()
+        expect(page.locator('#about')).to_contain_text('3.49/4.00')
         expect(page.locator('#about')).to_contain_text('Mathematics and Statistics minors')
         assert not errors, errors
-        assert not any('Falling' in u for u in requests), requests
+        assert not any('/art/projects/' in u or '/art/atelier/' in u or '.glb' in u for u in requests), requests
         assert page.locator('.atelier-header').bounding_box()['y'] == 0
-        return {'pageErrors':errors, 'contentAddressedAssetRequests':len([u for u in requests if '/atelier/' in u]), 'headingCount':1}
-    check('anchors, canonical content, single notebook, updated records, delivered assets and hydration', content)
+        return {'pageErrors':errors, 'pendingAssetRequests':0, 'headingCount':1}
+    check('anchors, canonical content, single notebook, pending assets and hydration', content)
 
     for width, height in [(1440,900),(1024,768),(768,1024),(390,844),(320,844)]:
         def layout(width=width, height=height):
@@ -201,7 +200,7 @@ with sync_playwright() as pw:
             heading=p.locator(f'#{section}').locator('h1,h2').first
             expect(heading).to_be_visible()
             assert heading.evaluate('''e=>{for(let a=e;a;a=a.parentElement){const s=getComputedStyle(a);if(s.opacity==='0'||s.visibility==='hidden'||s.display==='none')return false}return true}''')
-        expect(p.get_by_role('link',name='Explore my work',exact=True).first).to_be_visible()
+        expect(p.get_by_role('link',name='View Projects',exact=True).first).to_be_visible()
         p.screenshot(path=str(OUT/'no-javascript-mobile.png'),full_page=True)
         c.close()
     check('no-JavaScript reading and static fallback remain visible',nojs)
@@ -216,7 +215,7 @@ with sync_playwright() as pw:
               const parse=s=>s.match(/[\\d.]+/g).slice(0,3).map(Number);
               const lum=c=>c.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
               return ['text-foreground','text-muted-foreground','text-accent','text-paint-teal'].map(cls=>{
-                const el=document.createElement('span');el.className=cls;el.textContent='test';document.querySelector('#about .about-note').appendChild(el);
+                const el=document.createElement('span');el.className=cls;el.textContent='test';document.querySelector('#about .painted-card').appendChild(el);
                 const fg=lum(parse(getComputedStyle(el).color));const bg=lum(parse(getComputedStyle(el.parentElement).backgroundColor));el.remove();
                 return {cls,ratio:(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)};
               })

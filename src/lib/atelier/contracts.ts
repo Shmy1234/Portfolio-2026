@@ -1,6 +1,6 @@
 /** Coordinator-owned contracts. Requirements revision is not an asset version. */
-export const ATELIER_REQUIREMENTS_REVISION = 2;
-export const ATELIER_CONTRACT_REVISION = 2;
+export const ATELIER_REQUIREMENTS_REVISION = 1;
+export const ATELIER_CONTRACT_REVISION = 1;
 
 /** `intro` is the home target; do not create a second `home` anchor or h1. */
 export const ATELIER_SECTIONS = [
@@ -17,9 +17,9 @@ export const ATELIER_MODEL_NODES = {
   root: "AtelierRoot",
   laptopLid: "LaptopLidPivot",
   brush: "BrushSweepPivot",
-  palette: "PaintPalette",
+  palette: "Palette",
   waterJar: "WaterJar",
-  sketchbook: "NotebookCoverPivot",
+  sketchbook: "SketchbookHinge",
 } as const;
 
 export const ATELIER_MODEL_SPACE = {

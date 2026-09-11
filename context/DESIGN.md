@@ -1,5 +1,3 @@
-> Historical revision 1. For the approved integrated implementation, use `REVISION_2.md`. New art, five employers, six projects, no public GPA and delivered assets supersede conflicting requirements below. Other worker branches are not modified.
-
 # Art direction — The Engineer's Atelier
 
 ## Core concept

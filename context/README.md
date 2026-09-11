@@ -1,7 +1,3 @@
-# Current implementation: revision 2
-
-Start with `REVISION_2.md`, `RESEARCH.md` and the latest `STATE.md`. The earlier foundation documents below are historical context, not a launch gate for the integrated owner-approved delivery.
-
 # Sahil's Atelier — start here
 
 Purpose: turn the existing portfolio into a cohesive interactive mixed-media artist's studio, using the approved watercolor desk mockup as art direction rather than as factual copy.
