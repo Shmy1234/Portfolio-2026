@@ -6,8 +6,13 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "lint": "next lint",
-    "start": "next start"
+    "lint": "eslint src",
+    "start": "next start",
+    "typecheck": "tsc --noEmit --incremental false",
+    "test:source": "node --test scripts/check-atelier-baseline.test.mjs",
+    "test": "node --import ./scripts/register-tests.mjs --test tests/atelier/*.test.mjs",
+    "test:browser": "python3 tests/atelier/browser.py",
+    "verify": "npm run lint && npm run typecheck && npm run test:source && npm test && npm run build"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

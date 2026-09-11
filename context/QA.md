@@ -1,9 +1,12 @@
 # Verification and release gates
 
-## Current command map
-At the inspected baseline, package scripts are npm run dev (next dev), npm run build (next build), npm run lint (next lint), npm run start (next start). There is no test script in the inspected package.json. After installing the lockfile, use the actual installed TypeScript for a type check (for example npx tsc --noEmit with no automatic package installation). Do not assume lint/build passes; inspect ESLint configuration compatibility and record failures. No unrelated dependency upgrades to silence errors.
+## Current command map (foundation contract v1)
+See `FOUNDATION.md` for exact commands and `STATE.md` for the accepted code SHA.
+`npm ci` installs the unchanged JS lockfile. `npm run verify` runs direct ESLint, actual TypeScript, the six PREP source guards, foundation Node component/contract tests, and a production build. Individual commands: `npm run lint`, `npm run typecheck`, `npm run test:source`, `npm test`, `npm run build`.
 
-`node --test scripts/check-atelier-baseline.test.mjs` is a lightweight source-level guard for the requested removals. It is NOT browser/E2E coverage or a full TypeScript/build check. The foundation should add real tests with one coordinated runner configuration.
+Browser setup: `python3 -m pip install -r scripts/requirements-browser.txt` and `python3 -m playwright install chromium`. Start the built app with `npm run start -- -p 3101`, then in a separate terminal run `ATELIER_BASE_URL=http://127.0.0.1:3101 npm run test:browser`. Checks/screenshots are generated under ignored `test-results/atelier/`. Chat 6 owns new tests in `tests/atelier/`, not shared runner configuration.
+
+Baseline PREP run 34556879075: install/source/type/build passed; old `next lint` failed at an interactive config prompt. Foundation resolves the config mismatch and two existing type-only ESLint errors without disabling rules. Tests that transpile TS do not replace the separate typecheck/build gates. Production dependencies remain unchanged; baseline npm audit findings require a separate security review before release.
 
 ## Baseline preservation
 - All four project IDs and four experience entries still render with accurate data and working source/demo anchors.

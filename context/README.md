@@ -10,7 +10,8 @@ Purpose: turn the existing portfolio into a cohesive interactive mixed-media art
 5. ASSETS.md — Blender model briefs, export contract and artwork requirements.
 6. CHAT_PROMPTS.md — six ready-to-use role prompts, continuation and integration prompts.
 7. QA.md — verification matrix, provisional performance budgets and release gates.
-8. STATE.md / HANDOFF.md — current status and durable progress format.
+8. FOUNDATION.md — implemented interfaces, asset/effects contracts and executable tests.
+9. STATE.md / HANDOFF.md — current status and durable progress format.
 
 Root AGENTS.md is intentionally at the repository root so compatible coding agents discover the global instructions. context/AGENTS.md additionally governs edits to this folder. A regular chat should explicitly retrieve both the root guide and referenced files.
 

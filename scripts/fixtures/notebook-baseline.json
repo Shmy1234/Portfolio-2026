@@ -1,0 +1,20 @@
+{
+  "sourceCommit": "d9d0cbbc6b7cd43583810f120ccfcc636201f5e6",
+  "gitBlobHashes": {
+    "src/hooks/useDrawingEngine.ts": "cede38833f93050368dfd2d59a40a6c789e402a7",
+    "src/components/PaintCanvas.tsx": "df3dd63f4e582228b6a85e79e07df6c23b33a217",
+    "src/lib/canvas/fill.ts": "b9cf5008263f5ad54d8d709c75bfe75214c4c4a6",
+    "src/lib/canvas/brushes.ts": "501ae659a95dd11aadbddf0208bf2834f96abcd4",
+    "src/lib/canvas/types.ts": "c30f5af155199e72242f127968eea91ff94040b9",
+    "src/lib/canvas/tools.ts": "8c0f6b699f0a7d3aa90b887c4f184f450036cfdc",
+    "src/lib/canvas/history.ts": "2cea084e1b6a59aeb3a0dc107e60f72fd1cc8c79",
+    "src/lib/canvas/shapes.ts": "a8324d52b87323fb6cde6bc338f8f331a8625285",
+    "src/lib/canvas/imageIO.ts": "ed40a42ed42d378f97020d95418f0f4c700d808d",
+    "src/lib/canvas/backgrounds.ts": "3d989b710de6044e5e59f63f1f938dc48be98f15",
+    "src/lib/canvas/stamps.ts": "d64008a3d350c1ab745ba75e1c122784106ca19b",
+    "src/components/ui/slider.tsx": "360d681b378defb20aa42e876cdb4e118c0b6316",
+    "src/components/canvas/ColorPanel.tsx": "16a79094158c2f4815ac1058d07f339a2962bc57",
+    "src/components/canvas/CanvasActions.tsx": "ced08f5269b9fac73867b8e1dae4edb1f2138ac5",
+    "src/components/canvas/ToolPalette.tsx": "56edc54280cd74fd6d55e39f6d09269a0f923b02"
+  }
+}

@@ -1,33 +1,32 @@
 # Shared project state
 
 Requirements revision: 1
+Contracts: context/FOUNDATION.md (contract revision 1)
 Integration/preparation branch: design/atelier-redesign-plan
 Inspected main base: 1eed74dc51fdc1d575bce584c1fcc46f916173b0
-Coordinator: Chat 1 (not started)
-Launch gate: NOT READY — foundation work still required
+Preparation source SHA: d9d0cbbc6b7cd43583810f120ccfcc636201f5e6
+Coordinator: Chat 1 — A0 implementation/checkpoint in progress
+Launch gate: NOT READY — candidate browser verification pending
 Foundation SHA: NOT PUBLISHED
 
-## Preparation scope
-This scaffold's code changes replace the simulated contact form with direct contact links and remove weather-effect imports/mounting from the main screen. It adds context files, a Blender starter generator and source-level guards. Confirm the actual preparation commit/PR and validation report when starting; do not infer build or runtime results from this document.
+## Completed implementation, not yet an accepted gate
+Visible hero/navigation and native anchors; one h1; canonical biography; notebook wrapper extraction with unchanged drawing/control blobs; effects provider and warm/night/cool token mappings; fixed pending asset registry and working static scene/motion/artwork exports. The exact candidate must pass its CI gate before workers launch. Local lint, typecheck, source/component tests and production build passed on the working tree. Local browser execution is blocked by administrator policy, not evidence of a website failure. Test-only CI provides the browser gate.
+
+## Baseline evidence
+PREP d9d0cbbc6b7cd43583810f120ccfcc636201f5e6 was checked by Actions run 34556879075. npm ci, 6 source tests, typecheck and production build PASSED. `npm run lint` FAILED at Next's interactive config prompt (the observational job uses continue-on-error; its green summary is not a passing lint result). Direct ESLint subsequently found two empty-interface errors; foundation uses equivalent type aliases and a working direct ESLint command. No rules disabled and no JS dependency upgrade.
+
+The unchanged lockfile install reported 17 audit findings, including one critical. No vulnerability remediation or deployment approval is implied by foundation readiness. Security review is a separate release requirement.
 
 ## Task board
 | Task | Owner | State | Dependency |
 |---|---|---|---|
-| A0: foundation, contracts, content corrections | Chat 1 | READY TO START | Read scaffold + current repo |
-| Q0: read-only baseline review | Chat 6 | READY TO START | Same inspected SHA as Chat 1 |
-| A1: final Blender assets + four illustrations | Chat 2 | WAITING | FOUNDATION_READY |
-| A2: about, experience, projects, contact polish | Chat 3 | WAITING | FOUNDATION_READY |
-| A3: functional Creative Lab redesign | Chat 4 | WAITING | FOUNDATION_READY + wrapper extraction |
-| A4: hero, motion, 3D runtime | Chat 5 | WAITING | FOUNDATION_READY; final assets can arrive later |
-| Q1: checkpoint/integration QA | Chat 6 | WAITING | Published candidate SHA |
-| A5: integration and release proposal | Chat 1 | WAITING | Reviewed worker checkpoints |
+| A0: foundation | Chat 1 | IMPLEMENTED; VERIFYING | Strict candidate gate |
+| Q0: read-only baseline | Chat 6 | ASSIGNED, NOT DISPATCHED | PREP SHA above |
+| A1: assets | Chat 2 | WAITING | FOUNDATION_READY |
+| A2: editorial | Chat 3 | WAITING | FOUNDATION_READY |
+| A3: notebook styling | Chat 4 | WAITING | FOUNDATION_READY |
+| A4: hero/runtime/motion | Chat 5 | WAITING | FOUNDATION_READY |
+| Q1: candidate review | Chat 6 | WAITING | Exact accepted SHA |
+| A5: integration | Chat 1 | WAITING | Reviewed worker handoffs |
 
-## Known limitations at preparation
-- Full UI/3D redesign is not implemented.
-- Blender generator is source, not proof of generated .blend/.glb files; runtime execution and export validation required.
-- Approved full-resolution mockup is in the conversation, not embedded in the repository.
-- Biography corrections are documented, not yet applied to src/data/portfolio.ts.
-- No worker branches, task claims, background watcher or automatic agent dispatch are established by these files.
-- No main merge or production deployment is authorized by this plan.
-
-Chat 1 alone updates this board. Worker progress belongs in unique handoff files or PR comments. Branch-local copies can become stale: fetch the canonical integration branch/PR before claiming a new assignment. Labels/status prose do not create locks.
+No worker branches created yet. No main merge, deployment, automatic dispatch or background monitoring. Approved mockup, Blender exports, final project illustrations, Safari/iOS and final performance evidence remain unavailable or pending. The terminal-rebuild branch and tracked .next files are untouched. Chat 1 will publish a separate exact-code-SHA readiness/handoff commit after verification to avoid a self-referential commit hash.
