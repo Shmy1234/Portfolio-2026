@@ -7,7 +7,7 @@ export interface AtelierMotionProps extends HTMLAttributes<HTMLDivElement> {
   disabled?: boolean;
 }
 
-/** Compatibility wrappers keep readable server markup; authored choreography lives in InkFrame and ModelStage. */
+/** Buildable, visible-first stubs. Chat 5 enhances these without changing exports. */
 export function AtelierReveal({ children, disabled = false, ...props }: AtelierMotionProps) {
   const { reduceEffects } = useEffects();
   return <div {...props} data-atelier-motion={reduceEffects || disabled ? "static" : "ready"}>{children}</div>;
