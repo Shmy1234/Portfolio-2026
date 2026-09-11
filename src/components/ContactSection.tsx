@@ -23,6 +23,6 @@ export function ContactSection() {
     <p className="copy-status" role="status" aria-live="polite" aria-atomic="true">{copyStatus}</p>
    </div>
   </div>
-  <footer className="studio-container studio-footer"><a href="#intro">SR. <span>{profile.name}</span></a><span>Built with curiosity. Refined with care. / 2026</span><a href={profile.github} target="_blank" rel="noopener noreferrer">Open the sketchbook <ArrowUpRight size={14} aria-hidden="true"/></a></footer>
+  <footer className="studio-container studio-footer"><a href="#intro">SR. <span>{profile.name}</span></a><span>Built with curiosity. Refined with care. / 2026</span><a href={profile.github} target="_blank" rel="noopener noreferrer">View my code <ArrowUpRight size={14} aria-hidden="true"/></a></footer>
  </section>;
 }

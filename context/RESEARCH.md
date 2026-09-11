@@ -11,8 +11,11 @@ Inspected September 11, 2026. These references inform implementation; they do no
   https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control
 - Blender 4.5.3 official Linux distribution and published SHA-256: downloaded and checksum-verified in the isolated workbench; actual executable used to author/export/render assets. Image texture / Principled / normal-map materials survive GLB export; no compositor-only effects are claimed as browser materials.
   https://download.blender.org/release/Blender4.5/
-- Next 15.5.24 official package declares React 18 peer compatibility. The existing Next 14 dependency graph produced 17 audit findings. Security remediation keeps React 18/R3F 8 and moves to the patched compatible Next series, updates PostCSS and uses ESLint 9 for native flat-config compatibility. No lint rules are disabled for the change.
-  https://github.com/vercel/next.js/blob/v15.5.24/packages/next/package.json
+- Next 15.5.24 / React Three Fiber 9 compatibility: the first browser review exposed that the React 18 peer range is not sufficient for App Router; React 18 compatibility applies to Pages Router. App Router uses React 19. The dependency repair therefore uses React/DOM 19.2, Fiber 9, Drei 10, and compatible Radix-adjacent libraries. React is bounded to the 19.2 minor because the inspected Fiber peer range excludes 19.3. A clean lockfile resolution and npm ci passed without force or ignored peers, with zero audit findings. PostCSS and ESLint 9 remediation remain. No lint rules are disabled.
+  https://nextjs.org/blog/next-15
+  https://github.com/pmndrs/react-three-fiber/blob/master/docs/tutorials/v9-migration-guide.mdx
+  https://github.com/pmndrs/drei/blob/master/package.json
+- React 19 nullable ref types: five RefObject type annotations in the existing drawing hook now explicitly include null. The regression test normalizes exactly those five annotations against the original Git blob and separately proves identical emitted JavaScript. The other fourteen drawing/control blobs, including all sliders, remain byte-for-byte frozen. No drawing behavior was rewritten.
 - SkillSnapAI README: React/TypeScript interface, Puter feedback/auth/storage, PDF previews and saved analyses. ATS feedback is not an independently validated hiring prediction.
   https://github.com/Shmy1234/SkillSnapAI
 - Pathfinder Mastery README: Java Swing plus React/TypeScript browser implementation, BFS/DFS/Dijkstra/A* and ordered waypoints.

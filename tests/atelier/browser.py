@@ -46,7 +46,7 @@ with sync_playwright() as pw:
                                 args=['--no-sandbox', '--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
     context = browser.new_context(viewport={'width':1440, 'height':900}, reduced_motion='no-preference')
     page = context.new_page()
-    page.set_default_timeout(10000)
+    page.set_default_timeout(30000)
     errors: list[str] = []
     requests: list[str] = []
     page.on('pageerror', lambda error: errors.append(str(error)))

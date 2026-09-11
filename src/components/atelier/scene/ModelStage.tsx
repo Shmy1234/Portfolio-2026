@@ -9,10 +9,10 @@ import { exhibitAssets } from '@/lib/atelier/assets';
 import { AtelierArtwork } from '@/components/atelier/shared/AtelierArtwork';
 import { useExhibit } from '@/components/atelier/editorial/ExhibitProvider';
 const StudioViewer=dynamic(() => import('./StudioViewer'), {ssr:false});
-class ModelBoundary extends Component<{children:ReactNode;onFailure:()=>void},{failed:boolean}> {
+class ModelBoundary extends Component<{children:ReactNode;onFailure:(reason?:string)=>void},{failed:boolean}> {
   state={failed:false};
   static getDerivedStateFromError() {return {failed:true};}
-  componentDidCatch() {this.props.onFailure();}
+  componentDidCatch(error:Error) {this.props.onFailure(error.message);}
   render() {return this.state.failed?null:this.props.children;}
 }
 export function ModelStage({assetId,studio=false,progress}:{assetId:string;studio?:boolean;progress?:MotionValue<number>}) {
@@ -28,10 +28,11 @@ export function ModelStage({assetId,studio=false,progress}:{assetId:string;studi
   const [lidOpen,setLidOpen]=useState(true),[lampOn,setLampOn]=useState(true),[notebookOpen,setNotebookOpen]=useState(false);
   const [exploded,setExploded]=useState(false),[turn,setTurn]=useState(0);
   const [status,setStatus]=useState('');
+  const [failureReason,setFailureReason]=useState('');
   const x=useMotionValue(0),y=useMotionValue(0);
   const pointer=useMemo(()=>({x,y}),[x,y]);
-  const onFailure=useCallback(()=> {setFailed(true);setReady(false);setStatus('3D is unavailable. The illustration and all page content remain usable.');},[]);
-  const onReady=useCallback(()=>setReady(true),[]);
+  const onFailure=useCallback((reason='Model loading or WebGL initialization failed.')=> {setFailureReason(reason);setFailed(true);setReady(false);setStatus('3D is unavailable. The illustration and all page content remain usable.');},[]);
+  const onReady=useCallback(()=>{setReady(true);setFailureReason('');},[]);
   useEffect(()=> {
     const connection=(navigator as Navigator & {connection?:{saveData?:boolean}}).connection;
     setSaveData(!!connection?.saveData);
@@ -58,7 +59,7 @@ export function ModelStage({assetId,studio=false,progress}:{assetId:string;studi
   const reset=()=>{setLidOpen(true);setLampOn(true);setNotebookOpen(false);setExploded(false);setTurn(0);x.set(0);y.set(0);setStatus('View reset.');};
   if(!asset) return null;
   return <div ref={ref} className={`model-stage ${studio?'model-stage-studio':'model-stage-exhibit'}`} data-scene-id={assetId}>
-    <div className="model-viewport" data-model-viewport data-model-state={failed?'error':ready?'ready':requested?'loading':'poster'}
+    <div className="model-viewport" data-model-viewport data-model-error={failureReason || undefined} data-model-state={failed?'error':ready?'ready':requested?'loading':'poster'}
       onPointerMove={event=>{
         if(reduceEffects||event.pointerType!=='mouse'||!studio) return;
         const r=event.currentTarget.getBoundingClientRect();x.set((event.clientX-r.left)/r.width-.5);y.set((event.clientY-r.top)/r.height-.5);
@@ -74,7 +75,12 @@ export function ModelStage({assetId,studio=false,progress}:{assetId:string;studi
           </Suspense>
         </ModelBoundary>
       </div>}
-      {!ready && <button className="model-load" type="button" onClick={async()=>{if(failed) {const viewer=await import('./StudioViewer');viewer.clearModel(asset.model.src);}setFailed(false);setAttempt(v=>v+1);setRequested(true);setStatus('Loading the 3D illustration.');}}>
+      {!ready && <button className="model-load" type="button" onClick={async()=>{
+        try {
+          if(failed) {const viewer=await import('./StudioViewer');viewer.clearModel(asset.model.src);}
+          setFailureReason('');setFailed(false);setAttempt(v=>v+1);setRequested(true);setStatus('Loading the 3D illustration.');
+        } catch {onFailure();}
+      }}>
         <Box size={16} aria-hidden="true" /> {failed?'Retry 3D':requested?'Loading 3D · retry':'Explore in 3D'}
       </button>}
       <span className="model-edition" aria-hidden="true">{studio?'STUDIO STUDY / 01':'OBJECT STUDY / ROTATE & EXPLORE'}</span>

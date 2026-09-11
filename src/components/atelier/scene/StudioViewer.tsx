@@ -51,8 +51,10 @@ function Scene({url,active,reduced,studio=false,progress,pointer,lidOpen=true,la
   }, [active,progress,pointer,invalidate]);
   useEffect(() => {if(active) invalidate();}, [active,lidOpen,lampOn,notebookOpen,exploded,turn,reduced,invalidate]);
   useEffect(() => {
-    const canvas=gl.domElement;canvas.addEventListener('webglcontextlost',onFailure);
-    return () => {canvas.removeEventListener('webglcontextlost',onFailure);canvas.style.cursor='';};
+    const canvas=gl.domElement;
+    const lost=()=>onFailure();
+    canvas.addEventListener('webglcontextlost',lost);
+    return () => {canvas.removeEventListener('webglcontextlost',lost);canvas.style.cursor='';};
   }, [gl,onFailure]);
   useFrame((_,dt) => {
     if (!active || !root.current) return;
@@ -82,6 +84,9 @@ function Scene({url,active,reduced,studio=false,progress,pointer,lidOpen=true,la
       queueMicrotask(()=> {if(parent.isConnected){parent.dataset.drawCalls=String(gl.info.render.calls);parent.dataset.triangles=String(gl.info.render.triangles);}});
       parent.dataset.lid=String(lidOpen);
       parent.dataset.exploded=String(exploded);
+      parent.dataset.layerCount=String(layout.layers.length);
+      parent.dataset.layerOffset=String(Math.max(0,...layout.layers.map(layer=>Math.abs(layer.object.position.y-layer.position.y))));
+      parent.dataset.sceneTurn=String(root.current.rotation.y);
     }
     if (moving) invalidate();
   });
@@ -89,8 +94,16 @@ function Scene({url,active,reduced,studio=false,progress,pointer,lidOpen=true,la
     if(event.delta>4) return;
     let object:Object3D|null=event.object;
     while(object && !object.userData.interaction) object=object.parent;
-    if(object?.userData.interaction) {event.stopPropagation();onAction?.(String(object.userData.interaction));}
-    else if(!studio) onAction?.('layers');
+    const action=object?.userData.interaction ? String(object.userData.interaction) : !studio ? 'layers' : null;
+    if(!action) return;
+    event.stopPropagation();
+    // Record only real raycast hits, not the equivalent HTML control actions.
+    const viewport=gl.domElement.closest('[data-model-viewport]') as HTMLElement | null;
+    if(viewport) {
+      viewport.dataset.meshHits=String(Number(viewport.dataset.meshHits ?? 0)+1);
+      viewport.dataset.meshAction=action;
+    }
+    onAction?.(action);
   };
   return <>
     <ambientLight intensity={1.2} />

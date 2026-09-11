@@ -106,7 +106,7 @@ h1,h2,h3,.font-heading { font-family: Georgia, 'Times New Roman', serif; }
 .experience-first-change {font-size:12px;line-height:1.75;color:var(--studio-muted);}
 .experience-content .ink-link {margin-top:14px;font-size:11px;}
 .project-gallery {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:42px 27px;}
-.project-entry {grid-column:span 2;}
+.project-entry {grid-column:span 3;}
 .project-featured {grid-column:span 3;}
 .project-card {height:100%;display:flex;flex-direction:column;background:var(--studio-card);border:1px solid var(--studio-line);padding:10px;box-shadow:4px 5px 0 hsl(var(--foreground)/.13),8px 15px 27px hsl(var(--foreground)/.075);border-radius:4px;}
 .project-art-button {display:block;position:relative;width:100%;text-align:left;overflow:hidden;background:hsl(var(--atelier-paper));border:1px solid hsl(var(--atelier-navy)/.22);border-radius:2px;isolation:isolate;}
@@ -186,3 +186,9 @@ html[data-effects='reduced'] .project-art-button:hover .atelier-artwork,html[dat
 [data-ink-entered='true'] .frame-trace rect {stroke-dashoffset:0;}
 [data-ink-entered='false'] .experience-art img {transform:translateY(18px) rotate(-9deg);}
 [data-ink-entered='true'] .experience-art img {transition:transform 1.05s cubic-bezier(.22,1,.36,1);}
+
+/* Review fixes: contain decorative ink, not readable content; wrap the existing action group. */
+.pigment-divider {width:100%;contain:paint;}
+.pigment-divider svg {display:block;overflow:hidden;max-width:100%;}
+.notebook-drawing .flex.ml-auto {flex-wrap:wrap;max-width:100%;}
+@media(max-width:800px){.studio-hero::before {height:auto;aspect-ratio:1;width:70%;right:10%;top:28%;rotate:0deg;}}

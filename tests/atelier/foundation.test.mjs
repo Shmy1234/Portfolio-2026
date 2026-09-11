@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import ts from 'typescript';
 import { createElement as h } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { profile, projects, experiences, chatbotKnowledge } from '../../src/data/portfolio.ts';
@@ -13,10 +14,19 @@ import { AtelierArtwork } from '../../src/components/atelier/shared/AtelierArtwo
 import { AtelierReveal, InkReveal, WatercolorReveal, PaperLift } from '../../src/components/atelier/motion/index.tsx';
 const read = (path) => readFileSync(path, 'utf8');
 
-test('all notebook engine/control files preserve the reviewed slider-fix blobs', () => {
+test('notebook runtime and slider blobs are unchanged; only five React 19 nullable ref annotations differ', () => {
   const fixture = JSON.parse(read('scripts/fixtures/notebook-baseline.json'));
   for (const [path, expected] of Object.entries(fixture.gitBlobHashes)) {
-    const source = readFileSync(path);
+    let source = readFileSync(path);
+    if (path === 'src/hooks/useDrawingEngine.ts') {
+      const updated = source.toString('utf8');
+      const annotations = /React\.RefObject<(HTMLCanvasElement|HTMLDivElement) \| null>/g;
+      assert.equal([...updated.matchAll(annotations)].length, 5);
+      const original = updated.replace(annotations, 'React.RefObject<$1>');
+      const emit = text => ts.transpileModule(text, {compilerOptions: {target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.ESNext}}).outputText;
+      assert.equal(emit(updated), emit(original), 'The React 19 repair must not change emitted drawing-engine JavaScript');
+      source = Buffer.from(original);
+    }
     const actual = createHash('sha1').update(`blob ${source.length}\0`).update(source).digest('hex');
     assert.equal(actual, expected, path);
   }

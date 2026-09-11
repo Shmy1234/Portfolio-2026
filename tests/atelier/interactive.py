@@ -15,18 +15,24 @@ def check(name,fn):
   result=fn();RESULTS.append({'check':name,'status':'PASSED','details':result});print('PASSED:',name,flush=True)
  except Exception as error:
   RESULTS.append({'check':name,'status':'FAILED','details':str(error)});print('FAILED:',name,str(error),flush=True)
+ finally:
+  if 'page' in globals() and not page.is_closed() and page.locator('[role="dialog"]').count():
+   page.keyboard.press('Escape');page.wait_for_timeout(100)
 
 def stage(page,id):return page.locator(f'[data-scene-id="{id}"] [data-model-viewport]')
 def wait_model(page,id):
- element=stage(page,id);expect(element).to_have_attribute('data-model-state','ready',timeout=35000)
+ element=stage(page,id)
+ page.wait_for_function("id => ['ready','error'].includes(document.querySelector(`[data-scene-id=\"${id}\"] [data-model-viewport]`)?.dataset.modelState)",arg=id,timeout=35000)
+ assert element.get_attribute('data-model-state')=='ready',element.get_attribute('data-model-error')
  page.wait_for_timeout(1000)
  return element
 
 with sync_playwright() as pw:
  browser=pw.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
  context=browser.new_context(viewport={'width':1440,'height':1000},reduced_motion='no-preference')
- page=context.new_page();page.set_default_timeout(15000)
- errors=[];req=[]
+ page=context.new_page();page.set_default_timeout(30000)
+ errors=[];req=[];console_errors=[]
+ page.on('console',lambda m:console_errors.append(m.text) if m.type=='error' else None)
  page.on('pageerror',lambda e:errors.append(str(e)))
  page.on('request',lambda r:req.append(r.url))
  page.goto(BASE,wait_until='networkidle')
@@ -47,14 +53,22 @@ with sync_playwright() as pw:
   for name in ['Laptop','Light','Notebook','Paint']:
    button=controls.get_by_role('button',name=name,exact=True);before=button.get_attribute('aria-pressed');button.click();expect(button).to_have_attribute('aria-pressed','false' if before=='true' else 'true')
   expect(model).to_have_attribute('data-lid','false')
-  # Raycast interaction: click the middle of the actual model, then ensure its live status changes.
-  page.mouse.click(box['x']+box['width']*.49,box['y']+box['height']*.49)
-  page.wait_for_timeout(500)
-  assert page.locator('[data-scene-id="atelier-desk"] [role="status"]').inner_text()
+  # A real canvas hit must change the matching HTML control, not merely leave an old status.
+  controls.get_by_role('button',name='Reset model view').click();page.wait_for_timeout(900)
+  box=model.bounding_box();before_hits=int(model.get_attribute('data-mesh-hits') or '0')
+  old_states={name:controls.get_by_role('button',name=name,exact=True).get_attribute('aria-pressed') for name in ['Laptop','Light','Notebook','Paint']}
+  hit_action=None
+  for fx,fy in [(.49,.49),(.44,.55),(.65,.5),(.7,.7),(.3,.7),(.6,.35),(.4,.7),(.7,.4)]:
+   page.mouse.click(box['x']+box['width']*fx,box['y']+box['height']*fy);page.wait_for_timeout(200)
+   if int(model.get_attribute('data-mesh-hits') or '0')>before_hits:
+    hit_action=model.get_attribute('data-mesh-action');break
+  assert hit_action,'No actual raycast hit was recorded on the rendered studio'
+  label={'laptop':'Laptop','lamp':'Light','notebook':'Notebook'}.get(hit_action,'Paint')
+  expect(controls.get_by_role('button',name=label,exact=True)).to_have_attribute('aria-pressed','false' if old_states[label]=='true' else 'true')
   page.screenshot(path=str(OUT/'atelier-hero-interacted.png'))
   controls.get_by_role('button',name='Reset model view').click()
   expect(controls.get_by_role('button',name='Laptop',exact=True)).to_have_attribute('aria-pressed','true')
-  return {'cursor':True,'fourKeyboardEquivalentControls':True,'reset':True}
+  return {'cursor':True,'actualMeshAction':hit_action,'fourKeyboardEquivalentControls':True,'reset':True}
  check('cursor, model actions, accessible toggle controls and reset',interactions)
  def idle():
   page.mouse.move(4,4);page.evaluate('window.scrollTo(0,0)');page.wait_for_timeout(3000)
@@ -75,10 +89,14 @@ with sync_playwright() as pw:
    model=wait_model(page,project['model'])
    assert page.locator('[data-3d-surface] canvas').count()==1,'Hero and modal must not create competing canvases'
    assert int(model.get_attribute('data-draw-calls') or '0')>0
+   assert int(model.get_attribute('data-layer-count') or '0')>0,'Exported semantic layers must be loaded'
    dialog.get_by_role('button',name='Explore layers',exact=True).click();expect(model).to_have_attribute('data-exploded','true')
-   dialog.get_by_role('button',name='Rotate model right').click();page.wait_for_timeout(300)
+   page.wait_for_timeout(900)
+   assert float(model.get_attribute('data-layer-offset') or '0')>.1,'Actual model geometry must separate'
+   dialog.get_by_role('button',name='Rotate model right').click();page.wait_for_timeout(600)
+   assert float(model.get_attribute('data-scene-turn') or '0')>.15,'Actual scene must turn, not just update control state'
    dialog.screenshot(path=str(OUT/f"project-{project['id']}.png"))
-   evidence.append({'project':project['id'],'drawCalls':model.get_attribute('data-draw-calls')})
+   evidence.append({'project':project['id'],'drawCalls':model.get_attribute('data-draw-calls'),'layerCount':model.get_attribute('data-layer-count'),'layerOffset':model.get_attribute('data-layer-offset')})
    page.keyboard.press('Escape');expect(dialog).to_have_count(0);expect(button).to_be_focused()
   assert not errors,errors
   return evidence
@@ -120,10 +138,30 @@ with sync_playwright() as pw:
  def resize_all():
   for w,h in [(1440,1000),(1024,768),(768,1024),(390,844),(320,844)]:
    page.set_viewport_size({'width':w,'height':h});page.evaluate('window.scrollTo(0,0)');page.wait_for_timeout(500)
+   # Visit the illustrations as a reader would, then capture loaded artwork.
+   for art in page.locator('#experience article, #projects article').all():
+    art.scroll_into_view_if_needed();page.wait_for_timeout(90)
+   page.wait_for_function("Array.from(document.querySelectorAll('#experience img,#projects img')).every(i=>i.complete && i.naturalWidth>0)")
+   page.evaluate("window.scrollTo({top:0,behavior:'instant'})");page.wait_for_timeout(500)
    page.screenshot(path=str(OUT/f'atelier-full-{w}.png'),full_page=True)
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),w
   return {'viewports':5,'overflow':False}
  check('integrated desktop, tablet, mobile and 320px layouts',resize_all)
+ def touch_exhibit():
+  c=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1)
+  p=c.new_page();p.goto(BASE);p.wait_for_timeout(500)
+  p.get_by_role('button',name='Explore AccessiGo in 3D',exact=True).tap()
+  dialog=p.get_by_role('dialog');expect(dialog).to_be_visible();m=wait_model(p,'accessigo')
+  dialog.get_by_role('button',name='Explore layers',exact=True).tap();p.wait_for_timeout(900)
+  assert float(m.get_attribute('data-layer-offset') or '0')>.1
+  dialog.get_by_role('button',name='Rotate model right').tap();p.wait_for_timeout(600)
+  assert float(m.get_attribute('data-scene-turn') or '0')>.15
+  assert dialog.evaluate('(e)=>e.scrollWidth<=e.clientWidth+1')
+  dialog.screenshot(path=str(OUT/'touch-project-390.png'))
+  dialog.get_by_role('button',name='Close exhibit',exact=True).tap()
+  expect(dialog).to_have_count(0);c.close()
+  return {'touchControls':True,'actualLayerMotion':True,'noModalOverflow':True}
+ check('touch viewport project interaction and close recovery',touch_exhibit)
  def reduced():
   c=browser.new_context(viewport={'width':390,'height':844},reduced_motion='reduce');p=c.new_page();requests=[];p.on('request',lambda r:requests.append(r.url));p.goto(BASE,wait_until='networkidle');p.wait_for_timeout(400)
   assert not any(u.endswith('.glb') for u in requests)
@@ -177,6 +215,6 @@ with sync_playwright() as pw:
   return {'css200PercentLayoutStress':'passed','physicalBrowserZoom':'not claimed'}
  check('200% CSS zoom layout stress without horizontal document overflow',zoom)
  browser.close()
-(OUT/'interactive-results.json').write_text(json.dumps({'baseUrl':BASE,'checks':RESULTS},indent=2)+'\n')
+(OUT/'interactive-results.json').write_text(json.dumps({'baseUrl':BASE,'checks':RESULTS,'consoleErrors':console_errors},indent=2)+'\n')
 failed=[r for r in RESULTS if r['status']=='FAILED'];print(f'{len(RESULTS)-len(failed)} passed; {len(failed)} failed',flush=True)
 raise SystemExit(1 if failed else 0)

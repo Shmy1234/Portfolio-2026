@@ -28,7 +28,7 @@ export function AtelierArtwork({ asset, className = "", priority = false, decora
           width={asset.width}
           height={asset.height}
           loading={priority ? "eager" : "lazy"}
-          {...{fetchpriority: priority ? "high" : "auto"}}
+          fetchPriority={priority ? "high" : "auto"}
           decoding="async"
           onError={() => setFailedSrc(asset.src)}
         />
