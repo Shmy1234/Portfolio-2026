@@ -6,6 +6,7 @@ import { projects, Project } from "@/data/portfolio";
 const CATEGORY_LABEL: Record<Project["category"], string> = {
   ai: "AI Engineering",
   ml: "Machine Learning",
+  algorithms: "Algorithms",
   game: "Game",
 };
 

@@ -12,7 +12,7 @@ export interface Project {
   github?: string;
   liveUrl?: string;
   year: string;
-  category: "ai" | "ml" | "game";
+  category: "ai" | "ml" | "algorithms" | "game";
   tags: string[];
   metrics?: ProjectMetric[];
   highlights?: string[];
@@ -90,49 +90,77 @@ export const projects: Project[] = [
   {
     id: "accessigo",
     title: "AccessiGo",
-    blurb: "Photograph a building entrance, get an accessibility verdict in under two seconds.",
+    blurb: "A shared web and mobile system for classifying entrance images.",
     description:
-      "A campus map shows where a building is, not which door you can get through. AccessiGo classifies an entrance photo as accessible, uncertain, or not a usable entrance, and saves the result to the user's account for the next trip. The uncertain band is deliberate: ambiguous doors go to human review rather than a guess.\n\nThe model is a Keras CNN trained on 256\u00d7256 entrance images and evaluated on precision and recall, not accuracy alone. TensorFlow was too large for the target serverless environment, so the trained model exports to ONNX and serves through ONNX Runtime behind a parity check that rejects the artifact if predictions drift past 0.00001. Measured drift came in at 5.96e-08. Migrating the backend from Flask to FastAPI preserved the existing upload contract, so the already-released React Native client kept working without a coordinated deploy.",
+      "AccessiGo is a team project that distinguishes entrance doors from non-entrance doors and serves results to React and React Native clients. It provides entrance information; it does not certify accessibility, safety, legal compliance, or current availability.\n\nI helped move the service from Flask/WSGI to FastAPI/ASGI, moved image preprocessing into memory, reused the inference session, and separated stateless scoring from authenticated persistence. Exporting the TensorFlow model to ONNX reduced the artifact from 44.4 MB to 14.8 MB, with an eight-input synthetic parity gate at 1e-5 tolerance before deployment.",
     github: "https://github.com/AccessiGo/AccessiGo",
-    year: "2025",
+    year: "2026",
     category: "ml",
     tags: ["Python", "TensorFlow", "ONNX", "FastAPI", "React", "React Native", "PostgreSQL", "Supabase"],
     metrics: [
-      { value: "98%", label: "classification accuracy" },
-      { value: "under 2s", label: "scoring time" },
-      { value: "68%", label: "smaller model (44 to 14.1 MB)" },
-      { value: "230", label: "automated tests" },
+      { value: "67%", label: "smaller model artifact" },
+      { value: "8", label: "synthetic parity inputs" },
+      { value: "230", label: "documented test cases" },
     ],
     highlights: [
-      "Trained and evaluated the CNN, then validated TensorFlow against ONNX output before accepting the production artifact",
-      "Kept the inference service stateless and credential-free, so it never holds a Supabase key or database URL",
-      "Isolated each user's records with PostgreSQL row-level security, per-user storage paths, and short-lived signed URLs",
-      "Covered the workflow with 230 tests across Pytest, Vitest, Testing Library, and Playwright, including keyboard and reduced-motion behavior",
+      "Preserved the upload contract while migrating Flask/WSGI serving to FastAPI/ASGI for the existing web and mobile clients",
+      "Kept scoring stateless while protecting saved photos and results with Supabase authentication, private storage, signed URLs, and PostgreSQL row-level security",
+      "Documented 230 test cases across inference, uploads, authentication, clients, APIs, and end-to-end workflows; this is a static inventory, not a fresh passing run",
     ],
     priority: 1,
   },
   {
     id: "sec-document-copilot",
     title: "SEC Document Copilot",
-    blurb: "A filings research assistant that cites its sources or tells you it has none.",
+    blurb: "A filings research assistant that cites its sources or reports that evidence is missing.",
     description:
-      "Financial research punishes confident guesses, so this is built to refuse rather than guess. Ask a question in natural language across 25 official 10-K filings from Apple, Microsoft, NVIDIA, Amazon, and Alphabet, and every claim returns tied to a passage you can open and read.\n\nCitations work as a validation contract rather than decoration. The model can only cite evidence registered for that specific question. The validator maps each identifier back to its canonical passage, checks the quoted support and any financial values, allows one correction attempt, then returns a no-evidence response if the answer still can't be supported.\n\nRetrieval pairs pgvector semantic search with PostgreSQL full-text search through Reciprocal Rank Fusion, so paraphrased questions and exact accounting terms both find their target. SEC tables were the hard part, since a generic HTML converter makes a filing readable while destroying the link between a number and its row label, unit, and period. A deterministic lxml extractor keeps that structure intact and indexes every financial row as its own retrieval chunk.",
+      "SEC Document Copilot is an authenticated research workspace over 25 annual filings from Apple, Microsoft, NVIDIA, Amazon, and Alphabet. It keeps search, source inspection, citations, financial context, and saved research in one place.\n\nDeterministic SEC ingestion preserves financial row labels, reporting periods, units, source locations, and artifact provenance. Retrieval combines pgvector semantic search with PostgreSQL full-text search through Reciprocal Rank Fusion, while registered evidence, citation and value checks, one bounded retry, and an explicit no-evidence fallback keep unsupported answers out of the result.",
     github: "https://github.com/Shmy1234/SEC-Document-Copilot",
     year: "2026",
     category: "ai",
-    tags: ["Python", "FastAPI", "Pydantic", "LangGraph", "LangChain", "PostgreSQL", "pgvector", "OpenAI API", "React", "TypeScript"],
+    tags: ["Python", "FastAPI", "LangGraph", "LangChain", "PostgreSQL", "pgvector", "Supabase", "React", "TypeScript"],
     metrics: [
-      { value: "25", label: "official 10-K filings" },
-      { value: "4", label: "cost-aware routing lanes" },
-      { value: "222", label: "passing backend tests" },
+      { value: "25", label: "official annual filings" },
+      { value: "4", label: "bounded execution routes" },
     ],
     highlights: [
-      "Ingested filings from SEC EDGAR with manifests, SHA-256 hashes, and versioned artifacts, so every answer traces back to a primary source",
-      "Routed requests across four lanes so a greeting never costs a deep agent loop, with deep research bounded to six model calls, eight tool calls, and one grounding retry",
-      "Added a conservative factual gate that escalates anything mentioning a company, filing, figure, or date into a retrieval route, so speed optimizations can't bypass the evidence requirement",
-      "Kept privileged credentials server-side behind Supabase JWT verification, with row-level security on user tables and backend-only access to LangGraph checkpoints",
+      "Preserved row, period, unit, source, and artifact context through deterministic SEC EDGAR ingestion and financial-table extraction",
+      "Combined semantic and exact-term retrieval with metadata filters and neighboring context",
+      "Limited deep runs to six model requests and eight tool calls, with one grounding retry before a no-evidence response",
+      "Protected saved research with Supabase JWT validation and row-level access controls",
     ],
     priority: 2,
+  },
+  {
+    id: "skillsnap-ai",
+    title: "SkillSnapAI",
+    blurb: "Resume analysis and ATS-oriented feedback matched to a target role.",
+    description:
+      "SkillSnapAI accepts a PDF resume and job description, then returns structured feedback on alignment, keywords, readability, tone, and ATS compatibility. Authenticated users can review earlier analyses, preview uploaded resumes, and delete their stored files and records.",
+    github: "https://github.com/Shmy1234/SkillSnapAI",
+    liveUrl: "https://skill-snap-ai-theta.vercel.app/",
+    year: "2025",
+    category: "ai",
+    tags: ["React", "TypeScript", "Remix", "Tailwind CSS", "Puter SDK", "PDF Processing"],
+    priority: 3,
+  },
+  {
+    id: "pathfinder-mastery",
+    title: "Pathfinder Mastery",
+    blurb: "An interactive comparison of BFS, DFS, Dijkstra, and A*.",
+    description:
+      "A pathfinding visualizer with ordered waypoints, segment-by-segment routes, coordinate controls, undo, and restart. The browser version ports the original Java Swing application to React and TypeScript while preserving the algorithms and interaction model.",
+    github: "https://github.com/Shmy1234/Pathfinder-Mastery",
+    liveUrl: "https://pathfinding-algorithms-olive.vercel.app",
+    year: "2026",
+    category: "algorithms",
+    tags: ["React", "TypeScript", "Java", "Vite", "Graph Algorithms"],
+    highlights: [
+      "Implemented BFS and DFS for unweighted traversal alongside Dijkstra and A* for shortest-path comparison",
+      "Supports ordered waypoints and draws each path segment in sequence",
+      "Maintains both the original Java desktop version and a browser deployment",
+    ],
+    priority: 4,
   },
   {
     id: "trial-of-knight",
@@ -144,7 +172,7 @@ export const projects: Project[] = [
     year: "2023",
     category: "game",
     tags: ["Python", "Pygame"],
-    priority: 3,
+    priority: 5,
   },
   {
     id: "dungeon-runner",
@@ -157,7 +185,7 @@ export const projects: Project[] = [
     year: "2023",
     category: "game",
     tags: ["JavaScript", "HTML", "CSS"],
-    priority: 4,
+    priority: 6,
   },
 ];
 
