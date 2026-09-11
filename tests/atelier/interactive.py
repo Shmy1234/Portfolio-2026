@@ -154,9 +154,11 @@ with sync_playwright() as pw:
   p=c.new_page();p.goto(BASE);p.wait_for_timeout(500)
   p.get_by_role('button',name='Explore AccessiGo in 3D',exact=True).tap()
   dialog=p.get_by_role('dialog');expect(dialog).to_be_visible();m=wait_model(p,'accessigo')
-  dialog.get_by_role('button',name='Explore layers',exact=True).tap();p.wait_for_timeout(900)
+  dialog.get_by_role('button',name='Explore layers',exact=True).tap()
+  p.wait_for_function("()=>Number(document.querySelector('[data-scene-id=\"accessigo\"] [data-model-viewport]').dataset.layerOffset)>.1",timeout=12000)
   assert float(m.get_attribute('data-layer-offset') or '0')>.1
-  dialog.get_by_role('button',name='Rotate model right').tap();p.wait_for_timeout(600)
+  dialog.get_by_role('button',name='Rotate model right').tap()
+  p.wait_for_function("()=>Number(document.querySelector('[data-scene-id=\"accessigo\"] [data-model-viewport]').dataset.sceneTurn)>.15",timeout=12000)
   assert float(m.get_attribute('data-scene-turn') or '0')>.15
   assert dialog.evaluate('(e)=>e.scrollWidth<=e.clientWidth+1')
   dialog.screenshot(path=str(OUT/'touch-project-390.png'))
@@ -212,10 +214,14 @@ with sync_playwright() as pw:
  check('updated SWE and AI résumé downloads are real PDFs and revalidate',downloads)
  def zoom():
   page.goto(BASE,wait_until='networkidle');page.evaluate("document.body.style.zoom='2'");page.wait_for_timeout(800)
-  page.screenshot(path=str(OUT/'atelier-css-200-percent.png'),full_page=True)
   overflow=page.evaluate("({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,wide:Array.from(document.querySelectorAll('body *')).filter(e=>{const r=e.getBoundingClientRect();return r.width>0 && (r.right>innerWidth+1 || r.left<-1)}).slice(0,30).map(e=>({tag:e.tagName,id:e.id,cls:typeof e.className==='string'?e.className:'svg',x:e.getBoundingClientRect().x,width:e.getBoundingClientRect().width}))})")
   assert overflow['scrollWidth']<=overflow['width']+1,overflow
-  return {'css200PercentLayoutStress':'passed','physicalBrowserZoom':'not claimed'}
+  # The full enlarged page is over 18,000 pixels tall. Capture a bounded
+  # viewport instead of resizing the software WebGL framebuffer to that height.
+  # The assertion above still checks the entire document; the five unzoomed
+  # full-page captures and all section/dialog checks remain unchanged.
+  page.screenshot(path=str(OUT/'atelier-css-200-percent.png'),full_page=False)
+  return {'css200PercentLayoutStress':'passed','physicalBrowserZoom':'not claimed','capture':'bounded viewport','documentWidth':overflow['scrollWidth']}
  check('200% CSS zoom layout stress without horizontal document overflow',zoom)
  browser.close()
 (OUT/'interactive-results.json').write_text(json.dumps({'baseUrl':BASE,'checks':RESULTS,'consoleErrors':console_errors},indent=2)+'\n')
