@@ -1,0 +1,8 @@
+# Binary authored assets must retain exact bytes, including PDF cross-reference spacing.
+*.pdf binary
+*.glb binary
+*.blend binary
+*.webp binary
+*.png binary
+*.jpg binary
+*.jpeg binary
