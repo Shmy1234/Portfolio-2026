@@ -4,7 +4,7 @@
 
 **Goal:** Refresh the portfolio's positioning and evidence, add Seagulls Labs and two projects, replace the fake contact form with direct contact links, and clear the reported configuration diagnostic.
 
-**Architecture:** Keep the existing Next.js single-page layout and painted component system. Centralize revised profile, experience, and project copy in `src/data/portfolio.ts`; make only the rendering changes needed for current dates, new categories, and a stateless contact section; protect the editorial requirements with lightweight Node source-contract tests.
+**Architecture:** Keep the existing Next.js single-page layout and painted component system. Centralize revised profile, experience, and project copy in `src/data/portfolio.ts`; make only the rendering changes needed for current dates, new categories, and a stateless contact section; protect the user-visible requirements with lightweight tests against the rendered page.
 
 **Tech Stack:** Next.js 14, React 18, TypeScript, Tailwind CSS, Framer Motion, Node.js built-in test runner
 
