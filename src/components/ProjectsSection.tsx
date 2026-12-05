@@ -26,7 +26,7 @@ export function ProjectsSection() {
             Projects
           </h2>
           <p className="font-body text-muted-foreground mt-4 max-w-2xl mx-auto">
-            Built end to end, from model training through to the deployed interface.
+            Things I've built in and outside of work.
           </p>
         </motion.div>
 
@@ -150,7 +150,7 @@ function ProjectCard({ project }: ProjectCardProps) {
               >
                 <ChevronDown className="w-3 h-3" />
               </motion.span>
-              {isExpanded ? "Hide details" : "How I built it"}
+              {isExpanded ? "Hide details" : "Details"}
             </button>
           </>
         )}
@@ -177,7 +177,7 @@ function ProjectCard({ project }: ProjectCardProps) {
               className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-paint-sienna transition-colors"
             >
               <Github className="w-4 h-4" />
-              View Source Code
+              Code
             </a>
           ) : (
             <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
@@ -193,7 +193,7 @@ function ProjectCard({ project }: ProjectCardProps) {
               className="inline-flex items-center gap-2 text-sm font-medium text-paint-teal hover:text-paint-sienna transition-colors"
             >
               <Globe className="w-4 h-4" />
-              Visit Live Demo
+              Live demo
             </a>
           )}
         </div>

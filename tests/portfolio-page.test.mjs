@@ -7,7 +7,7 @@ assert.equal(response.ok, true, `Expected ${portfolioUrl} to respond successfull
 const page = await response.text();
 
 test("renders the approved professional positioning", () => {
-  assert.match(page, /Software engineer building dependable full-stack and AI products\./);
+  assert.match(page, /Software engineer and CS student at the University of Toronto\./);
   assert.doesNotMatch(
     page,
     /3\.54|dean(?:'|’)s list|welcome to my portfolio|over a year of programming experience|\baspiring\b/i,
@@ -16,20 +16,22 @@ test("renders the approved professional positioning", () => {
   assert.doesNotMatch(page, /linkedin\.com\/in\/sahilregonda/);
 });
 
-test("renders five experience entries in reverse chronological order", () => {
+test("renders four experience entries in reverse chronological order", () => {
   const companies = [
     "Seagulls Labs",
     "Applied Optimal Inc.",
     "Inclusifai",
     "PashMotors",
-    "Ontario Inc.",
   ];
-  const positions = companies.map((company) => page.indexOf(company));
+  // The bio names these companies too, so only look inside the Experience section.
+  const section = page.slice(page.indexOf('id="experience"'));
+  const positions = companies.map((company) => section.indexOf(company));
 
   positions.forEach((position, index) => {
     assert.notEqual(position, -1, `${companies[index]} is missing`);
   });
   assert.deepEqual([...positions].sort((a, b) => a - b), positions);
+  assert.doesNotMatch(page, /Ontario Inc|pull requests|—/);
   assert.doesNotMatch(page, /estimated\s+\d+%|\(\d+\s+mos\)/i);
 });
 

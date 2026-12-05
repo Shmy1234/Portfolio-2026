@@ -25,7 +25,7 @@ export function ExperienceSection() {
             Experience
           </h2>
           <p className="font-body text-muted-foreground mt-4 max-w-2xl mx-auto">
-            Where I've worked and what I shipped.
+            Internships, most recent first.
           </p>
         </motion.div>
 
@@ -133,7 +133,7 @@ function ExperienceCard({ experience, index, isLeft }: ExperienceCardProps) {
 
           {/* Description - Collapsible on mobile */}
           <div className="space-y-2">
-            {(isExpanded ? experience.description : experience.description.slice(0, 2)).map(
+            {(isExpanded ? experience.description : experience.description.slice(0, 3)).map(
               (desc, i) => (
                 <p
                   key={i}
@@ -146,7 +146,7 @@ function ExperienceCard({ experience, index, isLeft }: ExperienceCardProps) {
             )}
           </div>
 
-          {experience.description.length > 2 && (
+          {experience.description.length > 3 && (
             <button
               onClick={() => setIsExpanded(!isExpanded)}
               className="mt-2 text-xs text-accent hover:text-paint-sienna flex items-center gap-1"
@@ -159,7 +159,7 @@ function ExperienceCard({ experience, index, isLeft }: ExperienceCardProps) {
               ) : (
                 <>
                   <ChevronDown className="w-3 h-3" />
-                  {`Show ${experience.description.length - 2} more`}
+                  {`Show ${experience.description.length - 3} more`}
                 </>
               )}
             </button>

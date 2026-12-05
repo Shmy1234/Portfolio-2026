@@ -6,16 +6,11 @@ import { HeroSection } from "@/components/HeroSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { ContactSection } from "@/components/ContactSection";
-import { FallingLeaves } from "@/components/FallingLeaves";
-import { FallingRain } from "@/components/FallingRain";
-import { FallingSnow } from "@/components/FallingSnow";
 import { ScrollRevealIntro } from "@/components/ScrollRevealIntro";
-import { useTheme } from "@/contexts/ThemeContext";
 import canvasTexture from "@/assets/canvas-texture.jpg";
 import { useRef } from "react";
 
 const Index = () => {
-  const { theme } = useTheme();
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll();
@@ -32,21 +27,10 @@ const Index = () => {
     backgroundPosition: "center",
   };
 
-  const renderParticles = () => {
-    switch (theme) {
-      case "night":
-        return <FallingRain />;
-      case "winter":
-        return <FallingSnow />;
-      default:
-        return <FallingLeaves />;
-    }
-  };
-
   return (
     <motion.div
       ref={containerRef}
-      className="min-h-screen relative"
+      className="min-h-screen relative overflow-x-clip"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
@@ -56,9 +40,6 @@ const Index = () => {
 
       {/* Overlay for better text readability */}
       <div className="absolute inset-0 pointer-events-none bg-background/70" />
-
-      {/* 3D Particle Animation */}
-      {renderParticles()}
 
       {/* Scroll Reveal Intro */}
       <ScrollRevealIntro />
