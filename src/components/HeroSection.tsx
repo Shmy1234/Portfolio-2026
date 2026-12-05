@@ -1,8 +1,7 @@
 import { motion } from "framer-motion";
-import { MapPin, GraduationCap, Mail, Linkedin, Github, Palette, Globe, ArrowRight } from "lucide-react";
+import { MapPin, GraduationCap, Mail, Linkedin, Github, Globe, ArrowRight } from "lucide-react";
 import { profile } from "@/data/portfolio";
 import profileImage from "@/assets/profile.png";
-import { PaintCanvas } from "./PaintCanvas";
 
 export function HeroSection() {
   return (
@@ -149,27 +148,6 @@ export function HeroSection() {
             </div>
           </motion.div>
 
-          {/* Paint Canvas - Full Width */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          >
-            <div className="painted-card oil-frame p-4 flex flex-col">
-              <div className="flex items-center gap-2 mb-2">
-                <Palette className="w-4 h-4 text-paint-sienna" />
-                <h2 className="font-heading text-base font-semibold text-primary">
-                  Notebook
-                </h2>
-                <span className="font-body text-xs text-muted-foreground">
-                  Sketchpad. Draw, drop in an image, save what you make.
-                </span>
-              </div>
-              <div className="flex-1">
-                <PaintCanvas />
-              </div>
-            </div>
-          </motion.div>
         </div>
       </div>
     </section>

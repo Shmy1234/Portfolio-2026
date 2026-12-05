@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Linkedin, Github, Mail, Leaf, CloudRain, Snowflake } from "lucide-react";
+import { Menu, X, Linkedin, Github, Mail } from "lucide-react";
 import { profile } from "@/data/portfolio";
-import { useTheme, ThemeMode } from "@/contexts/ThemeContext";
 
 const navLinks = [
   { name: "About", href: "#about" },
@@ -11,19 +10,9 @@ const navLinks = [
   { name: "Contact", href: "#contact" },
 ];
 
-const themeIcons: Record<ThemeMode, React.ComponentType<{ className?: string }>> = {
-  autumn: Leaf,
-  night: CloudRain,
-  winter: Snowflake,
-};
-
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isIconClicked, setIsIconClicked] = useState(false);
-  const { theme, cycleTheme } = useTheme();
-  
-  const ThemeIcon = themeIcons[theme];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -48,24 +37,18 @@ export function Navbar() {
       }`}
     >
       <nav className="container mx-auto px-4 py-3 flex items-center justify-between">
-        {/* Left: Theme Icon */}
-        <button
-          onClick={() => {
-            setIsIconClicked(true);
-            cycleTheme();
-            setTimeout(() => setIsIconClicked(false), 300);
+        {/* Left: Monogram */}
+        <a
+          href="#"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
           }}
-          className="flex items-center justify-center p-2 rounded-lg transition-all duration-300 hover:bg-muted group"
-          aria-label="Change weather theme"
+          className="font-heading text-xl font-bold text-primary hover:text-accent transition-colors px-2"
+          aria-label="Back to top"
         >
-          <ThemeIcon 
-            className={`w-6 h-6 transition-all duration-300 ${
-              isIconClicked 
-                ? "text-accent drop-shadow-[0_0_12px_hsl(var(--accent))]" 
-                : "text-primary group-hover:text-accent group-hover:drop-shadow-[0_0_8px_hsl(var(--accent))]"
-            }`} 
-          />
-        </button>
+          SR
+        </a>
 
         {/* Center: Nav Links (Desktop) */}
         <ul className="hidden lg:flex items-center gap-6">

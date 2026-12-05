@@ -4,8 +4,8 @@ import "../index.css";
 import { Providers } from "./providers";
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Personal portfolio",
+  title: "Sahil Regonda, Software Engineer",
+  description: "Software engineer and computer science student at the University of Toronto.",
   icons: {
     icon: [
       { url: "/favicon.ico" },

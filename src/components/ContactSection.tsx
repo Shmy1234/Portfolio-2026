@@ -51,8 +51,7 @@ export function ContactSection() {
             Contact
           </h2>
           <p className="font-body text-muted-foreground mt-4 max-w-2xl mx-auto">
-            Interested in working together? The best way to reach me is by email
-            or LinkedIn.
+            Email is the fastest way to reach me.
           </p>
         </motion.div>
 

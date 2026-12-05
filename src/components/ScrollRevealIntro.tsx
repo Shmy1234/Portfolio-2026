@@ -57,9 +57,8 @@ export function ScrollRevealIntro({ onScrollComplete }: ScrollRevealIntroProps) 
             transition={{ duration: 0.8, delay: 0.9 }}
             className="font-body text-base md:text-lg text-foreground/80 max-w-2xl mx-auto leading-relaxed"
           >
-            Software engineer building dependable full-stack and AI products. My
-            work spans product interfaces, backend services, data contracts,
-            testing, and ML deployment across five engineering internships.
+            Software engineer and CS student at the University of Toronto.
+            AI engineer intern at Seagulls Labs.
           </motion.p>
 
           {/* Scroll indicator */}
@@ -74,7 +73,7 @@ export function ScrollRevealIntro({ onScrollComplete }: ScrollRevealIntroProps) 
               transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
               className="flex flex-col items-center gap-2 text-foreground/50"
             >
-              <span className="font-body text-sm">Scroll to explore</span>
+              <span className="font-body text-sm">Scroll</span>
               <ChevronDown className="w-5 h-5" />
             </motion.div>
           </motion.div>
