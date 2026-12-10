@@ -1,0 +1,37 @@
+{
+  "id": "sensorlake",
+  "title": "SensorLake",
+  "tagline": "A temporal query engine for aligned multimodal robot-recording windows with selective decoding.",
+  "area": "systems",
+  "accent": "#818CF8",
+  "stack": ["Rust", "Python", "Apache Arrow"],
+  "problem": "Robotics teams generate large volumes of asynchronous camera, LiDAR and telemetry data. Preparing synchronized training datasets requires expensive decoding, filtering and temporal alignment.",
+  "highlights": [
+    "Seeded generator writes MCAP recordings with ground truth, byte-identical per seed.",
+    "Sidecar temporal index with nearest and linear alignment, tolerance bounds and reported gaps.",
+    "CLI with generate, index and query commands that returns Arrow output and counts the messages it decodes."
+  ],
+  "results": [
+    {
+      "label": "Acceptance tests passing (pytest --runxfail), run locally",
+      "value": "29",
+      "kind": "measured",
+      "source": "PROGRESS.md"
+    },
+    {
+      "label": "Rust tests passing with cargo fmt, clippy -D warnings and test --locked green, run locally",
+      "value": "57",
+      "kind": "measured",
+      "source": "PROGRESS.md"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/Shmy1234/SensorLake",
+    "demo": null,
+    "video": null,
+    "paper": null
+  },
+  "media": [],
+  "status": "base-version",
+  "statusNote": "Milestone 1 (generator, index, aligned query CLI) awaits owner review. Python SDK, public sample recording and benchmarks are not built; the data used is generated and no public dataset license has been verified."
+}
