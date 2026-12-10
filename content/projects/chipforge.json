@@ -1,0 +1,24 @@
+{
+  "id": "chipforge",
+  "title": "ChipForge",
+  "tagline": "A configurable INT8 accelerator and co-design toolkit, planned to be verified entirely in simulation.",
+  "area": "hardware",
+  "accent": "#F97316",
+  "stack": ["C", "SystemVerilog", "Python"],
+  "problem": "Embedded AI inference faces strict limits on chip area, energy, memory bandwidth and speed. Choosing hardware configurations by hand can miss better trade-offs.",
+  "highlights": [
+    "Planned: parameterized systolic-array accelerator in SystemVerilog with a C reference runtime for int8 models.",
+    "Planned: bit-exact RTL-versus-C tests using Verilator and cocotb.",
+    "Planned: a cost model calibrated to RTL cycles, driving a design-space search shown on a Pareto chart."
+  ],
+  "results": [],
+  "links": {
+    "repo": "https://github.com/Shmy1234/ChipForge",
+    "demo": null,
+    "video": null,
+    "paper": null
+  },
+  "media": [],
+  "status": "planned",
+  "statusNote": "Only the README and project setup exist. No code, spec or results yet. Energy figures will be modeled, never measured silicon, and no FPGA or tapeout is planned."
+}
