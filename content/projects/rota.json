@@ -1,0 +1,24 @@
+{
+  "id": "rota",
+  "title": "Rota",
+  "tagline": "Offline-first workforce scheduling that never silently confirms conflicting shifts.",
+  "area": "product",
+  "accent": "#A3E635",
+  "stack": ["JavaScript", "Node.js"],
+  "problem": "Small businesses struggle with scheduling, shift swaps, availability and unreliable connectivity. Ordinary offline synchronization can create conflicting assignments when several people edit at the same time.",
+  "highlights": [
+    "Append-only operation log with a hybrid logical clock, so replicas merge deterministically.",
+    "Exclusive actions such as claiming a shift stay pending until the server confirms them.",
+    "Planned fairness-aware schedule generation with OR-Tools, and an Expo app for managers and staff."
+  ],
+  "results": [],
+  "links": {
+    "repo": "https://github.com/Shmy1234/Rota",
+    "demo": null,
+    "video": null,
+    "paper": null
+  },
+  "media": [],
+  "status": "in-progress",
+  "statusNote": "Milestone 1 is under way: core values, fold, assignment and swap rules and a sync ledger are in stacked pull requests. The replica, server, optimizer and mobile app are not built. No native offline behavior has been tested."
+}
