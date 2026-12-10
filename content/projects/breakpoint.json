@@ -1,0 +1,24 @@
+{
+  "id": "breakpoint",
+  "title": "Breakpoint",
+  "tagline": "Trace-driven fault selection for a checkout app, with failures minimized to a replayable case.",
+  "area": "systems",
+  "accent": "#FB923C",
+  "stack": ["Go"],
+  "problem": "Random chaos experiments can spend much of their budget on redundant faults while missing the failures that violate important business invariants. Reliability engineers need faults chosen from how services actually depend on each other.",
+  "highlights": [
+    "Builds a service dependency graph from OpenTelemetry-shaped spans and ranks faults with it, against random and exhaustive baselines.",
+    "Checks business invariants: no double charge, stock never negative, every paid order ships.",
+    "Delta-debugging minimizer reduces a failing scenario to a one-command replay, with a static HTML report."
+  ],
+  "results": [],
+  "links": {
+    "repo": "https://github.com/Shmy1234/Breakpoint",
+    "demo": null,
+    "video": null,
+    "paper": null
+  },
+  "media": [],
+  "status": "base-version",
+  "statusNote": "Go code and tests were written without a local Go install and have not been compiled or run; CI is the first real check. All numbers would be simulated, and the ranking heuristic is checked against bugs planted in the same fixture. No OpenTelemetry SDK, Docker or fault proxy yet."
+}
