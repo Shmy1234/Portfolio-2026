@@ -1,0 +1,31 @@
+{
+  "id": "dropqueue",
+  "title": "DropQueue",
+  "tagline": "A fair admission queue and reservation engine designed not to oversell through retries, crashes and duplicate webhooks.",
+  "area": "product",
+  "accent": "#FB7185",
+  "stack": ["Rust", "PostgreSQL", "Tokio", "Axum"],
+  "problem": "High-demand drops trigger many simultaneous reservation attempts, which cause overselling, duplicate payment requests and unfair admission. State can also become inconsistent after failures.",
+  "highlights": [
+    "Reservation and hold state machines with idempotency keys, backed by a PostgreSQL schema with constraint tests.",
+    "Lottery-window admission whose positions are reproducible from a seed, followed by FIFO.",
+    "Seeded fault harness that generates failure plans, including duplicate and reordered events, to check invariants."
+  ],
+  "results": [
+    {
+      "label": "Fairness report, FIFO fast clients versus lottery admission (simulated histories, not a load test)",
+      "value": "FIFO fast 0.913; lottery about 1/3",
+      "kind": "simulated",
+      "source": "PROGRESS.md"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/Shmy1234/DropQueue",
+    "demo": null,
+    "video": null,
+    "paper": null
+  },
+  "media": [],
+  "status": "in-progress",
+  "statusNote": "Milestone 1 is a stack of pull requests; the reservation core, join, holds, webhook and load test tickets are not done. Database tests run against PostgreSQL only in CI. No load-test results exist yet."
+}
