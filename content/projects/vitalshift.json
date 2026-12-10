@@ -1,0 +1,37 @@
+{
+  "id": "vitalshift",
+  "title": "VitalShift",
+  "tagline": "Research on medical time-series models that stay reliable when hospitals change how they measure.",
+  "area": "ai-ml",
+  "accent": "#2DD4BF",
+  "stack": ["Python", "NumPy", "scikit-learn"],
+  "problem": "Medical ML models can learn patterns produced by hospital workflows instead of physiology, such as measurement frequency that tracks illness severity differently between sites. A model that works at one hospital can become unreliable when monitoring practices change.",
+  "highlights": [
+    "Synthetic generator with hidden physiology, event onsets and per-site observation policies.",
+    "Leakage-safe features and patient-level splits, with AUROC, calibration error and bootstrap intervals.",
+    "Compares standard training with policy-randomized training across sites. Research use only, not a clinical decision system."
+  ],
+  "results": [
+    {
+      "label": "Mean cross-site AUROC degradation, standard versus policy-randomized training (seed 1234, 10 trials; bootstrap intervals overlap, so the base does not show randomization helps)",
+      "value": "0.051 vs 0.042",
+      "kind": "simulated",
+      "source": "PROGRESS.md"
+    },
+    {
+      "label": "Standard-training in-site AUROC (weak signal, synthetic data)",
+      "value": "0.666",
+      "kind": "simulated",
+      "source": "PROGRESS.md"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/Shmy1234/VitalShift",
+    "demo": null,
+    "video": null,
+    "paper": null
+  },
+  "media": [],
+  "status": "base-version",
+  "statusNote": "Synthetic evidence only; no clinical or causal claims. LightGBM, GRU baselines and the dashboard are not built, and site policies are placeholders. Real-data validation is blocked on credentialing and approvals."
+}
