@@ -58,3 +58,46 @@ test("renders direct contact actions without a message form", () => {
   assert.match(page, /https:\/\/www\.linkedin\.com\/in\/sahilrr\//);
   assert.match(page, /https:\/\/github\.com\/Shmy1234/);
 });
+
+const projectIds = [
+  "onboard",
+  "forkcache",
+  "axiom",
+  "dropqueue",
+  "fleetsim",
+  "vitalshift",
+  "breakpoint",
+  "rota",
+  "sensorlake",
+  "cataloglift",
+  "chronos",
+  "chipforge",
+  "sec-document-copilot",
+];
+
+test("lists all 13 projects by area with the four featured first", () => {
+  const section = page.slice(page.indexOf('id="builds"'));
+  projectIds.forEach((id) => {
+    assert.match(section, new RegExp(`href="/${id}"`), `${id} link is missing`);
+  });
+  const featured = ["onboard", "forkcache", "axiom", "dropqueue"].map((id) =>
+    section.indexOf(`href="/${id}"`),
+  );
+  assert.deepEqual([...featured].sort((a, b) => a - b), featured);
+  assert.ok(featured[3] < section.indexOf('href="/fleetsim"'));
+  ["AI / ML", "Systems", "Product", "Hardware"].forEach((area) => {
+    assert.match(section, new RegExp(area), `${area} group is missing`);
+  });
+});
+
+test("serves a generated page for every project and 404 for unknown ids", async () => {
+  for (const id of projectIds) {
+    const res = await fetch(new URL(`/${id}`, portfolioUrl));
+    assert.equal(res.status, 200, `/${id} should respond 200`);
+    const html = await res.text();
+    assert.match(html, /https:\/\/github\.com\/Shmy1234\//);
+    assert.match(html, /Status and limits/);
+  }
+  const missing = await fetch(new URL("/not-a-project", portfolioUrl));
+  assert.equal(missing.status, 404);
+});
