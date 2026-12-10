@@ -1,0 +1,43 @@
+{
+  "id": "sec-document-copilot",
+  "title": "SEC Document Copilot",
+  "tagline": "Answers questions about 10-K filings with every claim tied to a passage, and refuses when evidence is missing.",
+  "area": "ai-ml",
+  "accent": "#94A3B8",
+  "stack": ["Python", "FastAPI", "LangGraph", "PostgreSQL", "pgvector", "React", "TypeScript"],
+  "problem": "Equity research analysts spend much of each week on source intake: opening filings and finding the relevant sections. The copilot answers questions about 25 filings from five companies and cites the passage behind each claim.",
+  "highlights": [
+    "Fail-closed grounding: cited quotes must appear verbatim in passages retrieved in the same turn, and numbers must appear in cited evidence.",
+    "Hybrid pgvector and Postgres full-text retrieval fused by reciprocal rank, with optional LLM reranking.",
+    "A budgeted LangGraph agent that can finish only through a validated answer tool, plus offline evals gated in CI."
+  ],
+  "results": [
+    {
+      "label": "Accurate answers on a 100-question golden set, LLM-judged, mean of 3 runs (65 to 69)",
+      "value": "68 / 100",
+      "kind": "measured",
+      "source": "README.md"
+    },
+    {
+      "label": "Retrieval hit@1 before and after LLM reranking, 74 queries",
+      "value": "41% to 61%",
+      "kind": "measured",
+      "source": "README.md"
+    },
+    {
+      "label": "Reranked retrieval p50 latency after tuning reasoning effort per model role",
+      "value": "14.3 s to 2.2 s",
+      "kind": "measured",
+      "source": "README.md"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/Shmy1234/SEC-Document-Copilot",
+    "demo": null,
+    "video": null,
+    "paper": null
+  },
+  "media": [],
+  "status": "working-app",
+  "statusNote": "Working app, not hosted yet; it runs locally and a hosted demo is planned. The frontend revamp is next. The router fine-tuning experiment is built but not run. This app also appears in the existing Projects section."
+}
