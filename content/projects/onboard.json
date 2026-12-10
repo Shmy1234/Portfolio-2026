@@ -1,0 +1,37 @@
+{
+  "id": "onboard",
+  "title": "Onboard",
+  "tagline": "Evidence-first onboarding briefs for unfamiliar repositories, with every claim cited.",
+  "area": "product",
+  "accent": "#38BDF8",
+  "stack": ["Python", "SQLite"],
+  "problem": "Contributing to an unfamiliar open-source project means learning its architecture, setting up its environment and following its conventions. General-purpose coding agents can read source code but usually lack a repository's contribution rules and decision history.",
+  "highlights": [
+    "Deterministic analysis produces cited evidence; a brief builder rejects any statement that has no citation to file, line and commit.",
+    "Evidence is stored in SQLite keyed by repository and commit, so the same commit gives the same evidence.",
+    "Gold-answer evaluation scores setup steps and contribution rules against hand-written answers."
+  ],
+  "results": [
+    {
+      "label": "Fixture gold evaluation: setup and contribution-rule precision and recall (one hand-written fixture, not a benchmark)",
+      "value": "1.0 / 1.0 and 1.0 / 1.0",
+      "kind": "measured",
+      "source": "PROGRESS.md"
+    },
+    {
+      "label": "Backend tests passing, run locally",
+      "value": "31",
+      "kind": "measured",
+      "source": "PROGRESS.md"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/Shmy1234/Onboard",
+    "demo": null,
+    "video": null,
+    "paper": null
+  },
+  "media": [],
+  "status": "base-version",
+  "statusNote": "Base slice works on a local folder through a CLI. The TypeScript service, web app, GitHub fetching, 8-repository benchmark, Electron app and Expo viewer are not built. Spec is a draft pending owner approval."
+}
