@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
+import { ProjectsPortfolio } from "@/components/projects/ProjectsPortfolio";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { ContactSection } from "@/components/ContactSection";
 import { FallingLeaves } from "@/components/FallingLeaves";
@@ -77,6 +78,7 @@ const Index = () => {
           <HeroSection />
           <ExperienceSection />
           <ProjectsSection />
+          <ProjectsPortfolio />
           <ContactSection />
         </main>
       </div>
