@@ -1,0 +1,31 @@
+{
+  "id": "forkcache",
+  "title": "Forkcache",
+  "tagline": "Branch-lifetime-aware KV-cache scheduling for agent workloads, studied in a trace-driven simulator.",
+  "area": "systems",
+  "accent": "#A78BFA",
+  "stack": ["C++", "CMake", "Python"],
+  "problem": "AI agents fork reasoning branches, pause for tools and later resume, so choosing which KV-cache blocks to keep is hard. Recomputing useful blocks wastes compute, while keeping blocks that are never reused wastes accelerator memory.",
+  "highlights": [
+    "Seeded trace generator for branching agent workloads, with a trace format, parser and validation.",
+    "Simulator with memory budget, branch, pause and resume events, and modeled swap and recompute costs.",
+    "Compares LRU, prefix, recompute-versus-swap heuristic and lifecycle-aware policies, with paired differences and 95% intervals."
+  ],
+  "results": [
+    {
+      "label": "Python tests, ruff and mypy --strict passing, run locally (C++ not compiled locally; first compile happens in Linux CI)",
+      "value": "45 tests",
+      "kind": "measured",
+      "source": "PROGRESS.md"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/Shmy1234/Forkcache",
+    "demo": null,
+    "video": null,
+    "paper": null
+  },
+  "media": [],
+  "status": "base-version",
+  "statusNote": "No policy result is reported yet: every cost is modeled, never measured, and the hypothesis is untested. The default memory budget is a guess. C++ code and tests are unverified locally. pybind11 module and web timeline are not built."
+}
