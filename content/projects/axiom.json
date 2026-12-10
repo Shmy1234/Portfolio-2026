@@ -1,0 +1,37 @@
+{
+  "id": "axiom",
+  "title": "Axiom",
+  "tagline": "Budgeted experiment selection that tells competing scientific laws apart, and abstains when it cannot.",
+  "area": "ai-ml",
+  "accent": "#FBBF24",
+  "stack": ["Python", "NumPy", "SciPy"],
+  "problem": "Many different equations can explain the same observations, so fitting an equation does not establish which underlying law is correct. Experiments are costly and noisy, so choosing which one to run next matters as much as the fit.",
+  "highlights": [
+    "Simulated dynamical-system environments (damped oscillator, population growth, predator-prey) with measurement budgets and noise.",
+    "Hypothesis libraries fit by least squares with a posterior over competing laws, and an explicit abstain decision.",
+    "Selectors compared: random, space-filling, query-by-committee and expected information gain, with Wilson and mean intervals."
+  ],
+  "results": [
+    {
+      "label": "Smoke benchmark run time on a laptop (the full benchmark has not been run)",
+      "value": "about 1.4 s",
+      "kind": "measured",
+      "source": "PROGRESS.md"
+    },
+    {
+      "label": "Easy predator-prey episode run time on a laptop",
+      "value": "7 to 12 s each",
+      "kind": "measured",
+      "source": "PROGRESS.md"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/Shmy1234/Axiom",
+    "demo": null,
+    "video": null,
+    "paper": null
+  },
+  "media": [],
+  "status": "in-progress",
+  "statusNote": "Milestone 1 (damped oscillator) is done. Milestone 2 is a stack of pull requests awaiting owner merge. No discovery result is reported yet; novelty has not been established by a prior-art review."
+}
