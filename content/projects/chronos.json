@@ -1,0 +1,24 @@
+{
+  "id": "chronos",
+  "title": "Chronos",
+  "tagline": "A deterministic market-replay and matching engine with explicit execution assumptions, planned in C++.",
+  "area": "systems",
+  "accent": "#FACC15",
+  "stack": ["C++", "CMake", "Python"],
+  "problem": "Ordinary backtesting engines often assume unrealistic fills or instant execution, which can lead to misleading conclusions about trading strategies. Researchers need replay that makes those assumptions explicit.",
+  "highlights": [
+    "Planned: price-time priority order books with fixed-point prices and bit-identical deterministic replay.",
+    "Planned: latency and queue-position fill models to compare optimistic, realistic and pessimistic outcomes.",
+    "Planned: Python strategy API through pybind11. Synthetic or lawful data only; no live trading."
+  ],
+  "results": [],
+  "links": {
+    "repo": "https://github.com/Shmy1234/Chronos",
+    "demo": null,
+    "video": null,
+    "paper": null
+  },
+  "media": [],
+  "status": "planned",
+  "statusNote": "Only the README and project setup exist. No code, spec or results yet. No claim of trading profitability will be made from replay."
+}
