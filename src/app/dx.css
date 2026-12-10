@@ -164,3 +164,11 @@
     transition: none;
   }
 }
+
+.dx h1,
+.dx h2,
+.dx h3,
+.dx h4 {
+  font-family: var(--dx-font-sans);
+  color: var(--dx-text);
+}
