@@ -1,0 +1,24 @@
+{
+  "id": "fleetsim",
+  "title": "FleetSim",
+  "tagline": "A failure-aware simulation of warehouse robot fleets, planned as a C++ grid digital twin.",
+  "area": "systems",
+  "accent": "#4ADE80",
+  "stack": ["C++", "CMake", "Python", "TypeScript"],
+  "problem": "Large robot fleets suffer from congestion, deadlocks, collisions and poor recovery when robots or warehouse infrastructure fail. Researchers and warehouse engineers need a software simulation to test failure-aware coordination.",
+  "highlights": [
+    "Planned: lifelong multi-agent path finding on grid maps with a seeded pick-and-drop task stream.",
+    "Planned: prioritized planning, rolling-horizon CBS and failure-aware local repair that replans only the affected region.",
+    "Planned: injected robot breakdowns, blocked aisles and slowed robots, with a browser visualization."
+  ],
+  "results": [],
+  "links": {
+    "repo": "https://github.com/Shmy1234/FleetSim",
+    "demo": null,
+    "video": null,
+    "paper": null
+  },
+  "media": [],
+  "status": "planned",
+  "statusNote": "Only the README and project setup exist. No code, spec or results yet. Grid robots are not full-physics robots, and there is no physical robot demonstration."
+}
