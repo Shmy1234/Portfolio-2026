@@ -1,0 +1,37 @@
+{
+  "id": "cataloglift",
+  "title": "CatalogLift",
+  "tagline": "Cold-start product search for small catalogs, with a shopping assistant that cites the catalog or refuses.",
+  "area": "product",
+  "accent": "#E879F9",
+  "stack": ["Python"],
+  "problem": "Small merchants lack the customer data and engineering infrastructure needed for good product search and recommendations. New products and catalogs are especially hard to rank.",
+  "highlights": [
+    "CSV ingest with column mapping and line-numbered rejections, BM25 and a hashing n-gram embedder fused by reciprocal rank.",
+    "Price and stock hard filters, checked with property tests.",
+    "Grounded assistant cites retrieved item ids or refuses, and a weak-spot report flags catalog problems."
+  ],
+  "results": [
+    {
+      "label": "Weak-spot report on a generated 200-item demo catalog: short descriptions and duplicate-title groups (zero unfindable probes is expected here and says nothing about real catalogs)",
+      "value": "18 and 50",
+      "kind": "simulated",
+      "source": "PROGRESS.md"
+    },
+    {
+      "label": "Tests passing, run locally",
+      "value": "32",
+      "kind": "measured",
+      "source": "PROGRESS.md"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/Shmy1234/CatalogLift",
+    "demo": null,
+    "video": null,
+    "paper": null
+  },
+  "media": [],
+  "status": "base-version",
+  "statusNote": "The embedder is a deterministic stand-in, not a trained model, and its quality is unmeasured. No PostgreSQL, widget, merchant app, live model client or ESCI evaluation yet. The assistant demo uses scripted replay responses, not a live model."
+}
