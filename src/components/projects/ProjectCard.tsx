@@ -10,6 +10,7 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, variant = "compact" }: ProjectCardProps) {
   const featured = variant === "featured";
+  const Heading = featured ? "h3" : "h4";
   const topResult = project.results[0];
 
   return (
@@ -18,11 +19,11 @@ export function ProjectCard({ project, variant = "compact" }: ProjectCardProps) 
       style={{ "--dx-accent": project.accent } as CSSProperties}
     >
       <div className="flex items-start justify-between gap-3">
-        <h3 className={featured ? "text-xl font-semibold" : "text-base font-semibold"}>
+        <Heading className={featured ? "text-xl font-semibold" : "text-base font-semibold"}>
           <Link href={`/${project.id}`} className="dx-link no-underline hover:underline">
             {project.title}
           </Link>
-        </h3>
+        </Heading>
         <StatusBadge status={project.status} />
       </div>
 

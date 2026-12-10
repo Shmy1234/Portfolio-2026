@@ -14,24 +14,24 @@ export function ProjectsPortfolio() {
           modeled or estimated, and several projects are early base versions.
         </p>
 
-        <h3 className="dx-eyebrow mt-12 mb-4">Featured</h3>
+        <p className="dx-eyebrow mt-12 mb-4">Featured</p>
         <div className="grid gap-4 md:grid-cols-2">
           {featuredProjects.map((project) => (
             <ProjectCard key={project.id} project={project} variant="featured" />
           ))}
         </div>
 
-        <h3 className="dx-eyebrow mt-12 mb-2">All projects by area</h3>
+        <p className="dx-eyebrow mt-12 mb-2">All projects by area</p>
         <div className="space-y-10 mt-4">
           {AREAS.map((area) => {
             const items = projectsByArea(area.id);
             if (items.length === 0) return null;
             return (
               <div key={area.id} aria-labelledby={`area-${area.id}`}>
-                <h4 id={`area-${area.id}`} className="text-lg font-semibold mb-3 flex items-baseline gap-3">
+                <h3 id={`area-${area.id}`} className="text-lg font-semibold mb-3 flex items-baseline gap-3">
                   {area.label}
                   <span className="dx-num text-sm dx-muted">{items.length}</span>
-                </h4>
+                </h3>
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                   {[...items]
                     .sort((a, b) => {
