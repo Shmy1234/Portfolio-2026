@@ -1,7 +1,7 @@
 {
   "id": "onboard",
   "title": "Onboard",
-  "tagline": "Ask an unfamiliar repository how to get started and get answers that cite file, line and commit, or no answer at all.",
+  "tagline": "Answers questions about an unfamiliar codebase and cites the file, line and commit behind each answer.",
   "area": "product",
   "accent": "#38BDF8",
   "stack": [
@@ -11,7 +11,7 @@
     "React",
     "Vite"
   ],
-  "problem": "A new contributor cannot quickly tell how to set a project up, which rules apply to a pull request or where to begin, and summaries not tied to the source cannot be trusted. Onboard extracts evidence deterministically, answers only from that evidence and abstains when there is none.",
+  "problem": "Joining a new project means hunting for setup steps, pull request rules and a place to start. Onboard reads a local repository, pulls that information out with fixed rules and only answers from what it found. When there is no evidence, it says so.",
   "highlights": [
     "Extracts setup commands, contribution rules, directories and TODO markers from a local folder at a commit, stored in SQLite so the same commit gives the same evidence.",
     "Builds a four-section brief that rejects statements without a citation, and answers free-text questions with ranked, cited evidence or abstains.",
