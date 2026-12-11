@@ -1,17 +1,38 @@
 {
   "id": "breakpoint",
   "title": "Breakpoint",
-  "tagline": "Trace-driven fault selection for a checkout app, with failures minimized to a replayable case.",
+  "tagline": "Find reliability bugs from service traces, then shrink each failure into a deterministic replay.",
   "area": "systems",
   "accent": "#FB923C",
-  "stack": ["Go"],
-  "problem": "Random chaos experiments can spend much of their budget on redundant faults while missing the failures that violate important business invariants. Reliability engineers need faults chosen from how services actually depend on each other.",
-  "highlights": [
-    "Builds a service dependency graph from OpenTelemetry-shaped spans and ranks faults with it, against random and exhaustive baselines.",
-    "Checks business invariants: no double charge, stock never negative, every paid order ships.",
-    "Delta-debugging minimizer reduces a failing scenario to a one-command replay, with a static HTML report."
+  "stack": [
+    "Go"
   ],
-  "results": [],
+  "problem": "Random fault selection spends a limited experiment budget on dependencies that may not affect important business state. Breakpoint explores whether trace-derived mutation and invariant-owner hints can put useful faults earlier in that budget.",
+  "highlights": [
+    "Seeded checkout simulation with trace-shaped spans builds a dependency graph; ranked, seeded-random and exhaustive single-fault search.",
+    "Checks double charging, negative stock and paid orders that never ship; delta debugging with a deterministic replay check.",
+    "Offline dark and light HTML dashboard with graph and table views, filters and copyable minimized reproductions."
+  ],
+  "results": [
+    {
+      "label": "Runs that found a failure, ranked / random / exhaustive (seeds 1 to 20, fixture-specific ranking hints)",
+      "value": "20/20, 19/20, 20/20",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Mean experiments to first failure, ranked / random / exhaustive (runs with a failure only)",
+      "value": "1.00, 2.21, 3.00",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Discovered failure cases minimized from 8 orders to 1 order and 1 fault (default full campaign)",
+      "value": "all 3",
+      "kind": "simulated",
+      "source": "README.md"
+    }
+  ],
   "links": {
     "repo": "https://github.com/Shmy1234/Breakpoint",
     "demo": null,
@@ -20,5 +41,5 @@
   },
   "media": [],
   "status": "base-version",
-  "statusNote": "Go code and tests were written without a local Go install and have not been compiled or run; CI is the first real check. All numbers would be simulated, and the ranking heuristic is checked against bugs planted in the same fixture. No OpenTelemetry SDK, Docker or fault proxy yet."
+  "statusNote": "Faults run in an in-process fixture with deliberately planted bugs, and ranking uses hints about those bugs, so this does not show an advantage over random search. No real network, process crash, Docker or OpenTelemetry SDK. Go is not installed on the authoring machine, so the Go tests have never run; CI is the first check."
 }
