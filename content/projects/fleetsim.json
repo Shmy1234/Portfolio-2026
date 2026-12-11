@@ -1,17 +1,28 @@
 {
   "id": "fleetsim",
   "title": "FleetSim",
-  "tagline": "A failure-aware simulation of warehouse robot fleets, planned as a C++ grid digital twin.",
+  "tagline": "A seeded C++20 warehouse-fleet simulation comparing failure-aware local repair with global replanning, replayed in a dashboard.",
   "area": "systems",
   "accent": "#4ADE80",
-  "stack": ["C++", "CMake", "Python", "TypeScript"],
-  "problem": "Large robot fleets suffer from congestion, deadlocks, collisions and poor recovery when robots or warehouse infrastructure fail. Researchers and warehouse engineers need a software simulation to test failure-aware coordination.",
-  "highlights": [
-    "Planned: lifelong multi-agent path finding on grid maps with a seeded pick-and-drop task stream.",
-    "Planned: prioritized planning, rolling-horizon CBS and failure-aware local repair that replans only the affected region.",
-    "Planned: injected robot breakdowns, blocked aisles and slowed robots, with a browser visualization."
+  "stack": [
+    "C++",
+    "TypeScript",
+    "React"
   ],
-  "results": [],
+  "problem": "A failed robot can block an aisle, delay tasks and create a wait cycle, so warehouse failures affect more than one robot. FleetSim makes those interactions inspectable with conflict-free movement resolution and an independent collision checker.",
+  "highlights": [
+    "Seeded warehouse grid, task stream and breakdown, blocked-aisle and slowdown schedules, with space-time A* and reservations.",
+    "Global replanning and failure-aware local repair, plus independent vertex and edge collision checks and wait-cycle deadlock detection.",
+    "React replay dashboard with playback controls, failure schedule, completion chart and a paired-seed planner comparison."
+  ],
+  "results": [
+    {
+      "label": "Web tests passing locally across 7 files (native C++ not compiled on the authoring machine)",
+      "value": "34",
+      "kind": "measured",
+      "source": "PROGRESS.md"
+    }
+  ],
   "links": {
     "repo": "https://github.com/Shmy1234/FleetSim",
     "demo": null,
@@ -19,6 +30,6 @@
     "paper": null
   },
   "media": [],
-  "status": "planned",
-  "statusNote": "Only the README and project setup exist. No code, spec or results yet. Grid robots are not full-physics robots, and there is no physical robot demonstration."
+  "status": "base-version",
+  "statusNote": "No native simulation results exist yet: C++ compilation, CTest and generation of real outputs are unverified because the authoring machine has no toolchain, and a planner advantage is not established. Default scenario inputs (8 robots, 400 ticks, 10 failures) are inputs, not results. Rolling-horizon CBS, live WASM and failure injection are not built; spec is a draft."
 }
