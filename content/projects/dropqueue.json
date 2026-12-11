@@ -37,7 +37,10 @@
     "video": null,
     "paper": null
   },
-  "media": [],
+  "media": [
+    "/projects/dropqueue/results-dark.png",
+    "/projects/dropqueue/results-mobile.png"
+  ],
   "status": "in-progress",
   "statusNote": "Fairness results model latency groups, not real customers. Database fault and load results must be generated against PostgreSQL; no oversell, fault-tolerance or latency claim is made here. Payments are simulated, and per-drop row locking bounds throughput by transaction latency. The customer page, TypeScript SDK and hosting remain future work."
 }
