@@ -1,13 +1,13 @@
 {
   "id": "breakpoint",
   "title": "Breakpoint",
-  "tagline": "Find reliability bugs from service traces, then shrink each failure into a deterministic replay.",
+  "tagline": "Uses service traces to decide which faults to inject, then shrinks each failure into a replayable test.",
   "area": "systems",
   "accent": "#FB923C",
   "stack": [
     "Go"
   ],
-  "problem": "Random fault selection spends a limited experiment budget on dependencies that may not affect important business state. Breakpoint explores whether trace-derived mutation and invariant-owner hints can put useful faults earlier in that budget.",
+  "problem": "Injecting faults at random spends a limited test budget on parts of a system that may not affect anything important. Breakpoint checks whether hints from traces can surface the failures that matter, such as double charges or paid orders that never ship, earlier in that budget.",
   "highlights": [
     "Seeded checkout simulation with trace-shaped spans builds a dependency graph; ranked, seeded-random and exhaustive single-fault search.",
     "Checks double charging, negative stock and paid orders that never ship; delta debugging with a deterministic replay check.",
