@@ -58,8 +58,6 @@ export const STATUS_LABEL: Record<ProjectStatus, string> = {
   "working-app": "Working app",
 };
 
-export const FEATURED_IDS = ["onboard", "forkcache", "axiom", "dropqueue"];
-
 export const allProjects = [
   onboard,
   forkcache,
@@ -80,10 +78,3 @@ export function getProject(id: string): PortfolioProject | undefined {
   return allProjects.find((project) => project.id === id);
 }
 
-export const featuredProjects: PortfolioProject[] = FEATURED_IDS.map(
-  (id) => getProject(id) as PortfolioProject,
-);
-
-export function projectsByArea(area: Area): PortfolioProject[] {
-  return allProjects.filter((project) => project.area === area);
-}
