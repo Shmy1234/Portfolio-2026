@@ -1,7 +1,7 @@
 {
   "id": "dropqueue",
   "title": "DropQueue",
-  "tagline": "A fair admission queue and reservation engine designed not to oversell through retries, duplicate webhooks and process kills.",
+  "tagline": "A queue and checkout service for limited product drops, designed not to oversell under retries, duplicate webhooks or crashes.",
   "area": "product",
   "accent": "#FB7185",
   "stack": [
@@ -11,7 +11,7 @@
     "TypeScript",
     "React"
   ],
-  "problem": "When a limited drop opens, typical systems oversell, confirm one payment twice, lose a paid order after a crash or rank customers by network latency. Organizers cannot prove afterwards that the sale was correct or fair.",
+  "problem": "When a limited drop opens, many systems oversell, confirm a payment twice, lose a paid order after a crash or favor whoever has the fastest connection. Afterwards nobody can prove the sale was fair. DropQueue is designed around each of those failures, and its lottery order can be recomputed by anyone once the seed is revealed.",
   "highlights": [
     "Provably fair admission: the operator commits to SHA-256(seed) first, lottery-window entries are ranked by hash, and the revealed seed lets anyone recompute the order.",
     "Holds with deadlines, signed simulated payment webhooks, and invariants enforced in PostgreSQL with idempotency responses written in the same transaction.",
