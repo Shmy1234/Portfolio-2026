@@ -1,7 +1,7 @@
 {
   "id": "axiom",
   "title": "Axiom",
-  "tagline": "Choose the next experiment, fit competing scientific laws and see when confidence is misplaced.",
+  "tagline": "Chooses which experiment to run next, fits competing equations to the data, then decides or holds off.",
   "area": "ai-ml",
   "accent": "#FBBF24",
   "stack": [
@@ -9,7 +9,7 @@
     "NumPy",
     "SciPy"
   ],
-  "problem": "Different equations can explain the same noisy measurements, and experiments cost money and time. Axiom makes the loop of choosing an experiment, fitting candidate laws and deciding or abstaining inspectable on seeded simulators.",
+  "problem": "Several equations can fit the same noisy data, and every experiment costs time. Axiom runs that loop on seeded simulators: pick an experiment, fit the candidate laws, then either choose one or abstain. Every run can be replayed against the hidden truth.",
   "highlights": [
     "Damped oscillator, population growth and predator-prey environments with budget accounting, seeded noise and held-out equation families.",
     "Bounded log-space fitting with BIC posterior weights, a posterior-threshold decision, and random, space-filling, query-by-committee and expected-information-gain selectors.",
