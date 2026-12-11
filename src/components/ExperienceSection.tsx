@@ -2,7 +2,7 @@ import { experiences } from "@/data/portfolio";
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="scroll-mt-nav border-t border-border">
+    <section id="experience" tabIndex={-1} className="scroll-mt-nav border-t border-border">
       <div className="mx-auto max-w-[1200px] px-5 md:px-12 py-16 md:py-24">
         <h2 className="font-heading text-3xl md:text-[2.5rem] font-semibold text-foreground">Experience</h2>
 

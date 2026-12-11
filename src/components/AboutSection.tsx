@@ -2,7 +2,7 @@ import { profile } from "@/data/portfolio";
 
 export function AboutSection() {
   return (
-    <section id="about" className="scroll-mt-nav border-t border-border" aria-labelledby="about-heading">
+    <section id="about" tabIndex={-1} className="scroll-mt-nav border-t border-border" aria-labelledby="about-heading">
       <div className="mx-auto grid max-w-[1200px] gap-6 px-5 py-16 md:grid-cols-12 md:px-12 md:py-24">
         <h2 id="about-heading" className="font-heading text-3xl font-semibold md:col-span-4 md:text-[2.5rem]">
           About

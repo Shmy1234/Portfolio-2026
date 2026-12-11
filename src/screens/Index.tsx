@@ -11,10 +11,10 @@ import { profile } from "@/data/portfolio";
 
 const Index = () => {
   return (
-    <div className="min-h-screen relative overflow-x-clip">
+    <div className="min-h-screen relative">
       <div>
         <Navbar />
-        <main>
+        <main id="main-content" tabIndex={-1}>
           <HeroSection />
           <FeaturedWork />
           <ExperienceSection />

@@ -36,16 +36,16 @@ export function ProjectDetail({ project }: { project: PortfolioProject }) {
       <div>
         <header className="border-b border-border bg-background/90 backdrop-blur-sm">
           <div className="mx-auto max-w-[1200px] px-5 md:px-12 h-14 flex items-center justify-between">
-            <Link href="/" className="font-heading text-lg font-semibold text-foreground hover:text-accent transition-colors">
+            <Link href="/" className="inline-flex min-h-11 items-center font-heading text-lg font-semibold text-foreground hover:text-accent transition-colors">
               Sahil Regonda
             </Link>
-            <Link href="/#projects" className="text-[15px] text-secondary hover:text-accent transition-colors">
+            <Link href="/#projects" className="inline-flex min-h-11 items-center text-[15px] text-secondary hover:text-accent transition-colors">
               All projects
             </Link>
           </div>
         </header>
 
-        <main className="mx-auto max-w-[1200px] px-5 md:px-12 pb-16"><div className="max-w-[56rem]">
+        <main id="main-content" tabIndex={-1} className="mx-auto max-w-[1200px] px-5 md:px-12 pb-16"><div className="max-w-[56rem]">
           <div className="pt-14 pb-10">
             <p className="font-mono text-[13px] text-muted-foreground">
               {areaLabel} · {STATUS_LABEL[project.status]}
@@ -142,7 +142,7 @@ export function ProjectDetail({ project }: { project: PortfolioProject }) {
               </code></pre>
               <p>{project.reproduction.outcome}</p>
               <p>
-                <a href={links.repo} className={linkClass}>Setup and verification in the project README</a>
+                <a href={links.repo} target="_blank" rel="noopener noreferrer" className={linkClass}>Setup and verification in the project README</a>
               </p>
             </div>
           </Section>

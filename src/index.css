@@ -4,7 +4,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Van Gogh Oil Paint Design System */
 @layer base {
   :root {
     --background: 220 29% 6%;
@@ -81,6 +80,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
   }
 
   body {
@@ -91,11 +91,16 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading font-semibold tracking-tight;
   }
+
+  :where(a, button, summary, [tabindex="0"]):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
 }
 
 @layer utilities {
   .scroll-mt-nav {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 1rem;
   }
 }
 

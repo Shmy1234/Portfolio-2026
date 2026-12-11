@@ -74,7 +74,7 @@ function Feature({ project, layout, priority }: { project: PortfolioProject; lay
 
 export function FeaturedWork() {
   return (
-    <section id="work" className="scroll-mt-nav border-t border-border">
+    <section id="work" tabIndex={-1} className="scroll-mt-nav border-t border-border">
       <div className="mx-auto max-w-[1200px] px-5 md:px-12 py-16 md:py-24">
         <h2 className="font-heading text-3xl md:text-[2.5rem] font-semibold text-foreground">Selected work</h2>
         <p className="text-base md:text-[17px] text-secondary mt-4 max-w-[44rem] leading-relaxed">
