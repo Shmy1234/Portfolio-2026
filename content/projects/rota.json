@@ -1,7 +1,7 @@
 {
   "id": "rota",
   "title": "Rota",
-  "tagline": "Offline-first shift scheduling for a small cafe: a shift is never shown as confirmed until the server has checked it.",
+  "tagline": "Offline-first shift scheduling for a small cafe. A shift only shows as confirmed after the server has checked it.",
   "area": "product",
   "accent": "#A3E635",
   "stack": [
@@ -12,7 +12,7 @@
     "React",
     "Vite"
   ],
-  "problem": "Part-time staff claim and swap shifts from their phones, often with no signal, and ordinary offline sync merges concurrent edits silently. Two people can then both get the last slot of a shift, or one person can end up on overlapping shifts, unnoticed.",
+  "problem": "Staff claim and swap shifts from their phones, often without signal. Ordinary offline sync merges conflicting edits quietly, so two people can both get the last slot or someone ends up on overlapping shifts. Rota keeps those actions pending until the server confirms or rejects them.",
   "highlights": [
     "Local-first replicas: actions go to a durable local log first, and non-exclusive edits merge deterministically with hybrid logical clocks.",
     "Exclusive actions such as claim, assign and swap stay pending until the server ledger confirms or rejects them with a specific reason; sync is idempotent.",
