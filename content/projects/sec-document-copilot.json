@@ -1,34 +1,58 @@
 {
   "id": "sec-document-copilot",
   "title": "SEC Document Copilot",
-  "tagline": "Answers questions about 10-K filings with every claim tied to a passage, and refuses when evidence is missing.",
+  "tagline": "Ask a question about a company filing and get an answer with the supporting passage, or a clear refusal when evidence is missing.",
   "area": "ai-ml",
   "accent": "#94A3B8",
-  "stack": ["Python", "FastAPI", "LangGraph", "PostgreSQL", "pgvector", "React", "TypeScript"],
-  "problem": "Equity research analysts spend much of each week on source intake: opening filings and finding the relevant sections. The copilot answers questions about 25 filings from five companies and cites the passage behind each claim.",
+  "stack": [
+    "Python",
+    "FastAPI",
+    "LangGraph",
+    "LangChain",
+    "PostgreSQL",
+    "pgvector",
+    "Supabase",
+    "OpenAI",
+    "React",
+    "TypeScript",
+    "Vite"
+  ],
+  "problem": "Analysts need to defend an answer, not just find one. This project connects a streamed research answer to its SEC filing evidence over the Apple, Microsoft, NVIDIA, Alphabet and Amazon corpus, and checks quotes and numbers before accepting the response.",
   "highlights": [
-    "Fail-closed grounding: cited quotes must appear verbatim in passages retrieved in the same turn, and numbers must appear in cited evidence.",
-    "Hybrid pgvector and Postgres full-text retrieval fused by reciprocal rank, with optional LLM reranking.",
-    "A budgeted LangGraph agent that can finish only through a validated answer tool, plus offline evals gated in CI."
+    "Fail-closed grounding: cited quotes must appear verbatim in passages retrieved in the same turn and numbers are checked, otherwise the answer is withheld with a typed error.",
+    "Hybrid vector and full-text retrieval with reranking, a bounded LangGraph tool loop for broader research, and Supabase auth with row-level security.",
+    "Credential-free replay demo of four saved evaluation turns, plus a React workspace with citation chips and an evidence panel that highlights the quote in context."
   ],
   "results": [
     {
-      "label": "Accurate answers on a 100-question golden set, LLM-judged, mean of 3 runs (65 to 69)",
-      "value": "68 / 100",
+      "label": "Answer accuracy, LLM judged, mean of 3 historical runs (65%, 69%, 69%), 100 questions per run; a small curated benchmark",
+      "value": "67.7%",
       "kind": "measured",
       "source": "README.md"
     },
     {
-      "label": "Retrieval hit@1 before and after LLM reranking, 74 queries",
-      "value": "41% to 61%",
+      "label": "Retrieval hit@1, baseline versus reranked (74 queries, historical snapshot)",
+      "value": "40.5% to 60.8%",
       "kind": "measured",
       "source": "README.md"
     },
     {
-      "label": "Reranked retrieval p50 latency after tuning reasoning effort per model role",
-      "value": "14.3 s to 2.2 s",
+      "label": "Retrieval hit@5, baseline versus reranked",
+      "value": "55.4% to 73.0%",
       "kind": "measured",
       "source": "README.md"
+    },
+    {
+      "label": "Retrieval latency p50, baseline versus reranked (reranking adds latency)",
+      "value": "751 ms to 1851 ms",
+      "kind": "measured",
+      "source": "README.md"
+    },
+    {
+      "label": "Tests passing locally: backend and frontend",
+      "value": "570 and 14",
+      "kind": "measured",
+      "source": "PROGRESS.md"
     }
   ],
   "links": {
@@ -39,5 +63,5 @@
   },
   "media": [],
   "status": "working-app",
-  "statusNote": "Working app, not hosted yet; it runs locally and a hosted demo is planned. The frontend revamp is next. The router fine-tuning experiment is built but not run. This app also appears in the existing Projects section."
+  "statusNote": "Results are historical evaluation snapshots, not re-measured in the latest polish run. The replay demo uses recorded outputs with simulated playback timing; live operation needs Supabase, OpenAI credentials and an ingested corpus, and no public deployment is claimed. Axe audit, live streaming checks and the full verify wrapper were not run. Also listed in the earlier Projects section."
 }
