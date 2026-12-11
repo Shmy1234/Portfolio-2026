@@ -1,7 +1,7 @@
 {
   "id": "cataloglift",
   "title": "CatalogLift",
-  "tagline": "Product search for catalogs with no click history: import a CSV, compare retrieval strategies and inspect grounded shopping answers.",
+  "tagline": "Search for a new product catalog that has no click history yet. Import a CSV and compare search methods side by side.",
   "area": "product",
   "accent": "#E879F9",
   "stack": [
@@ -10,7 +10,7 @@
     "React",
     "Vite"
   ],
-  "problem": "A small merchant should be able to search a new catalog before collecting any customer interactions. CatalogLift makes the retrieval tradeoffs visible and highlights weak catalog content, as a local, reproducible demonstration.",
+  "problem": "A small store should have working search before it has any customer data. CatalogLift compares keyword, vector and combined search on the same catalog, shows answers next to the products they come from and flags weak product listings. It runs locally.",
   "highlights": [
     "CSV import with column mapping and line-numbered rejections, BM25, deterministic hashed n-gram vectors and reciprocal-rank fusion, with hard price, stock and category filters.",
     "Extractive assistant whose citations must belong to retrieved items, or the answer is refused; the model is not a live language model.",
