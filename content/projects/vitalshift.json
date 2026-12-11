@@ -1,28 +1,50 @@
 {
   "id": "vitalshift",
   "title": "VitalShift",
-  "tagline": "Research on medical time-series models that stay reliable when hospitals change how they measure.",
+  "tagline": "Does an early-warning model learn physiology, or the measurement habits of the hospital that produced its data?",
   "area": "ai-ml",
   "accent": "#2DD4BF",
-  "stack": ["Python", "NumPy", "scikit-learn"],
-  "problem": "Medical ML models can learn patterns produced by hospital workflows instead of physiology, such as measurement frequency that tracks illness severity differently between sites. A model that works at one hospital can become unreliable when monitoring practices change.",
+  "stack": [
+    "Python",
+    "NumPy",
+    "scikit-learn"
+  ],
+  "problem": "A site's measurement policy is itself a signal, so a model can learn that a patient was measured often instead of that they are deteriorating, then fail at a hospital that measures differently. VitalShift generates synthetic sites with identical physiology and different observation policies to measure that loss. Research use only.",
   "highlights": [
-    "Synthetic generator with hidden physiology, event onsets and per-site observation policies.",
-    "Leakage-safe features and patient-level splits, with AUROC, calibration error and bootstrap intervals.",
-    "Compares standard training with policy-randomized training across sites. Research use only, not a clinical decision system."
+    "Synthetic patients with a hidden severity trajectory; each site is defined purely by its observation policy.",
+    "Leakage-safe features, patient-level splits, and every train-site by test-site pair over 10 seeds with AUROC, calibration error and bootstrap intervals.",
+    "Static dashboard with cross-site matrix, ROC and calibration plots, and an interactive observation-policy explorer; compares standard with policy-randomized training."
   ],
   "results": [
     {
-      "label": "Mean cross-site AUROC degradation, standard versus policy-randomized training (seed 1234, 10 trials; bootstrap intervals overlap, so the base does not show randomization helps)",
-      "value": "0.051 vs 0.042",
+      "label": "AUROC drop at other sites, trained at dense site B: standard versus policy-randomized (seed 1234, 10 seeds, synthetic)",
+      "value": "+0.096 vs +0.058",
       "kind": "simulated",
-      "source": "PROGRESS.md"
+      "source": "README.md"
     },
     {
-      "label": "Standard-training in-site AUROC (weak signal, synthetic data)",
-      "value": "0.666",
+      "label": "Drop removed by randomization (paired, 95% interval) at B, where the interval excludes zero",
+      "value": "+0.037 (0.003 to 0.072)",
       "kind": "simulated",
-      "source": "PROGRESS.md"
+      "source": "README.md"
+    },
+    {
+      "label": "Same at site A, where the interval includes zero",
+      "value": "+0.009 (-0.005 to 0.026)",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Same at site C, whose in-site AUROC is weakest (0.584), so its drop is negative",
+      "value": "+0.057 (0.013 to 0.111)",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Full study run time on a laptop, 10 seeds",
+      "value": "about 6 s",
+      "kind": "measured",
+      "source": "README.md"
     }
   ],
   "links": {
@@ -32,6 +54,6 @@
     "paper": null
   },
   "media": [],
-  "status": "base-version",
-  "statusNote": "Synthetic evidence only; no clinical or causal claims. LightGBM, GRU baselines and the dashboard are not built, and site policies are placeholders. Real-data validation is blocked on credentialing and approvals."
+  "status": "working-app",
+  "statusNote": "Synthetic evidence only, weak signal (in-site AUROC 0.58 to 0.68), placeholder sites, logistic regression only. LightGBM, GRU, abstention analysis and a hosted dashboard are not built. Accessibility and mobile layout were not checked. Spec is a draft."
 }
