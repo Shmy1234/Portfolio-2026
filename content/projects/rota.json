@@ -1,17 +1,49 @@
 {
   "id": "rota",
   "title": "Rota",
-  "tagline": "Offline-first workforce scheduling that never silently confirms conflicting shifts.",
+  "tagline": "Offline-first shift scheduling for a small cafe: a shift is never shown as confirmed until the server has checked it.",
   "area": "product",
   "accent": "#A3E635",
-  "stack": ["JavaScript", "Node.js"],
-  "problem": "Small businesses struggle with scheduling, shift swaps, availability and unreliable connectivity. Ordinary offline synchronization can create conflicting assignments when several people edit at the same time.",
-  "highlights": [
-    "Append-only operation log with a hybrid logical clock, so replicas merge deterministically.",
-    "Exclusive actions such as claiming a shift stay pending until the server confirms them.",
-    "Planned fairness-aware schedule generation with OR-Tools, and an Expo app for managers and staff."
+  "stack": [
+    "JavaScript",
+    "Node.js",
+    "Fastify",
+    "TypeScript",
+    "React",
+    "Vite"
   ],
-  "results": [],
+  "problem": "Part-time staff claim and swap shifts from their phones, often with no signal, and ordinary offline sync merges concurrent edits silently. Two people can then both get the last slot of a shift, or one person can end up on overlapping shifts, unnoticed.",
+  "highlights": [
+    "Local-first replicas: actions go to a durable local log first, and non-exclusive edits merge deterministically with hybrid logical clocks.",
+    "Exclusive actions such as claim, assign and swap stay pending until the server ledger confirms or rejects them with a specific reason; sync is idempotent.",
+    "React web app with a sync badge showing offline state and pending actions, and a two-phone conflict demo where two offline users claim the last slot and exactly one is confirmed."
+  ],
+  "results": [
+    {
+      "label": "Engine acceptance tests passing, including 200 randomized offline histories that converge with no hard-constraint violation (seeded histories, in-memory ledger)",
+      "value": "14 of 14",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Time for the 200-history convergence test (one run, Windows 11, Node 26.13.1)",
+      "value": "6.4 s",
+      "kind": "measured",
+      "source": "README.md"
+    },
+    {
+      "label": "Concurrent claim race over HTTP, two offline clients and one slot (in-process server)",
+      "value": "one confirmed, one rejected capacity_full",
+      "kind": "measured",
+      "source": "README.md"
+    },
+    {
+      "label": "Unit and server tests passing (core, sync, server, seed)",
+      "value": "96 of 96",
+      "kind": "measured",
+      "source": "README.md"
+    }
+  ],
   "links": {
     "repo": "https://github.com/Shmy1234/Rota",
     "demo": null,
@@ -19,6 +51,6 @@
     "paper": null
   },
   "media": [],
-  "status": "in-progress",
-  "statusNote": "Milestone 1 is under way: core values, fold, assignment and swap rules and a sync ledger are in stacked pull requests. The replica, server, optimizer and mobile app are not built. No native offline behavior has been tested."
+  "status": "working-app",
+  "statusNote": "Web only: the OR-Tools schedule generator, PostgreSQL ledger store and Expo app are not built, so nothing here is evidence of native offline behavior. Offline mode is a toggle in the app. The 14 engine acceptance tests pass but remain marked expected-failures until the owner activates them; 20 other acceptance tests need PostgreSQL or the solver. Demo logins are fixture passwords."
 }
