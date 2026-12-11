@@ -1,26 +1,43 @@
 {
   "id": "cataloglift",
   "title": "CatalogLift",
-  "tagline": "Cold-start product search for small catalogs, with a shopping assistant that cites the catalog or refuses.",
+  "tagline": "Product search for catalogs with no click history: import a CSV, compare retrieval strategies and inspect grounded shopping answers.",
   "area": "product",
   "accent": "#E879F9",
-  "stack": ["Python"],
-  "problem": "Small merchants lack the customer data and engineering infrastructure needed for good product search and recommendations. New products and catalogs are especially hard to rank.",
+  "stack": [
+    "Python",
+    "TypeScript",
+    "React",
+    "Vite"
+  ],
+  "problem": "A small merchant should be able to search a new catalog before collecting any customer interactions. CatalogLift makes the retrieval tradeoffs visible and highlights weak catalog content, as a local, reproducible demonstration.",
   "highlights": [
-    "CSV ingest with column mapping and line-numbered rejections, BM25 and a hashing n-gram embedder fused by reciprocal rank.",
-    "Price and stock hard filters, checked with property tests.",
-    "Grounded assistant cites retrieved item ids or refuses, and a weak-spot report flags catalog problems."
+    "CSV import with column mapping and line-numbered rejections, BM25, deterministic hashed n-gram vectors and reciprocal-rank fusion, with hard price, stock and category filters.",
+    "Extractive assistant whose citations must belong to retrieved items, or the answer is refused; the model is not a live language model.",
+    "React dashboard with search comparison, grounded answers, a weak-spot report and evaluation charts, started with one command and no database or API key."
   ],
   "results": [
     {
-      "label": "Weak-spot report on a generated 200-item demo catalog: short descriptions and duplicate-title groups (zero unfindable probes is expected here and says nothing about real catalogs)",
-      "value": "18 and 50",
-      "kind": "simulated",
-      "source": "PROGRESS.md"
+      "label": "Typo queries on a simulated 400-item catalog (seed 1234, 64 queries per row), BM25 nDCG@10",
+      "value": "0.0422",
+      "kind": "measured",
+      "source": "README.md"
     },
     {
-      "label": "Tests passing, run locally",
-      "value": "32",
+      "label": "Same typo queries, hybrid retrieval nDCG@10",
+      "value": "0.8216",
+      "kind": "measured",
+      "source": "README.md"
+    },
+    {
+      "label": "Exact adjective-plus-noun queries, BM25 versus hybrid nDCG@10 (hybrid is lower here)",
+      "value": "0.9177 vs 0.8827",
+      "kind": "measured",
+      "source": "README.md"
+    },
+    {
+      "label": "Tests passing locally: Python, and web unit tests",
+      "value": "53 and 16",
       "kind": "measured",
       "source": "PROGRESS.md"
     }
@@ -32,6 +49,6 @@
     "paper": null
   },
   "media": [],
-  "status": "base-version",
-  "statusNote": "The embedder is a deterministic stand-in, not a trained model, and its quality is unmeasured. No PostgreSQL, widget, merchant app, live model client or ESCI evaluation yet. The assistant demo uses scripted replay responses, not a live model."
+  "status": "working-app",
+  "statusNote": "Relevance labels come from the synthetic generator, so these are mechanics checks, not evidence on real shoppers or commercial impact. The hashed n-gram embedder is not a trained model. Catalogs are in memory with no persistence or auth. PostgreSQL and pgvector, a licensed dataset, a live model, an embeddable widget and axe checks are not done; the full node demo.mjs run was not verified."
 }
