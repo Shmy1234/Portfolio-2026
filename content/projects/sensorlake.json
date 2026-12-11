@@ -43,7 +43,10 @@
     "video": null,
     "paper": null
   },
-  "media": [],
+  "media": [
+    "/projects/sensorlake/overview-dark.png",
+    "/projects/sensorlake/overview-mobile.png"
+  ],
   "status": "working-app",
   "statusNote": "One generated seed on one machine, not the multi-seed protocol in the spec. Peak memory and cold-cache performance are unmeasured, and the baseline shares alignment code with the engine. Desktop/mobile layouts and keyboard navigation were checked; automated axe and full assistive-technology audits remain unrun. A Python SDK, licensed public recording and notebook remain future work."
 }

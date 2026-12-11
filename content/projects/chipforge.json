@@ -63,7 +63,10 @@
     "video": null,
     "paper": null
   },
-  "media": [],
+  "media": [
+    "/projects/chipforge/dashboard-desktop-dark.png",
+    "/projects/chipforge/dashboard-mobile.png"
+  ],
   "status": "base-version",
   "statusNote": "Research prototype: the Python simulator and dashboard run locally. On the default bus-aligned workload the improved model matches the Python simulator; the non-aligned workload exposes a non-zero residual. Neither comparison validates RTL or hardware. C runtime, SystemVerilog RTL, cocotb, Verilator and Yosys integration remain planned; area and energy are placeholder estimates and models, with no synthesis result."
 }

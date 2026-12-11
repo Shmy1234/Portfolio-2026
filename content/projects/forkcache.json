@@ -49,7 +49,10 @@
     "video": null,
     "paper": null
   },
-  "media": [],
+  "media": [
+    "/projects/forkcache/dashboard.png",
+    "/projects/forkcache/dashboard-mobile.png"
+  ],
   "status": "working-app",
   "statusNote": "Every performance number is modeled from synthetic traces and assumed costs, never measured on a GPU. One serial compute server and one swap link; no batching or fitted production workloads. pybind11, Parquet and real-GPU validation are future work; spec is a draft pending owner approval."
 }

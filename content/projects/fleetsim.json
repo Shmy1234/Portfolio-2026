@@ -22,7 +22,10 @@
     "video": null,
     "paper": null
   },
-  "media": [],
+  "media": [
+    "/projects/fleetsim/dashboard-dark.png",
+    "/projects/fleetsim/dashboard-mobile.png"
+  ],
   "status": "base-version",
   "statusNote": "Discrete grid simulation with no physics, sensors, physical-robot validation or warehouse deployment claim. No native benchmark results are reported here, and planner advantage is not established. Prioritized planning is not an optimal MAPF solver. Rolling-horizon CBS, live WASM execution, interactive failure injection and automated axe audits remain pending."
 }

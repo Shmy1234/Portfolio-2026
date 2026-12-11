@@ -55,7 +55,10 @@
     "video": null,
     "paper": null
   },
-  "media": [],
+  "media": [
+    "/projects/onboard/ask-dark.png",
+    "/projects/onboard/ask-mobile.png"
+  ],
   "status": "working-app",
   "statusNote": "A CLI and web app for local folders with deterministic, citation-checked answers. Retrieval weights were tuned on the same small fixture question set, so these are mechanics checks. GitHub fetching, a held-out 8-repository benchmark, model summaries, Electron and Expo remain future work. The research spec and owner-authored acceptance suite remain pending."
 }

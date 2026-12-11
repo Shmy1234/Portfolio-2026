@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { CSSProperties } from "react";
 import { ArrowLeft, ExternalLink, Github } from "lucide-react";
 import { KindBadge, StatusBadge } from "@/components/projects/Badges";
@@ -53,6 +54,44 @@ export function ProjectDetail({ project }: { project: PortfolioProject }) {
           </div>
         </header>
 
+        {project.media.length > 0 && (
+          <section className="mt-10" aria-labelledby="screenshots-heading">
+            <h2 id="screenshots-heading" className="dx-eyebrow mb-3">Inside the project</h2>
+            <figure>
+              <Image
+                src={project.media[0]}
+                alt={`${project.title} desktop application screenshot`}
+                width={1280}
+                height={900}
+                sizes="(max-width: 896px) calc(100vw - 32px), 864px"
+                className="w-full h-auto rounded-lg border border-[var(--dx-border)]"
+                priority
+              />
+              <figcaption className="mt-2 text-sm dx-muted">
+                Captured from the local demo. The results below explain its evidence and limits.
+              </figcaption>
+            </figure>
+            {project.media.length > 1 && (
+              <details className="mt-4">
+                <summary className="dx-link cursor-pointer">More application views</summary>
+                <div className="mt-3 grid gap-4 sm:grid-cols-2 items-start">
+                  {project.media.slice(1).map((source) => (
+                    <Image
+                      key={source}
+                      src={source}
+                      alt={`${project.title} additional application view`}
+                      width={640}
+                      height={900}
+                      sizes="(max-width: 640px) calc(100vw - 32px), 416px"
+                      className="w-full h-auto rounded-lg border border-[var(--dx-border)]"
+                    />
+                  ))}
+                </div>
+              </details>
+            )}
+          </section>
+        )}
+
         <section className="mt-12" aria-labelledby="problem-heading">
           <h2 id="problem-heading" className="dx-eyebrow">Problem</h2>
           <p className="mt-3 max-w-3xl">{project.problem}</p>
@@ -91,7 +130,16 @@ export function ProjectDetail({ project }: { project: PortfolioProject }) {
                       <td>
                         <KindBadge kind={result.kind} />
                       </td>
-                      <td className="dx-mono dx-muted">{result.source}</td>
+                      <td className="dx-mono">
+                        <a
+                          href={`${links.repo}/blob/main/${result.source}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="dx-link break-all"
+                        >
+                          {result.source}
+                        </a>
+                      </td>
                     </tr>
                   ))}
                 </tbody>

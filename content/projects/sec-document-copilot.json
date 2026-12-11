@@ -55,7 +55,10 @@
     "video": null,
     "paper": null
   },
-  "media": [],
+  "media": [
+    "/projects/sec-document-copilot/replay-desktop-dark.png",
+    "/projects/sec-document-copilot/replay-mobile-light.png"
+  ],
   "status": "working-app",
   "statusNote": "Results are historical evaluation snapshots, not re-measured in this polish run. The credential-free demo replays recorded outputs with simulated timing; live operation requires Supabase, OpenAI credentials and an ingested corpus. Local Chrome and axe checks cover the audited chat and replay states. Live services, deployment and manual screen-reader testing remain unverified."
 }

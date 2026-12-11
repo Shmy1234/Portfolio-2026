@@ -44,7 +44,10 @@
     "video": null,
     "paper": null
   },
-  "media": [],
+  "media": [
+    "/projects/chronos/replay.png",
+    "/projects/chronos/replay-mobile.png"
+  ],
   "status": "working-app",
   "statusNote": "Synthetic single-instrument data only: no exchange sample, fees, market impact or live trading, and no profitability claim. Native engine performance is not measured by the Python showcase. The dashboard supports keyboard replay and both themes, with browser and axe tests. Electron, hosting and research-spec approval remain outside this slice."
 }

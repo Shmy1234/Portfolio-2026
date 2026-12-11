@@ -39,7 +39,10 @@
     "video": null,
     "paper": null
   },
-  "media": [],
+  "media": [
+    "/projects/breakpoint/report-desktop-dark.png",
+    "/projects/breakpoint/report-mobile.png"
+  ],
   "status": "base-version",
   "statusNote": "Faults run in an in-process fixture with deliberately planted bugs, and ranking uses fixture-specific hints, so this does not establish an advantage on real services. No real network, process crashes, Docker or OpenTelemetry SDK integration is claimed. Go fast and full verification passed with Linux Go 1.23.12. Full WCAG and assistive-technology conformance remain unverified."
 }

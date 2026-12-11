@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -47,9 +47,14 @@ for (const file of files) {
     assert.ok(Array.isArray(project.stack) && project.stack.length > 0 && project.stack.every(nonEmpty));
     assert.ok(Array.isArray(project.highlights) && project.highlights.length === 3 && project.highlights.every(nonEmpty));
     assert.ok(Array.isArray(project.media));
+    for (const image of project.media) {
+      assert.match(image, new RegExp(`^/projects/${project.id}/[a-z0-9-]+\\.png$`));
+      assert.ok(existsSync(path.join(dir, "..", "..", "public", image)), `Missing screenshot ${image}`);
+    }
     assert.ok(Array.isArray(project.results));
     for (const result of project.results) {
       assert.ok(nonEmpty(result.label) && nonEmpty(result.value) && nonEmpty(result.source));
+      assert.match(result.source, /^[a-zA-Z0-9_./-]+\.md$/);
       assert.ok(kinds.includes(result.kind), `result kind must be one of ${kinds}`);
     }
     assert.deepEqual(Object.keys(project.links).sort(), ["demo", "paper", "repo", "video"]);

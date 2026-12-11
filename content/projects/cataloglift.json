@@ -42,7 +42,10 @@
     "video": null,
     "paper": null
   },
-  "media": [],
+  "media": [
+    "/projects/cataloglift/search-compare.png",
+    "/projects/cataloglift/catalog-import.png"
+  ],
   "status": "working-app",
   "statusNote": "Relevance labels come from the synthetic generator, so these are mechanics checks, not evidence on real shoppers or commercial impact. The hashed n-gram embedder is not a trained model. Catalogs are in memory without persistence or authentication. PostgreSQL, pgvector, a licensed dataset, a live model and an embeddable widget remain future work; see the repository verification record for browser audit coverage."
 }
