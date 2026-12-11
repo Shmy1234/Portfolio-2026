@@ -63,7 +63,7 @@ export function ProjectDetail({ project }: { project: PortfolioProject }) {
                 alt={`${project.title} desktop application screenshot`}
                 width={1280}
                 height={900}
-                sizes="(max-width: 896px) calc(100vw - 32px), 864px"
+                sizes="(max-width: 896px) 100vw, 864px"
                 className="w-full h-auto rounded-lg border border-[var(--dx-border)]"
                 priority
               />
@@ -82,7 +82,7 @@ export function ProjectDetail({ project }: { project: PortfolioProject }) {
                       alt={`${project.title} additional application view`}
                       width={640}
                       height={900}
-                      sizes="(max-width: 640px) calc(100vw - 32px), 416px"
+                      sizes="(max-width: 640px) 100vw, 416px"
                       className="w-full h-auto rounded-lg border border-[var(--dx-border)]"
                     />
                   ))}
@@ -111,8 +111,13 @@ export function ProjectDetail({ project }: { project: PortfolioProject }) {
           {project.results.length === 0 ? (
             <p className="mt-3 dx-muted">No results reported yet.</p>
           ) : (
-            <div className="mt-3 overflow-x-auto rounded-lg border border-[var(--dx-border)] bg-[var(--dx-surface)]">
-              <table className="dx-table">
+            <div
+              className="mt-3 overflow-x-auto rounded-lg border border-[var(--dx-border)] bg-[var(--dx-surface)]"
+              role="region"
+              aria-label={`${project.title} results, scroll horizontally on small screens`}
+              tabIndex={0}
+            >
+              <table className="dx-table min-w-[640px]">
                 <caption className="sr-only">Results for {project.title}</caption>
                 <thead>
                   <tr>
