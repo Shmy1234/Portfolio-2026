@@ -55,20 +55,20 @@ const art = build();
 export function SystemsArt({ className = "" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 640 420"
+      viewBox="0 90 640 240"
       className={className}
       role="img"
       aria-label="Abstract drawing: lines branch out like a graph, settle into parallel waveforms and end in a grid of processing cells"
     >
-      <g fill="none" strokeWidth={1.2} strokeLinecap="round" style={{ stroke: "hsl(var(--accent))" }}>
+      <g className="art-paths" fill="none" strokeLinecap="round">
         {art.branches.map((path) => (
-          <path key={path} d={path} pathLength={1} className="art-line" opacity={0.55} />
+          <path key={path} d={path} pathLength={1} className="art-line art-branch" vectorEffect="non-scaling-stroke" />
         ))}
         {art.waves.map((path) => (
-          <path key={path} d={path} pathLength={1} className="art-line" opacity={0.85} />
+          <path key={path} d={path} pathLength={1} className="art-line" vectorEffect="non-scaling-stroke" />
         ))}
       </g>
-      <g style={{ fill: "hsl(var(--accent))" }}>
+      <g fill="hsl(var(--art-ink))">
         {[art.root, ...art.mid, ...art.leaves].map((node) => (
           <circle key={`${node.x}-${node.y}`} cx={node.x} cy={node.y} r={2.6} />
         ))}
@@ -86,7 +86,7 @@ export function SystemsArt({ className = "" }: { className?: string }) {
             style={
               cell.warm
                 ? { fill: "none", stroke: "hsl(var(--highlight))", strokeWidth: 1.4 }
-                : { fill: "hsl(var(--accent))", fillOpacity: cell.level }
+                : { fill: "hsl(var(--art-ink))", fillOpacity: cell.level }
             }
           />
         ))}

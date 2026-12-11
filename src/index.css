@@ -27,6 +27,9 @@
     --border: 218 21% 24%;
     --input: 218 21% 24%;
     --ring: 225 100% 79%;
+    --art-ink: 225 100% 79%;
+    --art-stroke-width: 1.2px;
+    --art-branch-opacity: 0.65;
     --radius: 0.5rem;
     --paint-cream: 223 45% 97%;
     --paint-navy: 225 100% 79%;
@@ -61,6 +64,9 @@
       --border: 216 20% 85%;
       --input: 216 20% 85%;
       --ring: 223 58% 45%;
+      --art-ink: 225 60% 35%;
+      --art-stroke-width: 1.6px;
+      --art-branch-opacity: 0.78;
       --paint-cream: 216 35% 14%;
       --paint-navy: 223 58% 45%;
       --paint-teal: 158 64% 25%;
@@ -102,6 +108,15 @@
   .scroll-mt-nav {
     scroll-margin-top: 1rem;
   }
+}
+
+.art-paths {
+  stroke: hsl(var(--art-ink));
+  stroke-width: var(--art-stroke-width);
+}
+
+.art-branch {
+  opacity: var(--art-branch-opacity);
 }
 
 .art-line {

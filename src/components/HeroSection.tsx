@@ -55,8 +55,8 @@ export function HeroSection() {
           </p>
         </div>
 
-        <div className="lg:col-span-5 hidden sm:block">
-          <SystemsArt className="w-full h-auto" />
+        <div className="lg:col-span-5">
+          <SystemsArt className="mx-auto h-auto w-full max-w-[40rem]" />
         </div>
       </div>
     </section>
