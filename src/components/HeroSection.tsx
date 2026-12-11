@@ -16,7 +16,7 @@ export function HeroSection() {
           <div className="flex items-center gap-4">
             <img
               src={profileImage.src}
-              alt="Portrait of Sahil Regonda"
+              alt=""
               width={64}
               height={64}
               className="w-16 h-16 rounded-full object-cover border border-border"
