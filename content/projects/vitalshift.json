@@ -1,7 +1,7 @@
 {
   "id": "vitalshift",
   "title": "VitalShift",
-  "tagline": "Does an early-warning model learn physiology, or the measurement habits of the hospital that produced its data?",
+  "tagline": "Tests whether an early-warning model learns patient health or just how often one hospital takes measurements.",
   "area": "ai-ml",
   "accent": "#2DD4BF",
   "stack": [
@@ -9,7 +9,7 @@
     "NumPy",
     "scikit-learn"
   ],
-  "problem": "A site's measurement policy is itself a signal, so a model can learn that a patient was measured often instead of that they are deteriorating, then fail at a hospital that measures differently. VitalShift generates synthetic sites with identical physiology and different observation policies to measure that loss. Research use only.",
+  "problem": "How often a hospital measures a patient is a signal in itself. A model can learn that frequent checks mean trouble, then fail at a hospital with different habits. VitalShift builds synthetic hospitals with the same underlying physiology but different measurement schedules, and measures how much the model loses between them. Research use only.",
   "highlights": [
     "Synthetic patients with a hidden severity trajectory; each site is defined purely by its observation policy.",
     "Leakage-safe features, patient-level splits, and every train-site by test-site pair over 10 seeds with AUROC, calibration error and bootstrap intervals.",
