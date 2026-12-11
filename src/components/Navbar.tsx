@@ -2,8 +2,9 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
+  { name: "Work", href: "#work" },
   { name: "Experience", href: "#experience" },
-  { name: "Projects", href: "#projects" },
+  { name: "All projects", href: "#projects" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -11,20 +12,30 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-background/95 border-b border-border/70">
-      <nav className="mx-auto max-w-4xl px-5 h-14 flex items-center justify-between" aria-label="Main">
-        <a href="#about" className="font-heading text-lg font-semibold text-primary hover:text-accent transition-colors">
+    <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-sm border-b border-border">
+      <nav className="mx-auto max-w-[1200px] px-5 md:px-12 h-14 flex items-center justify-between" aria-label="Main">
+        <a href="#about" className="font-heading text-lg font-semibold text-foreground hover:text-accent transition-colors">
           Sahil Regonda
         </a>
 
         <ul className="hidden sm:flex items-center gap-7">
           {navLinks.map((link) => (
             <li key={link.name}>
-              <a href={link.href} className="text-[15px] text-foreground/80 hover:text-accent transition-colors">
+              <a href={link.href} className="text-[15px] text-secondary hover:text-accent transition-colors">
                 {link.name}
               </a>
             </li>
           ))}
+          <li>
+            <a
+              href="https://github.com/Shmy1234"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[15px] text-accent hover:underline underline-offset-4"
+            >
+              GitHub
+            </a>
+          </li>
         </ul>
 
         <button
@@ -39,7 +50,7 @@ export function Navbar() {
       </nav>
 
       {isOpen && (
-        <ul className="sm:hidden mx-auto max-w-4xl px-5 pb-3 flex flex-col">
+        <ul className="sm:hidden mx-auto max-w-[1200px] px-5 md:px-12 pb-3 flex flex-col">
           {navLinks.map((link) => (
             <li key={link.name}>
               <a

@@ -8,9 +8,9 @@ const contactLinks = [
 
 export function ContactSection() {
   return (
-    <section id="contact" className="scroll-mt-nav border-t border-border/70">
-      <div className="mx-auto max-w-4xl px-5 py-16 md:py-20">
-        <h2 className="font-heading text-3xl md:text-4xl font-semibold text-primary">Contact</h2>
+    <section id="contact" className="scroll-mt-nav border-t border-border">
+      <div className="mx-auto max-w-[1200px] px-5 md:px-12 py-16 md:py-24">
+        <h2 className="font-heading text-3xl md:text-[2.5rem] font-semibold text-foreground">Contact</h2>
         <p className="text-base md:text-[17px] text-foreground/80 mt-4 leading-relaxed">
           Email is the fastest way to reach me. {profile.availability}
         </p>

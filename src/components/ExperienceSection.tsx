@@ -2,11 +2,11 @@ import { experiences } from "@/data/portfolio";
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="scroll-mt-nav border-t border-border/70">
-      <div className="mx-auto max-w-4xl px-5 py-16 md:py-20">
-        <h2 className="font-heading text-3xl md:text-4xl font-semibold text-primary">Experience</h2>
+    <section id="experience" className="scroll-mt-nav border-t border-border">
+      <div className="mx-auto max-w-[1200px] px-5 md:px-12 py-16 md:py-24">
+        <h2 className="font-heading text-3xl md:text-[2.5rem] font-semibold text-foreground">Experience</h2>
 
-        <ol className="mt-10">
+        <ol className="mt-10 max-w-[62rem]">
           {experiences.map((experience) => (
             <li
               key={experience.id}
@@ -17,7 +17,7 @@ export function ExperienceSection() {
               </p>
 
               <div>
-                <h3 className="font-heading text-xl md:text-2xl font-semibold text-primary leading-snug">
+                <h3 className="font-heading text-xl md:text-2xl font-semibold text-foreground leading-snug">
                   {experience.title}, {experience.company}
                 </h3>
                 {experience.location && (

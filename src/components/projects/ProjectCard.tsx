@@ -6,7 +6,7 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
 
   return (
     <article className="py-7 border-t border-border/60 h-full flex flex-col">
-      <h3 className="font-heading text-xl md:text-[1.375rem] font-semibold text-primary leading-snug">
+      <h3 className="font-heading text-xl md:text-[1.375rem] font-semibold text-foreground leading-snug">
         <Link href={`/${project.id}`} className="hover:text-accent transition-colors">
           {project.title}
         </Link>
