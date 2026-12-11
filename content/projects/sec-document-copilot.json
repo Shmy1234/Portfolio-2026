@@ -1,7 +1,7 @@
 {
   "id": "sec-document-copilot",
   "title": "SEC Document Copilot",
-  "tagline": "Ask a question about a company filing and get an answer with the supporting passage, or a clear refusal when evidence is missing.",
+  "tagline": "A filings research assistant that cites its sources or reports that evidence is missing.",
   "area": "ai-ml",
   "accent": "#94A3B8",
   "stack": [
@@ -17,7 +17,7 @@
     "TypeScript",
     "Vite"
   ],
-  "problem": "Analysts need to defend an answer, not just find one. This project connects a streamed research answer to its SEC filing evidence over the Apple, Microsoft, NVIDIA, Alphabet and Amazon corpus, and checks quotes and numbers before accepting the response.",
+  "problem": "Analysts have to back up every answer. This assistant answers questions about Apple, Microsoft, NVIDIA, Alphabet and Amazon filings, ties each answer to the passage it came from and checks quotes and numbers before showing anything.",
   "highlights": [
     "Fail-closed grounding: cited quotes must appear verbatim in passages retrieved in the same turn and numbers are checked, otherwise the answer is withheld with a typed error.",
     "Hybrid vector and full-text retrieval with reranking, a bounded LangGraph tool loop for broader research, and Supabase auth with row-level security.",
