@@ -5,6 +5,7 @@ const navLinks = [
   { name: "Work", href: "#work" },
   { name: "Experience", href: "#experience" },
   { name: "All projects", href: "#projects" },
+  { name: "About", href: "#about" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -14,11 +15,11 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-sm border-b border-border">
       <nav className="mx-auto max-w-[1200px] px-5 md:px-12 h-14 flex items-center justify-between" aria-label="Main">
-        <a href="#about" className="font-heading text-lg font-semibold text-foreground hover:text-accent transition-colors">
+        <a href="#top" className="font-heading text-lg font-semibold text-foreground hover:text-accent transition-colors">
           Sahil Regonda
         </a>
 
-        <ul className="hidden sm:flex items-center gap-7">
+        <ul className="hidden md:flex items-center gap-6">
           {navLinks.map((link) => (
             <li key={link.name}>
               <a href={link.href} className="text-[15px] text-secondary hover:text-accent transition-colors">
@@ -41,7 +42,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="sm:hidden -mr-2 p-2 text-foreground"
+          className="md:hidden -mr-2 p-2 text-foreground"
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
         >
@@ -50,7 +51,7 @@ export function Navbar() {
       </nav>
 
       {isOpen && (
-        <ul className="sm:hidden mx-auto max-w-[1200px] px-5 md:px-12 pb-3 flex flex-col">
+        <ul className="md:hidden mx-auto max-w-[1200px] px-5 pb-3 flex flex-col">
           {navLinks.map((link) => (
             <li key={link.name}>
               <a

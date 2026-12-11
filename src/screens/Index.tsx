@@ -5,6 +5,7 @@ import { HeroSection } from "@/components/HeroSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { FeaturedWork } from "@/components/FeaturedWork";
+import { AboutSection } from "@/components/AboutSection";
 import { ContactSection } from "@/components/ContactSection";
 import { profile } from "@/data/portfolio";
 
@@ -18,6 +19,7 @@ const Index = () => {
           <FeaturedWork />
           <ExperienceSection />
           <ProjectsSection />
+          <AboutSection />
           <ContactSection />
         </main>
         <footer className="border-t border-border">

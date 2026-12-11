@@ -10,7 +10,7 @@ const links = [
 
 export function HeroSection() {
   return (
-    <section id="about" className="scroll-mt-nav">
+    <section id="top" className="scroll-mt-nav">
       <div className="mx-auto max-w-[1200px] px-5 md:px-12 pt-14 pb-16 md:pt-24 md:pb-24 grid gap-12 lg:grid-cols-12 items-center">
         <div className="lg:col-span-7">
           <div className="flex items-center gap-4">
