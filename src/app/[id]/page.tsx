@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectDetail } from "@/components/projects/ProjectDetail";
 import { allProjects, getProject } from "@/lib/projects";
+import { portfolioMetadata } from "@/lib/metadata";
 
 export const dynamicParams = false;
 
@@ -12,10 +13,12 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { id: string } }): Metadata {
   const project = getProject(params.id);
   if (!project) return {};
-  return {
+  return portfolioMetadata({
+    path: `/${project.id}`,
     title: `${project.title} | Sahil Regonda`,
     description: project.tagline,
-  };
+    image: project.id,
+  });
 }
 
 export default function ProjectPage({ params }: { params: { id: string } }) {

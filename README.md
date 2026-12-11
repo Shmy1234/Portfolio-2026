@@ -38,4 +38,10 @@ node scripts/sync-project-media.mjs C:/dev/portfolio
 
 The importer reports missing captures. Refresh narrative and result fields against each repository's README separately, then rerun the build and content checks. Demo, video and paper links stay null until a real destination exists.
 
+Regenerate the Open Graph and Twitter cards after changing a project title, tagline or cover screenshot. The generator uses installed Chrome and accepts the absolute path to a Playwright module.
+
+```sh
+node scripts/build-social-cards.mjs C:/dev/portfolio/Forkcache/node_modules/playwright
+```
+
 Work on `human/portfolio-revamp`. A Vercel preview verifies the hosted build before an approved merge updates the live site.

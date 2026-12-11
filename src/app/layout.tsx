@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "../index.css";
 import { Providers } from "./providers";
+import { siteOrigin } from "@/lib/metadata";
 
 export const metadata: Metadata = {
-  title: "Sahil Regonda, Software Engineer",
-  description: "Software engineer and computer science student at the University of Toronto.",
+  metadataBase: siteOrigin,
   icons: {
     icon: [
       { url: "/favicon.ico" },

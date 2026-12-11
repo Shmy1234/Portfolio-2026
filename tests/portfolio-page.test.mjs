@@ -6,6 +6,23 @@ const response = await fetch(portfolioUrl);
 assert.equal(response.ok, true, `Expected ${portfolioUrl} to respond successfully`);
 const page = await response.text();
 
+async function checkShareMetadata(html, path, card) {
+  const canonical = new URL(path, "https://sahilregonda.com");
+  const image = new URL(`/social/${card}.jpg`, canonical);
+  assert.ok(html.includes(`rel="canonical" href="${canonical.href}"`), `Missing canonical URL for ${path}`);
+  assert.ok(html.includes(`property="og:url" content="${canonical.href}"`), `Missing Open Graph URL for ${path}`);
+  assert.ok(html.includes(`property="og:image" content="${image.href}"`), `Missing Open Graph image for ${path}`);
+  assert.ok(html.includes(`name="twitter:image" content="${image.href}"`), `Missing Twitter image for ${path}`);
+  const asset = await fetch(new URL(image.pathname, portfolioUrl));
+  assert.equal(asset.status, 200, `Missing share card for ${path}`);
+  assert.match(asset.headers.get("content-type"), /^image\/jpeg/);
+  await asset.body.cancel();
+}
+
+test("serves a canonical URL and share image for the homepage", async () => {
+  await checkShareMetadata(page, "/", "home");
+});
+
 test("renders the approved professional positioning", () => {
   assert.match(page, /Software engineer and CS student at the University of Toronto\./);
   assert.doesNotMatch(
@@ -99,6 +116,7 @@ test("serves a generated page for every project and 404 for unknown ids", async 
     const html = await res.text();
     assert.match(html, /https:\/\/github\.com\/Shmy1234\//);
     assert.match(html, /Status and limits/);
+    await checkShareMetadata(html, `/${id}`, id);
   }
   const missing = await fetch(new URL("/not-a-project", portfolioUrl));
   assert.equal(missing.status, 404);
