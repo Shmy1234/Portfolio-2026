@@ -1,13 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import canvasTexture from "@/assets/canvas-texture.jpg";
-import { AREAS, STATUS_LABEL, type PortfolioProject } from "@/lib/projects";
+import { AREAS, STATUS_LABEL, allProjects, type PortfolioProject } from "@/lib/projects";
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section className="py-10 border-t border-border/70" aria-labelledby={id}>
-      <h2 id={id} className="font-heading text-2xl md:text-[1.75rem] font-semibold text-primary">
+    <section className="py-10 border-t border-border" aria-labelledby={id}>
+      <h2 id={id} className="font-heading text-2xl md:text-[1.75rem] font-semibold text-foreground">
         {title}
       </h2>
       <div className="mt-5">{children}</div>
@@ -21,6 +20,7 @@ const linkClass =
 export function ProjectDetail({ project }: { project: PortfolioProject }) {
   const areaLabel = AREAS.find((area) => area.id === project.area)?.label ?? project.area;
   const { links } = project;
+  const next = allProjects[(allProjects.findIndex((item) => item.id === project.id) + 1) % allProjects.length];
   const extraLinks = [
     { href: links.demo, label: "Live demo" },
     { href: links.video, label: "Video" },
@@ -29,35 +29,24 @@ export function ProjectDetail({ project }: { project: PortfolioProject }) {
 
   return (
     <div className="min-h-screen relative">
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage: `url(${canvasTexture.src})`,
-          backgroundSize: "cover",
-          backgroundAttachment: "fixed",
-          backgroundPosition: "center",
-        }}
-      />
-      <div className="absolute inset-0 pointer-events-none bg-background/85" />
-
-      <div className="relative z-10">
-        <header className="border-b border-border/70 bg-background/95">
-          <div className="mx-auto max-w-4xl px-5 h-14 flex items-center justify-between">
-            <Link href="/" className="font-heading text-lg font-semibold text-primary hover:text-accent transition-colors">
+      <div>
+        <header className="border-b border-border bg-background/90 backdrop-blur-sm">
+          <div className="mx-auto max-w-[1200px] px-5 md:px-12 h-14 flex items-center justify-between">
+            <Link href="/" className="font-heading text-lg font-semibold text-foreground hover:text-accent transition-colors">
               Sahil Regonda
             </Link>
-            <Link href="/#projects" className="text-[15px] text-foreground/80 hover:text-accent transition-colors">
+            <Link href="/#projects" className="text-[15px] text-secondary hover:text-accent transition-colors">
               All projects
             </Link>
           </div>
         </header>
 
-        <main className="mx-auto max-w-4xl px-5 pb-16">
+        <main className="mx-auto max-w-[1200px] px-5 md:px-12 pb-16"><div className="max-w-[56rem]">
           <div className="pt-14 pb-10">
-            <p className="text-[15px] text-muted-foreground">
+            <p className="font-mono text-[13px] text-muted-foreground">
               {areaLabel} · {STATUS_LABEL[project.status]}
             </p>
-            <h1 className="font-heading text-4xl md:text-5xl font-semibold text-primary mt-3">{project.title}</h1>
+            <h1 className="font-heading text-4xl md:text-5xl font-semibold text-foreground mt-3">{project.title}</h1>
             <p className="text-xl text-foreground/90 mt-4 max-w-2xl leading-snug">{project.tagline}</p>
             <p className="flex flex-wrap gap-x-6 gap-y-2 mt-6 text-base">
               <a href={links.repo} target="_blank" rel="noopener noreferrer" className={linkClass}>
@@ -130,7 +119,7 @@ export function ProjectDetail({ project }: { project: PortfolioProject }) {
                       key={result.label}
                       className="grid gap-x-8 gap-y-1 sm:grid-cols-[12rem_1fr] py-4 border-t border-border/60"
                     >
-                      <p className="text-lg font-semibold text-primary tabular-nums leading-snug">{result.value}</p>
+                      <p className="text-lg font-semibold text-foreground tabular-nums leading-snug">{result.value}</p>
                       <div>
                         <p className="text-base text-foreground/85 leading-relaxed">{result.label}</p>
                         <p className="text-sm text-muted-foreground mt-1">
@@ -160,7 +149,15 @@ export function ProjectDetail({ project }: { project: PortfolioProject }) {
           <Section id="status-heading" title="Status and limits">
             <p className="text-base md:text-[17px] text-foreground/85 leading-relaxed max-w-2xl">{project.statusNote}</p>
           </Section>
-        </main>
+
+          <nav className="py-10 border-t border-border" aria-label="Next project">
+            <p className="font-mono text-[13px] text-muted-foreground">Next project</p>
+            <Link href={`/${next.id}`} className="font-heading text-2xl md:text-3xl font-semibold text-foreground hover:text-accent transition-colors">
+              {next.title}
+            </Link>
+            <p className="text-base text-secondary mt-2">{next.tagline}</p>
+          </nav>
+        </div></main>
       </div>
     </div>
   );
