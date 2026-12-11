@@ -1,17 +1,50 @@
 {
   "id": "chipforge",
   "title": "ChipForge",
-  "tagline": "A configurable INT8 accelerator and co-design toolkit, planned to be verified entirely in simulation.",
+  "tagline": "Explore INT8 systolic-array trade-offs with a cycle-stepped simulator, a calibration-gated cost model and a design-space dashboard.",
   "area": "hardware",
   "accent": "#F97316",
-  "stack": ["C", "SystemVerilog", "Python"],
-  "problem": "Embedded AI inference faces strict limits on chip area, energy, memory bandwidth and speed. Choosing hardware configurations by hand can miss better trade-offs.",
-  "highlights": [
-    "Planned: parameterized systolic-array accelerator in SystemVerilog with a C reference runtime for int8 models.",
-    "Planned: bit-exact RTL-versus-C tests using Verilator and cocotb.",
-    "Planned: a cost model calibrated to RTL cycles, driving a design-space search shown on a Pareto chart."
+  "stack": [
+    "Python"
   ],
-  "results": [],
+  "problem": "Choosing an inference accelerator means balancing latency, memory traffic, area and energy, and cheap analytic models are only trustworthy once checked against slower simulation. ChipForge makes that check explicit: its cost model is fitted on a few simulated configurations, tested on held-out ones and refused for ranking when its error is too high.",
+  "highlights": [
+    "Seeded synthetic INT8 network with an integer Python reference and an output-stationary systolic-array simulator with tiling, scratchpad residency and traffic counts.",
+    "Sweeps 48 configurations, extracts the exhaustive Pareto front over cycles, area and energy, and plots a roofline.",
+    "Two-coefficient cost model fitted on 12 configurations and tested on 36 with a 10% error gate; static dashboard with sortable table and keyboard-accessible charts."
+  ],
+  "results": [
+    {
+      "label": "Configurations simulated; Pareto front size over simulated cycles, estimated area and modeled energy (seed 1234, synthetic workload, Python simulator, not RTL)",
+      "value": "48; front 17",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Simulated cycle range across the design space",
+      "value": "259 to 2,076",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Smallest area, 2x2 array with 128 B scratchpad (arbitrary units from a linear estimate)",
+      "value": "1,156 a.u.",
+      "kind": "estimated",
+      "source": "README.md"
+    },
+    {
+      "label": "Lowest energy, 4x16 array with 512 B scratchpad (uncalibrated per-operation constants)",
+      "value": "33,622 pJ",
+      "kind": "modeled",
+      "source": "README.md"
+    },
+    {
+      "label": "Cost model error on 36 held-out configurations, maximum and mean cycle error; the 10% gate refused model-driven ranking",
+      "value": "31.9% and 11.8%",
+      "kind": "modeled",
+      "source": "README.md"
+    }
+  ],
   "links": {
     "repo": "https://github.com/Shmy1234/ChipForge",
     "demo": null,
@@ -19,6 +52,6 @@
     "paper": null
   },
   "media": [],
-  "status": "planned",
-  "statusNote": "Only the README and project setup exist. No code, spec or results yet. Energy figures will be modeled, never measured silicon, and no FPGA or tapeout is planned."
+  "status": "base-version",
+  "statusNote": "Research prototype: the Python core and dashboard run locally with the standard library only. The C runtime, SystemVerilog RTL, cocotb checks, Verilator and Yosys steps are planned and were not run, so there is no bit-exact RTL result and no synthesis result. Cycles come from the Python simulator, the cost model fails its own gate on this space, and the spec is a draft."
 }
