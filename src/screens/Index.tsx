@@ -1,67 +1,42 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { ContactSection } from "@/components/ContactSection";
-import { ScrollRevealIntro } from "@/components/ScrollRevealIntro";
+import { profile } from "@/data/portfolio";
 import canvasTexture from "@/assets/canvas-texture.jpg";
-import { useRef } from "react";
 
 const Index = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const { scrollYProgress } = useScroll();
-
-  // Navbar appears after scrolling past intro
-  const navbarOpacity = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
-  const navbarY = useTransform(scrollYProgress, [0, 0.1], [-100, 0]);
-
-  // Static background style - no theme changes
-  const backgroundStyle = {
-    backgroundImage: `url(${canvasTexture.src})`,
-    backgroundSize: "cover",
-    backgroundAttachment: "fixed",
-    backgroundPosition: "center",
-  };
-
   return (
-    <motion.div
-      ref={containerRef}
-      className="min-h-screen relative overflow-x-clip"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-    >
-      {/* Background layer */}
-      <div className="absolute inset-0" style={backgroundStyle} />
+    <div className="min-h-screen relative overflow-x-clip">
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage: `url(${canvasTexture.src})`,
+          backgroundSize: "cover",
+          backgroundAttachment: "fixed",
+          backgroundPosition: "center",
+        }}
+      />
+      <div className="absolute inset-0 pointer-events-none bg-background/85" />
 
-      {/* Overlay for better text readability */}
-      <div className="absolute inset-0 pointer-events-none bg-background/70" />
-
-      {/* Scroll Reveal Intro */}
-      <ScrollRevealIntro />
-
-      {/* Animated Navbar - appears on scroll */}
-      <motion.div
-        style={{ opacity: navbarOpacity, y: navbarY }}
-        className="fixed top-0 left-0 right-0 z-50"
-      >
-        <Navbar />
-      </motion.div>
-
-      {/* Content */}
       <div className="relative z-10">
+        <Navbar />
         <main>
           <HeroSection />
           <ExperienceSection />
           <ProjectsSection />
           <ContactSection />
         </main>
+        <footer className="border-t border-border/70">
+          <p className="mx-auto max-w-4xl px-5 py-8 text-sm text-muted-foreground">
+            {profile.name}, {profile.location}
+          </p>
+        </footer>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
