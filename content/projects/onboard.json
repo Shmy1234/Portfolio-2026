@@ -1,26 +1,56 @@
 {
   "id": "onboard",
   "title": "Onboard",
-  "tagline": "Evidence-first onboarding briefs for unfamiliar repositories, with every claim cited.",
+  "tagline": "Ask an unfamiliar repository how to get started and get answers that cite file, line and commit, or no answer at all.",
   "area": "product",
   "accent": "#38BDF8",
-  "stack": ["Python", "SQLite"],
-  "problem": "Contributing to an unfamiliar open-source project means learning its architecture, setting up its environment and following its conventions. General-purpose coding agents can read source code but usually lack a repository's contribution rules and decision history.",
+  "stack": [
+    "Python",
+    "SQLite",
+    "TypeScript",
+    "React",
+    "Vite"
+  ],
+  "problem": "A new contributor cannot quickly tell how to set a project up, which rules apply to a pull request or where to begin, and summaries not tied to the source cannot be trusted. Onboard extracts evidence deterministically, answers only from that evidence and abstains when there is none.",
   "highlights": [
-    "Deterministic analysis produces cited evidence; a brief builder rejects any statement that has no citation to file, line and commit.",
-    "Evidence is stored in SQLite keyed by repository and commit, so the same commit gives the same evidence.",
-    "Gold-answer evaluation scores setup steps and contribution rules against hand-written answers."
+    "Extracts setup commands, contribution rules, directories and TODO markers from a local folder at a commit, stored in SQLite so the same commit gives the same evidence.",
+    "Builds a four-section brief that rejects statements without a citation, and answers free-text questions with ranked, cited evidence or abstains.",
+    "React web app with cited answers, a source excerpt panel, a per-commit onboarding checklist, an evidence browser and an evaluation view. No model is called and nothing touches the network."
   ],
   "results": [
     {
-      "label": "Fixture gold evaluation: setup and contribution-rule precision and recall (one hand-written fixture, not a benchmark)",
-      "value": "1.0 / 1.0 and 1.0 / 1.0",
+      "label": "Question answering on 2 hand-written fixture repos (14 answerable, 4 unanswerable questions): recall of expected citations. Weights were tuned on these same questions, so this is optimistic and not a benchmark",
+      "value": "0.79",
       "kind": "measured",
-      "source": "PROGRESS.md"
+      "source": "README.md"
     },
     {
-      "label": "Backend tests passing, run locally",
-      "value": "31",
+      "label": "Same run: precision of cited locations, one value per fixture",
+      "value": "0.65 and 0.66",
+      "kind": "measured",
+      "source": "README.md"
+    },
+    {
+      "label": "Same run: abstention on unanswerable questions",
+      "value": "1.00",
+      "kind": "measured",
+      "source": "README.md"
+    },
+    {
+      "label": "Lexical-overlap-only ablation: recall and precision",
+      "value": "0.29 and 0.29",
+      "kind": "measured",
+      "source": "README.md"
+    },
+    {
+      "label": "Brief setup steps and contribution rules against gold on one fixture: precision and recall",
+      "value": "1.0 and 1.0",
+      "kind": "measured",
+      "source": "README.md"
+    },
+    {
+      "label": "Tests passing locally",
+      "value": "46 Python, 4 Vitest",
       "kind": "measured",
       "source": "PROGRESS.md"
     }
@@ -32,6 +62,6 @@
     "paper": null
   },
   "media": [],
-  "status": "base-version",
-  "statusNote": "Base slice works on a local folder through a CLI. The TypeScript service, web app, GitHub fetching, 8-repository benchmark, Electron app and Expo viewer are not built. Spec is a draft pending owner approval."
+  "status": "working-app",
+  "statusNote": "v0.1 slice with a CLI and web app on local folders; spec is a draft pending owner approval. Not built: GitHub fetching, the 8-repository benchmark, model summaries, Electron and Expo apps. Light theme, mobile width and axe checks were not run."
 }
