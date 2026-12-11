@@ -8,9 +8,10 @@ const page = await response.text();
 
 async function checkShareMetadata(html, path, card) {
   const canonical = new URL(path, "https://sahilregonda.com");
+  const canonicalUrl = canonical.pathname === "/" ? canonical.origin : canonical.href;
   const image = new URL(`/social/${card}.jpg`, canonical);
-  assert.ok(html.includes(`rel="canonical" href="${canonical.href}"`), `Missing canonical URL for ${path}`);
-  assert.ok(html.includes(`property="og:url" content="${canonical.href}"`), `Missing Open Graph URL for ${path}`);
+  assert.ok(html.includes(`rel="canonical" href="${canonicalUrl}"`), `Missing canonical URL for ${path}`);
+  assert.ok(html.includes(`property="og:url" content="${canonicalUrl}"`), `Missing Open Graph URL for ${path}`);
   assert.ok(html.includes(`property="og:image" content="${image.href}"`), `Missing Open Graph image for ${path}`);
   assert.ok(html.includes(`name="twitter:image" content="${image.href}"`), `Missing Twitter image for ${path}`);
   const asset = await fetch(new URL(image.pathname, portfolioUrl));
