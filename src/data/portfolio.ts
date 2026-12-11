@@ -60,7 +60,7 @@ export const profile = {
   github: "https://github.com/Shmy1234",
   tagline: "Software engineer · University of Toronto",
   intro:
-    "I'm a CS student at U of T (May 2028) and an AI engineer intern at Seagulls Labs. Before that I interned at Applied Optimal, Inclusifai and PashMotors.",
+    "I'm an AI engineer intern at Seagulls Labs. Before that I interned at Applied Optimal, Inclusifai and PashMotors, mostly on full-stack product work.",
   about: [] as string[],
   availability: "Looking for software and AI internships in 2027.",
   skillCategories: [
