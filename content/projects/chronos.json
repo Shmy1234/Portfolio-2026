@@ -1,17 +1,49 @@
 {
   "id": "chronos",
   "title": "Chronos",
-  "tagline": "A deterministic market-replay and matching engine with explicit execution assumptions, planned in C++.",
+  "tagline": "Replay one market and see how execution assumptions change a strategy's simulated P&L.",
   "area": "systems",
   "accent": "#FACC15",
-  "stack": ["C++", "CMake", "Python"],
-  "problem": "Ordinary backtesting engines often assume unrealistic fills or instant execution, which can lead to misleading conclusions about trading strategies. Researchers need replay that makes those assumptions explicit.",
-  "highlights": [
-    "Planned: price-time priority order books with fixed-point prices and bit-identical deterministic replay.",
-    "Planned: latency and queue-position fill models to compare optimistic, realistic and pessimistic outcomes.",
-    "Planned: Python strategy API through pybind11. Synthetic or lawful data only; no live trading."
+  "stack": [
+    "Python",
+    "C++",
+    "pybind11",
+    "TypeScript",
+    "React",
+    "Vite"
   ],
-  "results": [],
+  "problem": "A backtest that assumes immediate execution and favorable queue position can tell a different story from one that waits behind resting orders. Chronos holds market events and strategy constant and changes only the execution assumptions, without treating hypothetical fills as exchange history.",
+  "highlights": [
+    "Deterministic price-time matching (limit, market, IOC, cancel, modify) on integer ticks and lots, with stable book hashing and a seeded synthetic order-flow generator.",
+    "Three virtual fill models with latency, arrival-sequence and queue-volume assumptions, driven by a Python Strategy protocol.",
+    "React replay dashboard with timeline, depth ladder, trade tape and JSON import and export; C++ matching sources and a pybind11 adapter are included but uncompiled locally."
+  ],
+  "results": [
+    {
+      "label": "Seed 7, 8,000 synthetic events: optimistic model (0 us latency, modeled), fills and P&L in ticks x lots",
+      "value": "943 fills, P&L 248",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Same run: realistic model (100 us latency, modeled)",
+      "value": "187 fills, P&L -627",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Same run: pessimistic model (500 us latency, modeled)",
+      "value": "348 fills, P&L -1055",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Python tests passing locally (one optional native test skipped), and browser tests including axe AA in both themes",
+      "value": "48 and 7",
+      "kind": "measured",
+      "source": "PROGRESS.md"
+    }
+  ],
   "links": {
     "repo": "https://github.com/Shmy1234/Chronos",
     "demo": null,
@@ -19,6 +51,6 @@
     "paper": null
   },
   "media": [],
-  "status": "planned",
-  "statusNote": "Only the README and project setup exist. No code, spec or results yet. No claim of trading profitability will be made from replay."
+  "status": "working-app",
+  "statusNote": "Synthetic single-instrument data only: no exchange sample, fees, market impact or live trading, and no profitability claim. The C++ book and pybind11 module have never been compiled locally, so there is no native performance claim. The dashboard is browser-only; Electron and hosting are not built, and the spec is a draft."
 }
