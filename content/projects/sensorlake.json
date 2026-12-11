@@ -1,7 +1,7 @@
 {
   "id": "sensorlake",
   "title": "SensorLake",
-  "tagline": "Extract aligned training windows from robot recordings without decoding the whole file.",
+  "tagline": "Pulls time-aligned training data out of robot recordings without decoding the whole file.",
   "area": "systems",
   "accent": "#818CF8",
   "stack": [
@@ -11,7 +11,7 @@
     "React",
     "Python"
   ],
-  "problem": "Camera frames, IMU samples and point clouds arrive at different rates on clocks that disagree. SensorLake indexes an MCAP recording once, selects only the chunks a window needs and returns an Arrow table with explicit gaps, frame reuse and I/O accounting.",
+  "problem": "Cameras, IMUs and lidar record at different rates on clocks that disagree. SensorLake indexes an MCAP recording once, reads only the chunks a time window needs and returns an Arrow table that marks gaps and reused frames.",
   "highlights": [
     "Rust engine with a seeded recording generator (JPEG camera, JSON IMU, XYZI lidar, zstd, CRCs), a deterministic temporal index and selective chunk reads.",
     "Nearest and bounded linear alignment with per-topic clock offsets, explicit missing values and reported frame reuse; Arrow IPC output plus a JSON I/O report.",
