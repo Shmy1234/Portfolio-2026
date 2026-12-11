@@ -2,6 +2,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink, Globe, ChevronDown, Github } from "lucide-react";
 import { useState } from "react";
 import { projects, Project } from "@/data/portfolio";
+import { allProjects } from "@/lib/projects";
+import { ProjectCard } from "@/components/projects/ProjectCard";
 
 const CATEGORY_LABEL: Record<Project["category"], string> = {
   ai: "AI Engineering",
@@ -11,10 +13,11 @@ const CATEGORY_LABEL: Record<Project["category"], string> = {
 };
 
 export function ProjectsSection() {
+  const earlier = projects.filter((project) => !allProjects.some((item) => item.id === project.id));
+
   return (
     <section id="projects" className="py-12 scroll-mt-nav relative">
       <div className="container mx-auto px-4">
-        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -26,35 +29,57 @@ export function ProjectsSection() {
             Projects
           </h2>
           <p className="font-body text-muted-foreground mt-4 max-w-2xl mx-auto">
-            Built end to end, from model training through to the deployed interface.
+            Things I have built recently. Each one links to its source code and a page with
+            screenshots, results and what it does not do yet.
           </p>
         </motion.div>
 
-        {/* Projects Grid */}
-        <div className="flex flex-wrap justify-center gap-6 max-w-6xl mx-auto">
-          {projects.map((project, index) => (
+        <div id="builds" className="flex flex-wrap justify-center gap-6 max-w-6xl mx-auto scroll-mt-nav">
+          {allProjects.map((project, index) => (
             <motion.div
               key={project.id}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              transition={{ duration: 0.5, delay: (index % 2) * 0.1 }}
               className="w-full lg:w-[calc(50%-12px)]"
             >
               <ProjectCard project={project} />
             </motion.div>
           ))}
         </div>
+
+        {earlier.length > 0 && (
+          <>
+            <h3 className="font-heading text-2xl md:text-3xl font-semibold text-primary text-center mt-16 mb-8">
+              Earlier projects
+            </h3>
+            <div className="flex flex-wrap justify-center gap-6 max-w-6xl mx-auto">
+              {earlier.map((project, index) => (
+                <motion.div
+                  key={project.id}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.5, delay: (index % 2) * 0.1 }}
+                  className="w-full lg:w-[calc(50%-12px)]"
+                >
+                  <EarlierProjectCard project={project} />
+                </motion.div>
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </section>
   );
 }
 
-interface ProjectCardProps {
+interface EarlierProjectCardProps {
   project: Project;
 }
 
-function ProjectCard({ project }: ProjectCardProps) {
+function EarlierProjectCard({ project }: EarlierProjectCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const hasHighlights = !!project.highlights?.length;
 
@@ -64,7 +89,6 @@ function ProjectCard({ project }: ProjectCardProps) {
       className="painted-card oil-frame h-full flex flex-col"
     >
       <div className="p-5 flex flex-col flex-1">
-        {/* Title row */}
         <div className="flex items-baseline justify-between gap-3 mb-1">
           <h3 className="font-heading text-xl font-semibold text-primary">
             {project.title}
@@ -76,13 +100,9 @@ function ProjectCard({ project }: ProjectCardProps) {
             <span className="text-xs text-muted-foreground">{project.year}</span>
           </div>
         </div>
-
-        {/* Blurb */}
         <p className="font-body text-sm text-accent italic mb-3">
           {project.blurb}
         </p>
-
-        {/* Metrics */}
         {project.metrics && project.metrics.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-4">
             {project.metrics.map((metric) => (
@@ -100,8 +120,6 @@ function ProjectCard({ project }: ProjectCardProps) {
             ))}
           </div>
         )}
-
-        {/* Description */}
         <div className="space-y-2.5 mb-3">
           {project.description.split("\n\n").map((paragraph) => (
             <p
@@ -112,8 +130,6 @@ function ProjectCard({ project }: ProjectCardProps) {
             </p>
           ))}
         </div>
-
-        {/* Highlights */}
         {hasHighlights && (
           <>
             <AnimatePresence initial={false}>
@@ -154,8 +170,6 @@ function ProjectCard({ project }: ProjectCardProps) {
             </button>
           </>
         )}
-
-        {/* Tags */}
         <div className="flex flex-wrap gap-1.5 mb-4 mt-auto">
           {project.tags.map((tag) => (
             <span
@@ -166,8 +180,6 @@ function ProjectCard({ project }: ProjectCardProps) {
             </span>
           ))}
         </div>
-
-        {/* Links */}
         <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-border">
           {project.github ? (
             <a
