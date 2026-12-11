@@ -1,7 +1,7 @@
 {
   "id": "chronos",
   "title": "Chronos",
-  "tagline": "Replay one market and see how execution assumptions change a strategy's simulated P&L.",
+  "tagline": "Replays the same market under different execution assumptions to show how each one changes a strategy's simulated P&L.",
   "area": "systems",
   "accent": "#FACC15",
   "stack": [
@@ -12,7 +12,7 @@
     "React",
     "Vite"
   ],
-  "problem": "A backtest that assumes immediate execution and favorable queue position can tell a different story from one that waits behind resting orders. Chronos holds market events and strategy constant and changes only the execution assumptions, without treating hypothetical fills as exchange history.",
+  "problem": "A backtest that assumes every order fills instantly can look very different from one where orders wait in line. Chronos keeps the market data and the strategy fixed and changes only how fills are modeled. Simulated fills are never treated as real exchange history.",
   "highlights": [
     "Deterministic price-time matching (limit, market, IOC, cancel, modify) on integer ticks and lots, with stable book hashing and a seeded synthetic order-flow generator.",
     "Three virtual fill models with latency, arrival-sequence and queue-volume assumptions, driven by a Python Strategy protocol.",
