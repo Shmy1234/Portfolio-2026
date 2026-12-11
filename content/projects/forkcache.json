@@ -1,7 +1,7 @@
 {
   "id": "forkcache",
   "title": "Forkcache",
-  "tagline": "A CPU simulation lab for deciding which KV-cache blocks branching agents should keep, swap or rebuild.",
+  "tagline": "A simulator for deciding which KV-cache blocks to keep, swap or recompute when AI agents branch.",
   "area": "systems",
   "accent": "#A78BFA",
   "stack": [
@@ -11,7 +11,7 @@
     "React",
     "Vite"
   ],
-  "problem": "Agent branches sit idle during tool calls while their KV state occupies memory, so choosing what to retain, swap or recompute is hard. Forkcache compares lifecycle-aware retention with LRU, shared-prefix caching and a recompute-versus-swap heuristic on the same synthetic workloads and modeled device costs, with no GPU.",
+  "problem": "While an agent waits on a tool call, its KV cache still takes up memory. Forkcache compares four ways to handle that memory (lifecycle-aware retention, LRU, shared-prefix caching and a recompute-or-swap rule) on the same synthetic workloads. Device costs are modeled; no GPU is involved.",
   "highlights": [
     "Seeded Python trace generator feeds a C++ event simulator with memory budgets, shared prefixes, bounded host swap and restore costs.",
     "Four policies compared over 10 paired seeds per budget with t-based 95% confidence intervals.",
