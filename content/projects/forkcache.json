@@ -1,20 +1,50 @@
 {
   "id": "forkcache",
   "title": "Forkcache",
-  "tagline": "Branch-lifetime-aware KV-cache scheduling for agent workloads, studied in a trace-driven simulator.",
+  "tagline": "A CPU simulation lab for deciding which KV-cache blocks branching agents should keep, swap or rebuild.",
   "area": "systems",
   "accent": "#A78BFA",
-  "stack": ["C++", "CMake", "Python"],
-  "problem": "AI agents fork reasoning branches, pause for tools and later resume, so choosing which KV-cache blocks to keep is hard. Recomputing useful blocks wastes compute, while keeping blocks that are never reused wastes accelerator memory.",
+  "stack": [
+    "C++",
+    "Python",
+    "TypeScript",
+    "React",
+    "Vite"
+  ],
+  "problem": "Agent branches sit idle during tool calls while their KV state occupies memory, so choosing what to retain, swap or recompute is hard. Forkcache compares lifecycle-aware retention with LRU, shared-prefix caching and a recompute-versus-swap heuristic on the same synthetic workloads and modeled device costs, with no GPU.",
   "highlights": [
-    "Seeded trace generator for branching agent workloads, with a trace format, parser and validation.",
-    "Simulator with memory budget, branch, pause and resume events, and modeled swap and recompute costs.",
-    "Compares LRU, prefix, recompute-versus-swap heuristic and lifecycle-aware policies, with paired differences and 95% intervals."
+    "Seeded Python trace generator feeds a C++ event simulator with memory budgets, shared prefixes, bounded host swap and restore costs.",
+    "Four policies compared over 10 paired seeds per budget with t-based 95% confidence intervals.",
+    "React lab replays recorded simulations with a memory chart, branch phases, time scrubber, shareable URLs and JSON import and export."
   ],
   "results": [
     {
-      "label": "Python tests, ruff and mypy --strict passing, run locally (C++ not compiled locally; first compile happens in Linux CI)",
-      "value": "45 tests",
+      "label": "Memory-pressure setup, LRU goodput (mean +/- 95% half-width over 10 seeds; synthetic traces, assumed costs)",
+      "value": "97.81 +/- 8.80 tokens/s",
+      "kind": "modeled",
+      "source": "README.md"
+    },
+    {
+      "label": "Memory-pressure setup, lifecycle-aware goodput (the interval overlaps the LRU one; the README also gives paired differences)",
+      "value": "103.30 +/- 8.82 tokens/s",
+      "kind": "modeled",
+      "source": "README.md"
+    },
+    {
+      "label": "Memory-pressure setup, recomputed tokens, LRU versus lifecycle-aware",
+      "value": "116064 vs 5570",
+      "kind": "modeled",
+      "source": "README.md"
+    },
+    {
+      "label": "Low-pressure control: all four policies give the same goodput",
+      "value": "103.81 tokens/s",
+      "kind": "modeled",
+      "source": "README.md"
+    },
+    {
+      "label": "Tests passing locally: Python, and C++ CTest checks (Release build with Clang via Zig)",
+      "value": "45 and 28",
       "kind": "measured",
       "source": "PROGRESS.md"
     }
@@ -26,6 +56,6 @@
     "paper": null
   },
   "media": [],
-  "status": "base-version",
-  "statusNote": "No policy result is reported yet: every cost is modeled, never measured, and the hypothesis is untested. The default memory budget is a guess. C++ code and tests are unverified locally. pybind11 module and web timeline are not built."
+  "status": "working-app",
+  "statusNote": "Every performance number is modeled from synthetic traces and assumed costs, never measured on a GPU. One serial compute server and one swap link; no batching or fitted production workloads. pybind11, Parquet and real-GPU validation are future work; spec is a draft pending owner approval."
 }
