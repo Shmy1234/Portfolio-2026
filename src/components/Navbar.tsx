@@ -1,166 +1,58 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Linkedin, Github, Mail } from "lucide-react";
-import { profile } from "@/data/portfolio";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { name: "About", href: "#about" },
   { name: "Experience", href: "#experience" },
   { name: "Projects", href: "#projects" },
   { name: "Contact", href: "#contact" },
 ];
 
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const handleNavClick = (href: string) => {
-    setIsMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header
-      className={`transition-all duration-300 ${
-        isScrolled ? "navbar-glass shadow-lg" : "bg-transparent"
-      }`}
-    >
-      <nav className="container mx-auto px-4 py-3 flex items-center justify-between">
-        {/* Left: Monogram */}
-        <a
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-          className="font-heading text-xl font-bold text-primary hover:text-accent transition-colors px-2"
-          aria-label="Back to top"
-        >
-          SR
+    <header className="sticky top-0 z-50 bg-background/95 border-b border-border/70">
+      <nav className="mx-auto max-w-4xl px-5 h-14 flex items-center justify-between" aria-label="Main">
+        <a href="#about" className="font-heading text-lg font-semibold text-primary hover:text-accent transition-colors">
+          Sahil Regonda
         </a>
 
-        {/* Center: Nav Links (Desktop) */}
-        <ul className="hidden lg:flex items-center gap-6">
+        <ul className="hidden sm:flex items-center gap-7">
           {navLinks.map((link) => (
             <li key={link.name}>
-              <button
-                onClick={() => handleNavClick(link.href)}
-                className="font-body text-sm font-medium text-foreground/80 hover:text-accent transition-colors relative group"
-              >
+              <a href={link.href} className="text-[15px] text-foreground/80 hover:text-accent transition-colors">
                 {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-paint-gold group-hover:w-full transition-all duration-300" />
-              </button>
+              </a>
             </li>
           ))}
         </ul>
 
-        {/* Right: Social Icons */}
-        <div className="flex items-center gap-3">
-          <div className="hidden md:flex items-center gap-2">
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-full bg-card hover:bg-muted transition-colors group"
-              aria-label="LinkedIn"
-            >
-              <Linkedin className="w-4 h-4 text-paint-navy group-hover:text-paint-teal transition-colors" />
-            </a>
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-full bg-card hover:bg-muted transition-colors group"
-              aria-label="GitHub"
-            >
-              <Github className="w-4 h-4 text-paint-navy group-hover:text-paint-teal transition-colors" />
-            </a>
-            <a
-              href={`mailto:${profile.email}`}
-              className="p-2 rounded-full bg-card hover:bg-muted transition-colors group"
-              aria-label="Email"
-            >
-              <Mail className="w-4 h-4 text-paint-navy group-hover:text-paint-teal transition-colors" />
-            </a>
-          </div>
-
-          {/* Mobile Menu Toggle */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg bg-card hover:bg-muted transition-colors"
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? (
-              <X className="w-5 h-5 text-foreground" />
-            ) : (
-              <Menu className="w-5 h-5 text-foreground" />
-            )}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+          className="sm:hidden -mr-2 p-2 text-foreground"
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
+        >
+          {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
       </nav>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden navbar-glass border-t border-border"
-          >
-            <ul className="container mx-auto px-4 py-4 flex flex-col gap-3">
-              {navLinks.map((link) => (
-                <li key={link.name}>
-                  <button
-                    onClick={() => handleNavClick(link.href)}
-                    className="w-full text-left font-body text-base font-medium text-foreground/80 hover:text-accent transition-colors py-2"
-                  >
-                    {link.name}
-                  </button>
-                </li>
-              ))}
-              <li className="flex items-center gap-4 pt-2 border-t border-border">
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-muted hover:bg-card transition-colors"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin className="w-5 h-5 text-paint-navy" />
-                </a>
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-muted hover:bg-card transition-colors"
-                  aria-label="GitHub"
-                >
-                  <Github className="w-5 h-5 text-paint-navy" />
-                </a>
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="p-2 rounded-full bg-muted hover:bg-card transition-colors"
-                  aria-label="Email"
-                >
-                  <Mail className="w-5 h-5 text-paint-navy" />
-                </a>
-              </li>
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {isOpen && (
+        <ul className="sm:hidden mx-auto max-w-4xl px-5 pb-3 flex flex-col">
+          {navLinks.map((link) => (
+            <li key={link.name}>
+              <a
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className="block py-2.5 text-base text-foreground/85 hover:text-accent"
+              >
+                {link.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </header>
   );
 }
