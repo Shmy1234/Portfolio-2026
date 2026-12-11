@@ -1,28 +1,50 @@
 {
   "id": "axiom",
   "title": "Axiom",
-  "tagline": "Budgeted experiment selection that tells competing scientific laws apart, and abstains when it cannot.",
+  "tagline": "Choose the next experiment, fit competing scientific laws and see when confidence is misplaced.",
   "area": "ai-ml",
   "accent": "#FBBF24",
-  "stack": ["Python", "NumPy", "SciPy"],
-  "problem": "Many different equations can explain the same observations, so fitting an equation does not establish which underlying law is correct. Experiments are costly and noisy, so choosing which one to run next matters as much as the fit.",
+  "stack": [
+    "Python",
+    "NumPy",
+    "SciPy"
+  ],
+  "problem": "Different equations can explain the same noisy measurements, and experiments cost money and time. Axiom makes the loop of choosing an experiment, fitting candidate laws and deciding or abstaining inspectable on seeded simulators.",
   "highlights": [
-    "Simulated dynamical-system environments (damped oscillator, population growth, predator-prey) with measurement budgets and noise.",
-    "Hypothesis libraries fit by least squares with a posterior over competing laws, and an explicit abstain decision.",
-    "Selectors compared: random, space-filling, query-by-committee and expected information gain, with Wilson and mean intervals."
+    "Damped oscillator, population growth and predator-prey environments with budget accounting, seeded noise and held-out equation families.",
+    "Bounded log-space fitting with BIC posterior weights, a posterior-threshold decision, and random, space-filling, query-by-committee and expected-information-gain selectors.",
+    "One command builds an offline HTML dashboard with selector intervals, run replays against hidden truth and an outcomes table."
   ],
   "results": [
     {
-      "label": "Smoke benchmark run time on a laptop (the full benchmark has not been run)",
-      "value": "about 1.4 s",
-      "kind": "measured",
-      "source": "PROGRESS.md"
+      "label": "Growth demo, seeds 0 to 3, budget 9, development episodes: laws identified by expected information gain and by random selection (8 episodes each; Wilson intervals 30.6% to 86.3%)",
+      "value": "5/8 each",
+      "kind": "simulated",
+      "source": "README.md"
     },
     {
-      "label": "Easy predator-prey episode run time on a laptop",
-      "value": "7 to 12 s each",
+      "label": "Same run: space-filling and query-by-committee, laws identified (interval 21.5% to 78.5%)",
+      "value": "4/8 each",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Same run: held-out abstentions for every selector (95% interval 0.0% to 49.0%); every selector claimed a candidate on all held-out episodes",
+      "value": "0/4",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Growth demo run time on a laptop",
+      "value": "9.7 s",
       "kind": "measured",
-      "source": "PROGRESS.md"
+      "source": "README.md"
+    },
+    {
+      "label": "Predator-prey demo run time on a laptop (single seed)",
+      "value": "248 s",
+      "kind": "measured",
+      "source": "README.md"
     }
   ],
   "links": {
@@ -32,6 +54,6 @@
     "paper": null
   },
   "media": [],
-  "status": "in-progress",
-  "statusNote": "Milestone 1 (damped oscillator) is done. Milestone 2 is a stack of pull requests awaiting owner merge. No discovery result is reported yet; novelty has not been established by a prior-art review."
+  "status": "working-app",
+  "statusNote": "The identification intervals overlap, so these runs establish no difference between selectors. Candidate libraries are fixed; symbolic law generation and a structure-robust selector are research work. The full benchmark has not been run, and dashboard accessibility was not checked."
 }
