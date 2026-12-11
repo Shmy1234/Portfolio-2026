@@ -42,5 +42,17 @@
     "/projects/dropqueue/results-mobile.png"
   ],
   "status": "in-progress",
-  "statusNote": "Fairness results model latency groups, not real customers. Database fault and load results must be generated against PostgreSQL; no oversell, fault-tolerance or latency claim is made here. Payments are simulated, and per-drop row locking bounds throughput by transaction latency. The customer page, TypeScript SDK and hosting remain future work."
+  "statusNote": "Fairness results model latency groups, not real customers. Database fault and load results must be generated against PostgreSQL; no oversell, fault-tolerance or latency claim is made here. Payments are simulated, and per-drop row locking bounds throughput by transaction latency. The customer page, TypeScript SDK and hosting remain future work.",
+  "architecture": "HTTP routes handle entry tokens, simulated payment webhooks and operator requests. Application use cases apply the lottery and state transitions, with each change committed in a PostgreSQL transaction. A separate harness drives load and faults and reads audit views for its reports.",
+  "reproduction": {
+    "prerequisites": "From the repository root in Windows PowerShell, with Rust, Node.js 20 or later and a PostgreSQL 16 server where you can create databases. Set DATABASE_URL to your local connection string.",
+    "commands": [
+      ".\\scripts\\demo.ps1"
+    ],
+    "outcome": "The script builds the service, generates the harness reports and opens the dashboard with a drop seeded with simulated customers."
+  },
+  "captions": {
+    "results-dark.png": "The harness results view in the dark theme.",
+    "results-mobile.png": "The harness results view in the mobile layout."
+  }
 }

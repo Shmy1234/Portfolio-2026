@@ -68,5 +68,19 @@
     "/projects/chipforge/dashboard-mobile.png"
   ],
   "status": "base-version",
-  "statusNote": "Research prototype: the Python simulator and dashboard run locally. On the default bus-aligned workload the improved model matches the Python simulator; the non-aligned workload exposes a non-zero residual. Neither comparison validates RTL or hardware. C runtime, SystemVerilog RTL, cocotb, Verilator and Yosys integration remain planned; area and energy are placeholder estimates and models, with no synthesis result."
+  "statusNote": "Research prototype: the Python simulator and dashboard run locally. On the default bus-aligned workload the improved model matches the Python simulator; the non-aligned workload exposes a non-zero residual. Neither comparison validates RTL or hardware. C runtime, SystemVerilog RTL, cocotb, Verilator and Yosys integration remain planned; area and energy are placeholder estimates and models, with no synthesis result.",
+  "architecture": "A seeded generator supplies synthetic workloads to an integer reference and a cycle-stepped array simulator. Simulated cycles and traffic feed a cost model, which ranks designs only when it passes the held-out error gate. The report drives the static dashboard.",
+  "reproduction": {
+    "prerequisites": "From the repository root in Windows PowerShell, with Python 3.11 or later:",
+    "commands": [
+      "py -3 -m venv .venv",
+      "& .\\.venv\\Scripts\\python.exe -m pip install -e .",
+      "& .\\.venv\\Scripts\\python.exe -m chipforge demo"
+    ],
+    "outcome": "The demo simulates the design space, writes the dashboard files and opens the page. Add --no-open to generate the files without opening a browser."
+  },
+  "captions": {
+    "dashboard-desktop-dark.png": "The design-space dashboard shows the selected configuration, roofline and calibration diagnostics.",
+    "dashboard-mobile.png": "The design-space dashboard in the mobile layout."
+  }
 }

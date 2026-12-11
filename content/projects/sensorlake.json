@@ -48,5 +48,17 @@
     "/projects/sensorlake/overview-mobile.png"
   ],
   "status": "working-app",
-  "statusNote": "One generated seed on one machine, not the multi-seed protocol in the spec. Peak memory and cold-cache performance are unmeasured, and the baseline shares alignment code with the engine. Desktop/mobile layouts and keyboard navigation were checked; automated axe and full assistive-technology audits remain unrun. A Python SDK, licensed public recording and notebook remain future work."
+  "statusNote": "One generated seed on one machine, not the multi-seed protocol in the spec. Peak memory and cold-cache performance are unmeasured, and the baseline shares alignment code with the engine. Desktop/mobile layouts and keyboard navigation were checked; automated axe and full assistive-technology audits remain unrun. A Python SDK, licensed public recording and notebook remain future work.",
+  "architecture": "The Rust CLI generates a seeded MCAP recording, indexes it and reads only the chunks needed for a query. The core aligns and interpolates samples before the store writes Arrow output. The browser inspector uses exported JSON to estimate alignment and can hand a query back to the CLI.",
+  "reproduction": {
+    "prerequisites": "From the repository root, with a stable Rust toolchain, a native linker and Node.js 22.12 or later:",
+    "commands": [
+      "node demo.mjs"
+    ],
+    "outcome": "The launcher builds the CLI, generates and indexes a recording, writes Arrow query output, runs the benchmark and opens the viewer. Use --viewer-only for the checked-in demo data."
+  },
+  "captions": {
+    "overview-dark.png": "The recording overview shows topic timelines, a selected window, estimated alignment coverage and measured latency.",
+    "overview-mobile.png": "The mobile recording overview with tabbed navigation."
+  }
 }

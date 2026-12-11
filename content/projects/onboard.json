@@ -60,5 +60,20 @@
     "/projects/onboard/ask-mobile.png"
   ],
   "status": "working-app",
-  "statusNote": "A CLI and web app for local folders with deterministic, citation-checked answers. Retrieval weights were tuned on the same small fixture question set, so these are mechanics checks. GitHub fetching, a held-out 8-repository benchmark, model summaries, Electron and Expo remain future work. The research spec and owner-authored acceptance suite remain pending."
+  "statusNote": "A CLI and web app for local folders with deterministic, citation-checked answers. Retrieval weights were tuned on the same small fixture question set, so these are mechanics checks. GitHub fetching, a held-out 8-repository benchmark, model summaries, Electron and Expo remain future work. The research spec and owner-authored acceptance suite remain pending.",
+  "architecture": "Repository extraction writes file evidence into SQLite. The brief builder checks citations against that store, and the question-answering path ranks evidence before returning cited answers. An exported JSON bundle powers the React demo, where the TypeScript retriever is checked against the Python implementation.",
+  "reproduction": {
+    "prerequisites": "From the repository root in Windows PowerShell, with Python and npm available:",
+    "commands": [
+      "python -m venv .venv",
+      ".venv\\Scripts\\python.exe -m pip install -r requirements-dev.txt",
+      ".venv\\Scripts\\python.exe -m pip install -e .",
+      ".\\demo.ps1"
+    ],
+    "outcome": "The script regenerates data and evaluation results from the fixture repositories, then starts the web app. On macOS or Linux, use the README’s shell setup and ./demo.sh."
+  },
+  "captions": {
+    "ask-dark.png": "The Ask view shows a cited answer beside the source excerpt.",
+    "ask-mobile.png": "The Ask view in the mobile layout."
+  }
 }

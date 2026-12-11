@@ -38,7 +38,7 @@ for (const file of files) {
   test(`${file} parses and has the required fields`, () => {
     const project = JSON.parse(readFileSync(path.join(dir, file), "utf8"));
     assert.equal(project.id, file.replace(/\.json$/, ""));
-    for (const key of ["title", "tagline", "problem", "statusNote"]) {
+    for (const key of ["title", "tagline", "problem", "statusNote", "architecture"]) {
       assert.ok(nonEmpty(project[key]), `${key} must be a non-empty string`);
     }
     assert.ok(areas.includes(project.area), `area must be one of ${areas}`);
@@ -50,7 +50,11 @@ for (const file of files) {
     for (const image of project.media) {
       assert.match(image, new RegExp(`^/projects/${project.id}/[a-z0-9-]+\\.png$`));
       assert.ok(existsSync(path.join(dir, "..", "..", "public", image)), `Missing screenshot ${image}`);
+      assert.ok(nonEmpty(project.captions[path.basename(image)]), `Missing caption for ${image}`);
     }
+    const { prerequisites, commands, outcome } = project.reproduction;
+    assert.ok(nonEmpty(prerequisites) && nonEmpty(outcome));
+    assert.ok(Array.isArray(commands) && commands.length > 0 && commands.every(nonEmpty));
     assert.ok(Array.isArray(project.results));
     for (const result of project.results) {
       assert.ok(nonEmpty(result.label) && nonEmpty(result.value) && nonEmpty(result.source));

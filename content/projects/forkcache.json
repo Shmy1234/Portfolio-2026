@@ -54,5 +54,17 @@
     "/projects/forkcache/dashboard-mobile.png"
   ],
   "status": "working-app",
-  "statusNote": "Every performance number is modeled from synthetic traces and assumed costs, never measured on a GPU. One serial compute server and one swap link; no batching or fitted production workloads. pybind11, Parquet and real-GPU validation are future work; spec is a draft pending owner approval."
+  "statusNote": "Every performance number is modeled from synthetic traces and assumed costs, never measured on a GPU. One serial compute server and one swap link; no batching or fitted production workloads. pybind11, Parquet and real-GPU validation are future work; spec is a draft pending owner approval.",
+  "architecture": "A Python generator produces seeded branch and decode traces. A C++ simulator replays those traces under different memory budgets and retention policies. Python aggregates paired results into a versioned JSON bundle that the React lab uses for recorded replay.",
+  "reproduction": {
+    "prerequisites": "From the repository root, with Node.js 22.12 or later:",
+    "commands": [
+      "npm run demo -- --bundled"
+    ],
+    "outcome": "The lab opens with bundled results. Run npm run demo to regenerate the results from the simulator."
+  },
+  "captions": {
+    "dashboard.png": "The dark lab shows modeled memory occupancy, branch phases and the paired policy comparison.",
+    "dashboard-mobile.png": "The results lab in the mobile layout."
+  }
 }

@@ -27,5 +27,17 @@
     "/projects/fleetsim/dashboard-mobile.png"
   ],
   "status": "base-version",
-  "statusNote": "Discrete grid simulation with no physics, sensors, physical-robot validation or warehouse deployment claim. No native benchmark results are reported here, and planner advantage is not established. Prioritized planning is not an optimal MAPF solver. Rolling-horizon CBS, live WASM execution, interactive failure injection and automated axe audits remain pending."
+  "statusNote": "Discrete grid simulation with no physics, sensors, physical-robot validation or warehouse deployment claim. No native benchmark results are reported here, and planner advantage is not established. Prioritized planning is not an optimal MAPF solver. Rolling-horizon CBS, live WASM execution, interactive failure injection and automated axe audits remain pending.",
+  "architecture": "The C++ simulator combines seeded warehouse tasks and failures with reservation-based path planning. It compares local repair with global replanning and exports traces and benchmark metrics. The React dashboard replays the engine’s recorded output.",
+  "reproduction": {
+    "prerequisites": "From the repository root, with Node.js 22 or later, CMake 3.20 or later and a C++20 compiler. On Windows, use a developer shell with the compiler available.",
+    "commands": [
+      "node tools/demo.mjs"
+    ],
+    "outcome": "The launcher builds the engine, generates paired runs and opens the replay dashboard. Use --no-serve to generate the data without starting the viewer."
+  },
+  "captions": {
+    "dashboard-dark.png": "The warehouse replay shows the grid, playback controls and a schedule of active and upcoming failures.",
+    "dashboard-mobile.png": "The warehouse replay visualizer in the mobile layout."
+  }
 }

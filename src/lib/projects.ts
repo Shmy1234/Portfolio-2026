@@ -40,6 +40,13 @@ export interface PortfolioProject {
     paper: string | null;
   };
   media: string[];
+  captions: Record<string, string>;
+  architecture: string;
+  reproduction: {
+    prerequisites: string;
+    commands: string[];
+    outcome: string;
+  };
   status: ProjectStatus;
   statusNote: string;
 }

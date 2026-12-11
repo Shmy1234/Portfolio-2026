@@ -49,5 +49,17 @@
     "/projects/chronos/replay-mobile.png"
   ],
   "status": "working-app",
-  "statusNote": "Synthetic single-instrument data only: no exchange sample, fees, market impact or live trading, and no profitability claim. Native engine performance is not measured by the Python showcase. The dashboard supports keyboard replay and both themes, with browser and axe tests. Electron, hosting and research-spec approval remain outside this slice."
+  "statusNote": "Synthetic single-instrument data only: no exchange sample, fees, market impact or live trading, and no profitability claim. Native engine performance is not measured by the Python showcase. The dashboard supports keyboard replay and both themes, with browser and axe tests. Electron, hosting and research-spec approval remain outside this slice.",
+  "architecture": "A seeded generator writes a market-event CSV that the deterministic Python scheduler replays. The reference Python order book and optional C++ backend share that scheduler and broker. Model comparisons, state hashes and sampled frames feed a React replay dashboard.",
+  "reproduction": {
+    "prerequisites": "From the repository root, with Node.js 22.12 or later and Python 3.11 or later:",
+    "commands": [
+      "npm run demo"
+    ],
+    "outcome": "The launcher generates the seeded sample and starts the replay dashboard. The README also lists the commands for regenerating the event log, comparison JSON and evaluation separately."
+  },
+  "captions": {
+    "replay.png": "The replay console shows generated model results, the event timeline, order book depth and trades.",
+    "replay-mobile.png": "The market replay console in the mobile layout."
+  }
 }

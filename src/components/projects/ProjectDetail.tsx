@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { ReactNode } from "react";
+import { ScreenshotGallery } from "@/components/projects/ScreenshotGallery";
 import { AREAS, STATUS_LABEL, allProjects, type PortfolioProject } from "@/lib/projects";
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -20,6 +20,10 @@ const linkClass =
 export function ProjectDetail({ project }: { project: PortfolioProject }) {
   const areaLabel = AREAS.find((area) => area.id === project.area)?.label ?? project.area;
   const { links } = project;
+  const screenshots = project.media.map((src) => ({
+    src,
+    caption: project.captions[src.slice(src.lastIndexOf("/") + 1)] ?? `Screenshot from the ${project.title} demo.`,
+  }));
   const next = allProjects[(allProjects.findIndex((item) => item.id === project.id) + 1) % allProjects.length];
   const extraLinks = [
     { href: links.demo, label: "Live demo" },
@@ -60,38 +64,18 @@ export function ProjectDetail({ project }: { project: PortfolioProject }) {
             </p>
           </div>
 
-          {project.media.length > 0 && (
-            <figure className="pb-10">
-              <Image
-                src={project.media[0]}
-                alt={`${project.title} on a desktop screen`}
-                width={1280}
-                height={900}
-                sizes="(max-width: 896px) 100vw, 856px"
-                className="w-full h-auto rounded-md border border-border shadow-sm"
-                priority
-              />
-              {project.media.length > 1 && (
-                <div className="mt-4 grid gap-4 grid-cols-2 sm:grid-cols-3 items-start">
-                  {project.media.slice(1).map((source) => (
-                    <Image
-                      key={source}
-                      src={source}
-                      alt={`${project.title} on a phone-sized screen`}
-                      width={640}
-                      height={900}
-                      sizes="(max-width: 640px) 50vw, 280px"
-                      className="w-full h-auto max-h-[560px] object-cover object-top rounded-md border border-border shadow-sm"
-                    />
-                  ))}
-                </div>
-              )}
-              <figcaption className="mt-3 text-sm text-muted-foreground">Screenshots from the local demo.</figcaption>
-            </figure>
+          {screenshots.length > 0 && (
+            <Section id="screenshots-heading" title="Demo screenshots">
+              <ScreenshotGallery screenshots={screenshots} />
+            </Section>
           )}
 
           <Section id="problem-heading" title="The problem">
             <p className="text-base md:text-[17px] text-foreground/85 leading-relaxed max-w-2xl">{project.problem}</p>
+          </Section>
+
+          <Section id="architecture-heading" title="Architecture">
+            <p className="max-w-2xl text-base leading-relaxed text-foreground/85 md:text-[17px]">{project.architecture}</p>
           </Section>
 
           <Section id="highlights-heading" title="How it works">
@@ -148,6 +132,19 @@ export function ProjectDetail({ project }: { project: PortfolioProject }) {
 
           <Section id="status-heading" title="Status and limits">
             <p className="text-base md:text-[17px] text-foreground/85 leading-relaxed max-w-2xl">{project.statusNote}</p>
+          </Section>
+
+          <Section id="reproduction-heading" title="Run the demo">
+            <div className="max-w-2xl space-y-4 text-base leading-relaxed text-foreground/85">
+              <p>{project.reproduction.prerequisites}</p>
+              <pre className="whitespace-pre-wrap rounded-md border border-border bg-card p-4 text-sm text-card-foreground [overflow-wrap:anywhere]"><code>
+                {project.reproduction.commands.join("\n")}
+              </code></pre>
+              <p>{project.reproduction.outcome}</p>
+              <p>
+                <a href={links.repo} className={linkClass}>Setup and verification in the project README</a>
+              </p>
+            </div>
           </Section>
 
           <nav className="py-10 border-t border-border" aria-label="Next project">

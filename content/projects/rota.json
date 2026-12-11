@@ -43,5 +43,18 @@
     "/projects/rota/schedule-mobile-dark.png"
   ],
   "status": "working-app",
-  "statusNote": "The 14 engine acceptance tests are active and pass on seeded, in-memory histories. Schedule generation, the OR-Tools solver, PostgreSQL ledger and Expo app are not built; 11 server and 10 solver/publish acceptance tests remain expected failures. The browser stores replicas in localStorage and simulates offline mode with a toggle plus real network failures. Demo passwords are fixtures."
+  "statusNote": "The 14 engine acceptance tests are active and pass on seeded, in-memory histories. Schedule generation, the OR-Tools solver, PostgreSQL ledger and Expo app are not built; 11 server and 10 solver/publish acceptance tests remain expected failures. The browser stores replicas in localStorage and simulates offline mode with a toggle plus real network failures. Demo passwords are fixtures.",
+  "architecture": "The browser stores scheduling changes in a local operation log. On reconnect, a Fastify API submits operations to an ordered server ledger. The shared scheduling core applies the constraints, and the ledger records outcomes in an append-only journal.",
+  "reproduction": {
+    "prerequisites": "From the repository root, with Node.js 26 or later:",
+    "commands": [
+      "npm install",
+      "npm run demo"
+    ],
+    "outcome": "The demo starts the API and web app with a seeded café schedule. Sign in as Maya or open #/demo to try the two-phone conflict scenario."
+  },
+  "captions": {
+    "schedule-desktop-dark.png": "The manager’s schedule shows open barista slots and a pending offline assignment.",
+    "schedule-mobile-dark.png": "The dark week grid in the mobile layout."
+  }
 }

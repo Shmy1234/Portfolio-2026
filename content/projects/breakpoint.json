@@ -44,5 +44,17 @@
     "/projects/breakpoint/report-mobile.png"
   ],
   "status": "base-version",
-  "statusNote": "Faults run in an in-process fixture with deliberately planted bugs, and ranking uses fixture-specific hints, so this does not establish an advantage on real services. No real network, process crashes, Docker or OpenTelemetry SDK integration is claimed. Go fast and full verification passed with Linux Go 1.23.12. Full WCAG and assistive-technology conformance remain unverified."
+  "statusNote": "Faults run in an in-process fixture with deliberately planted bugs, and ranking uses fixture-specific hints, so this does not establish an advantage on real services. No real network, process crashes, Docker or OpenTelemetry SDK integration is claimed. Go fast and full verification passed with Linux Go 1.23.12. Full WCAG and assistive-technology conformance remain unverified.",
+  "architecture": "A seeded checkout simulation produces baseline spans used to build a dependency graph. The search runs isolated fault experiments and checks business invariants. It then minimizes a failing case, checks deterministic replay and exports an HTML report with JSON evidence.",
+  "reproduction": {
+    "prerequisites": "From the repository root, with Go 1.23 or later:",
+    "commands": [
+      "go run ./cmd/breakpoint demo"
+    ],
+    "outcome": "The command generates seeded results and opens artifacts/demo/index.html. For an offline preview without Go, open the checked-in demo/index.html."
+  },
+  "captions": {
+    "report-desktop-dark.png": "The dark report shows simulated fault campaign counts and the checkout dependency graph.",
+    "report-mobile.png": "The seeded fault report in the mobile layout."
+  }
 }
