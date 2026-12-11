@@ -1,22 +1,34 @@
 {
   "id": "dropqueue",
   "title": "DropQueue",
-  "tagline": "A fair admission queue and reservation engine designed not to oversell through retries, crashes and duplicate webhooks.",
+  "tagline": "A fair admission queue and reservation engine designed not to oversell through retries, duplicate webhooks and process kills.",
   "area": "product",
   "accent": "#FB7185",
-  "stack": ["Rust", "PostgreSQL", "Tokio", "Axum"],
-  "problem": "High-demand drops trigger many simultaneous reservation attempts, which cause overselling, duplicate payment requests and unfair admission. State can also become inconsistent after failures.",
+  "stack": [
+    "Rust",
+    "Axum",
+    "PostgreSQL",
+    "TypeScript",
+    "React"
+  ],
+  "problem": "When a limited drop opens, typical systems oversell, confirm one payment twice, lose a paid order after a crash or rank customers by network latency. Organizers cannot prove afterwards that the sale was correct or fair.",
   "highlights": [
-    "Reservation and hold state machines with idempotency keys, backed by a PostgreSQL schema with constraint tests.",
-    "Lottery-window admission whose positions are reproducible from a seed, followed by FIFO.",
-    "Seeded fault harness that generates failure plans, including duplicate and reordered events, to check invariants."
+    "Provably fair admission: the operator commits to SHA-256(seed) first, lottery-window entries are ranked by hash, and the revealed seed lets anyone recompute the order.",
+    "Holds with deadlines, signed simulated payment webhooks, and invariants enforced in PostgreSQL with idempotency responses written in the same transaction.",
+    "Seeded fault harness kills and restarts the real service, duplicates and delays webhooks, then audits the database; React operator dashboard labels every number measured or simulated."
   ],
   "results": [
     {
-      "label": "Fairness report, FIFO fast clients versus lottery admission (simulated histories, not a load test)",
-      "value": "FIFO fast 0.913; lottery about 1/3",
+      "label": "Share of units won by the fast latency group under first come first served (30 seeds, 2000 customers, 200 units; latency-group model, not real customers)",
+      "value": "91.3%",
       "kind": "simulated",
-      "source": "PROGRESS.md"
+      "source": "README.md"
+    },
+    {
+      "label": "Same, with the lottery window (population share of the fast group is 33.4%)",
+      "value": "33.3%",
+      "kind": "simulated",
+      "source": "README.md"
     }
   ],
   "links": {
@@ -27,5 +39,5 @@
   },
   "media": [],
   "status": "in-progress",
-  "statusNote": "Milestone 1 is a stack of pull requests; the reservation core, join, holds, webhook and load test tickets are not done. Database tests run against PostgreSQL only in CI. No load-test results exist yet."
+  "statusNote": "The database layer, workflow tests, fault and load harness runs, and the 31 acceptance tests have never been run against PostgreSQL, so no oversell, fault or latency result exists yet. Payments are simulated. The customer page, TypeScript SDK and hosting are not built."
 }
