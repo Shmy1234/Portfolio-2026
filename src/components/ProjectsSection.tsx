@@ -1,13 +1,10 @@
-import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Globe, ChevronDown, Github } from "lucide-react";
-import { useState } from "react";
-import { projects, Project } from "@/data/portfolio";
+import { projects, type Project } from "@/data/portfolio";
 import { allProjects } from "@/lib/projects";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 
 const CATEGORY_LABEL: Record<Project["category"], string> = {
-  ai: "AI Engineering",
-  ml: "Machine Learning",
+  ai: "AI engineering",
+  ml: "Machine learning",
   algorithms: "Algorithms",
   game: "Game",
 };
@@ -16,58 +13,32 @@ export function ProjectsSection() {
   const earlier = projects.filter((project) => !allProjects.some((item) => item.id === project.id));
 
   return (
-    <section id="projects" className="py-12 scroll-mt-nav relative">
-      <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-8"
-        >
-          <h2 className="font-heading text-4xl md:text-5xl font-bold text-primary section-heading">
-            Projects
-          </h2>
-          <p className="font-body text-muted-foreground mt-4 max-w-2xl mx-auto">
-            Things I have built recently. Each one links to its source code and a page with
-            screenshots, results and what it does not do yet.
-          </p>
-        </motion.div>
+    <section id="projects" className="scroll-mt-nav border-t border-border/70">
+      <div className="mx-auto max-w-4xl px-5 py-16 md:py-20">
+        <h2 className="font-heading text-3xl md:text-4xl font-semibold text-primary">Projects</h2>
+        <p className="text-base md:text-[17px] text-foreground/80 mt-4 max-w-2xl leading-relaxed">
+          Things I built this year. Each project page has screenshots, the results with where each
+          number comes from, and what the project does not do yet.
+        </p>
 
-        <div id="builds" className="flex flex-wrap justify-center gap-6 max-w-6xl mx-auto scroll-mt-nav">
-          {allProjects.map((project, index) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: (index % 2) * 0.1 }}
-              className="w-full lg:w-[calc(50%-12px)]"
-            >
+        <ul id="builds" className="grid md:grid-cols-2 gap-x-12 mt-10 scroll-mt-nav">
+          {allProjects.map((project) => (
+            <li key={project.id}>
               <ProjectCard project={project} />
-            </motion.div>
+            </li>
           ))}
-        </div>
+        </ul>
 
         {earlier.length > 0 && (
           <>
-            <h3 className="font-heading text-2xl md:text-3xl font-semibold text-primary text-center mt-16 mb-8">
-              Earlier projects
-            </h3>
-            <div className="flex flex-wrap justify-center gap-6 max-w-6xl mx-auto">
-              {earlier.map((project, index) => (
-                <motion.div
-                  key={project.id}
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.5, delay: (index % 2) * 0.1 }}
-                  className="w-full lg:w-[calc(50%-12px)]"
-                >
-                  <EarlierProjectCard project={project} />
-                </motion.div>
+            <h3 className="font-heading text-2xl font-semibold text-primary mt-16">Earlier projects</h3>
+            <ul className="grid md:grid-cols-2 gap-x-12 mt-6">
+              {earlier.map((project) => (
+                <li key={project.id}>
+                  <EarlierProject project={project} />
+                </li>
               ))}
-            </div>
+            </ul>
           </>
         )}
       </div>
@@ -75,141 +46,60 @@ export function ProjectsSection() {
   );
 }
 
-interface EarlierProjectCardProps {
-  project: Project;
-}
-
-function EarlierProjectCard({ project }: EarlierProjectCardProps) {
-  const [isExpanded, setIsExpanded] = useState(false);
-  const hasHighlights = !!project.highlights?.length;
-
+function EarlierProject({ project }: { project: Project }) {
   return (
-    <motion.div
-      whileHover={{ y: -4 }}
-      className="painted-card oil-frame h-full flex flex-col"
-    >
-      <div className="p-5 flex flex-col flex-1">
-        <div className="flex items-baseline justify-between gap-3 mb-1">
-          <h3 className="font-heading text-xl font-semibold text-primary">
-            {project.title}
-          </h3>
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="text-[10px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-paint-teal/15 text-paint-teal font-medium">
-              {CATEGORY_LABEL[project.category]}
-            </span>
-            <span className="text-xs text-muted-foreground">{project.year}</span>
-          </div>
-        </div>
-        <p className="font-body text-sm text-accent italic mb-3">
-          {project.blurb}
-        </p>
-        {project.metrics && project.metrics.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-4">
-            {project.metrics.map((metric) => (
-              <div
-                key={metric.label}
-                className="flex-1 min-w-[6.5rem] rounded-md bg-paint-gold/10 border border-paint-gold/25 px-2 py-1.5"
-              >
-                <div className="font-heading text-base font-bold text-primary leading-none">
-                  {metric.value}
-                </div>
-                <div className="text-[10px] text-muted-foreground leading-tight mt-1">
-                  {metric.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-        <div className="space-y-2.5 mb-3">
+    <article className="py-6 border-t border-border/60">
+      <h4 className="font-heading text-lg font-semibold text-primary">{project.title}</h4>
+      <p className="text-sm text-muted-foreground mt-1">
+        {CATEGORY_LABEL[project.category]} · {project.year}
+      </p>
+      <p className="text-base text-foreground/85 leading-relaxed mt-2">{project.blurb}</p>
+
+      <details className="mt-3 group">
+        <summary className="cursor-pointer text-[15px] text-foreground/70 hover:text-accent marker:text-accent/60">
+          More about it
+        </summary>
+        <div className="mt-3 space-y-3">
           {project.description.split("\n\n").map((paragraph) => (
-            <p
-              key={paragraph.slice(0, 24)}
-              className="font-body text-sm text-foreground/70"
-            >
+            <p key={paragraph.slice(0, 32)} className="text-[15px] text-foreground/80 leading-relaxed">
               {paragraph}
             </p>
           ))}
+          {project.highlights && project.highlights.length > 0 && (
+            <ul className="list-disc pl-5 space-y-1.5 marker:text-accent/70">
+              {project.highlights.map((highlight) => (
+                <li key={highlight} className="text-[15px] text-foreground/80 leading-relaxed">
+                  {highlight}
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="text-sm text-muted-foreground">{project.tags.join(", ")}</p>
         </div>
-        {hasHighlights && (
-          <>
-            <AnimatePresence initial={false}>
-              {isExpanded && (
-                <motion.ul
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.25 }}
-                  className="overflow-hidden space-y-1.5 mb-2"
-                >
-                  {project.highlights!.map((highlight, i) => (
-                    <li
-                      key={i}
-                      className="font-body text-sm text-foreground/70 flex items-start gap-2"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-paint-sienna mt-[7px] shrink-0" />
-                      {highlight}
-                    </li>
-                  ))}
-                </motion.ul>
-              )}
-            </AnimatePresence>
+      </details>
 
-            <button
-              onClick={() => setIsExpanded(!isExpanded)}
-              aria-expanded={isExpanded}
-              className="self-start mb-3 text-xs text-accent hover:text-paint-sienna flex items-center gap-1 transition-colors"
-            >
-              <motion.span
-                animate={{ rotate: isExpanded ? 180 : 0 }}
-                transition={{ duration: 0.2 }}
-                className="inline-flex"
-              >
-                <ChevronDown className="w-3 h-3" />
-              </motion.span>
-              {isExpanded ? "Hide details" : "Details"}
-            </button>
-          </>
+      <p className="flex flex-wrap gap-x-5 gap-y-1 mt-3 text-[15px]">
+        {project.github && (
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-accent underline underline-offset-4 decoration-accent/40 hover:decoration-accent"
+          >
+            Source on GitHub
+          </a>
         )}
-        <div className="flex flex-wrap gap-1.5 mb-4 mt-auto">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="text-xs px-2 py-0.5 rounded-full bg-muted text-muted-foreground"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-border">
-          {project.github ? (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-paint-sienna transition-colors"
-            >
-              <Github className="w-4 h-4" />
-              Code
-            </a>
-          ) : (
-            <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-              <ExternalLink className="w-4 h-4" />
-              Private repo, available on request
-            </span>
-          )}
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium text-paint-teal hover:text-paint-sienna transition-colors"
-            >
-              <Globe className="w-4 h-4" />
-              Live demo
-            </a>
-          )}
-        </div>
-      </div>
-    </motion.div>
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-foreground/75 underline underline-offset-4 decoration-border hover:text-accent hover:decoration-accent"
+          >
+            Live demo
+          </a>
+        )}
+      </p>
+    </article>
   );
 }
