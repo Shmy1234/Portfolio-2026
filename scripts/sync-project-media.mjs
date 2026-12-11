@@ -8,7 +8,7 @@ const projects = {
   onboard: ["Onboard", "ask-dark.png", "ask-mobile.png"],
   forkcache: ["Forkcache", "dashboard.png", "dashboard-mobile.png"],
   axiom: ["Axiom", "dashboard-dark.png", "dashboard-mobile.png"],
-  dropqueue: ["DropQueue", "dashboard-dark.png", "dashboard-mobile.png"],
+  dropqueue: ["DropQueue", "results-dark.png", "results-mobile.png"],
   fleetsim: ["FleetSim", "dashboard-dark.png", "dashboard-mobile.png"],
   vitalshift: ["VitalShift", "dashboard-dark.png", "dashboard-mobile.png"],
   breakpoint: ["Breakpoint", "report-desktop-dark.png", "report-mobile.png"],
