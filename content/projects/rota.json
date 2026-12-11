@@ -26,20 +26,8 @@
       "source": "README.md"
     },
     {
-      "label": "Time for the 200-history convergence test (one run, Windows 11, Node 26.13.1)",
-      "value": "6.4 s",
-      "kind": "measured",
-      "source": "README.md"
-    },
-    {
       "label": "Concurrent claim race over HTTP, two offline clients and one slot (in-process server)",
       "value": "one confirmed, one rejected capacity_full",
-      "kind": "measured",
-      "source": "README.md"
-    },
-    {
-      "label": "Unit and server tests passing (core, sync, server, seed)",
-      "value": "96 of 96",
       "kind": "measured",
       "source": "README.md"
     }
@@ -52,5 +40,5 @@
   },
   "media": [],
   "status": "working-app",
-  "statusNote": "Web only: the OR-Tools schedule generator, PostgreSQL ledger store and Expo app are not built, so nothing here is evidence of native offline behavior. Offline mode is a toggle in the app. The 14 engine acceptance tests pass but remain marked expected-failures until the owner activates them; 20 other acceptance tests need PostgreSQL or the solver. Demo logins are fixture passwords."
+  "statusNote": "The 14 engine acceptance tests are active and pass on seeded, in-memory histories. Schedule generation, the OR-Tools solver, PostgreSQL ledger and Expo app are not built; 11 server and 10 solver/publish acceptance tests remain expected failures. The browser stores replicas in localStorage and simulates offline mode with a toggle plus real network failures. Demo passwords are fixtures."
 }

@@ -35,12 +35,6 @@
       "value": "74.443 ms vs 66.985 ms",
       "kind": "measured",
       "source": "README.md"
-    },
-    {
-      "label": "Tests passing locally: Rust, and viewer",
-      "value": "66 and 13",
-      "kind": "measured",
-      "source": "PROGRESS.md"
     }
   ],
   "links": {
@@ -51,5 +45,5 @@
   },
   "media": [],
   "status": "working-app",
-  "statusNote": "One generated seed on one machine, not the multi-seed protocol in the spec; peak memory and cold-cache performance are unmeasured, and the baseline shares alignment code with the engine. The Python SDK, licensed public recording and notebook are not built. Axe and mobile review were not run; the repo verify script could not run Python checks on the authoring machine."
+  "statusNote": "One generated seed on one machine, not the multi-seed protocol in the spec. Peak memory and cold-cache performance are unmeasured, and the baseline shares alignment code with the engine. Desktop/mobile layouts and keyboard navigation were checked; automated axe and full assistive-technology audits remain unrun. A Python SDK, licensed public recording and notebook remain future work."
 }

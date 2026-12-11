@@ -15,14 +15,7 @@
     "Global replanning and failure-aware local repair, plus independent vertex and edge collision checks and wait-cycle deadlock detection.",
     "React replay dashboard with playback controls, failure schedule, completion chart and a paired-seed planner comparison."
   ],
-  "results": [
-    {
-      "label": "Web tests passing locally across 7 files (native C++ not compiled on the authoring machine)",
-      "value": "34",
-      "kind": "measured",
-      "source": "PROGRESS.md"
-    }
-  ],
+  "results": [],
   "links": {
     "repo": "https://github.com/Shmy1234/FleetSim",
     "demo": null,
@@ -31,5 +24,5 @@
   },
   "media": [],
   "status": "base-version",
-  "statusNote": "No native simulation results exist yet: C++ compilation, CTest and generation of real outputs are unverified because the authoring machine has no toolchain, and a planner advantage is not established. Default scenario inputs (8 robots, 400 ticks, 10 failures) are inputs, not results. Rolling-horizon CBS, live WASM and failure injection are not built; spec is a draft."
+  "statusNote": "Discrete grid simulation with no physics, sensors, physical-robot validation or warehouse deployment claim. No native benchmark results are reported here, and planner advantage is not established. Prioritized planning is not an optimal MAPF solver. Rolling-horizon CBS, live WASM execution, interactive failure injection and automated axe audits remain pending."
 }

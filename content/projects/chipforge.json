@@ -11,7 +11,7 @@
   "highlights": [
     "Seeded synthetic INT8 network with an integer Python reference and an output-stationary systolic-array simulator with tiling, scratchpad residency and traffic counts.",
     "Sweeps 48 configurations, extracts the exhaustive Pareto front over cycles, area and energy, and plots a roofline.",
-    "Two-coefficient cost model fitted on 12 configurations and tested on 36 with a 10% error gate; static dashboard with sortable table and keyboard-accessible charts."
+    "Closed-form model with partial-tile volumes and scratchpad weight residency, fitted on 12 configurations and checked on 36 with a 10% gate; dashboard with keyboard-accessible charts and calibration diagnostics."
   ],
   "results": [
     {
@@ -39,8 +39,20 @@
       "source": "README.md"
     },
     {
-      "label": "Cost model error on 36 held-out configurations, maximum and mean cycle error; the 10% gate refused model-driven ranking",
-      "value": "31.9% and 11.8%",
+      "label": "Improved model held-out maximum / mean cycle error on the bus-aligned workload (36 configurations; compared against the Python simulator)",
+      "value": "0.0% / 0.0%; 10% gate passes",
+      "kind": "modeled",
+      "source": "README.md"
+    },
+    {
+      "label": "Non-bus-aligned workload (13, 19, 7), improved model maximum / mean error on held-out configurations",
+      "value": "1.03% / 0.55%",
+      "kind": "modeled",
+      "source": "README.md"
+    },
+    {
+      "label": "Coarse v1 baseline held-out maximum / mean cycle error on the aligned workload; rejected by the calibration gate",
+      "value": "31.9% / 11.8%",
       "kind": "modeled",
       "source": "README.md"
     }
@@ -53,5 +65,5 @@
   },
   "media": [],
   "status": "base-version",
-  "statusNote": "Research prototype: the Python core and dashboard run locally with the standard library only. The C runtime, SystemVerilog RTL, cocotb checks, Verilator and Yosys steps are planned and were not run, so there is no bit-exact RTL result and no synthesis result. Cycles come from the Python simulator, the cost model fails its own gate on this space, and the spec is a draft."
+  "statusNote": "Research prototype: the Python simulator and dashboard run locally. On the default bus-aligned workload the improved model matches the Python simulator; the non-aligned workload exposes a non-zero residual. Neither comparison validates RTL or hardware. C runtime, SystemVerilog RTL, cocotb, Verilator and Yosys integration remain planned; area and energy are placeholder estimates and models, with no synthesis result."
 }

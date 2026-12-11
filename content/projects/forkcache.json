@@ -41,12 +41,6 @@
       "value": "103.81 tokens/s",
       "kind": "modeled",
       "source": "README.md"
-    },
-    {
-      "label": "Tests passing locally: Python, and C++ CTest checks (Release build with Clang via Zig)",
-      "value": "45 and 28",
-      "kind": "measured",
-      "source": "PROGRESS.md"
     }
   ],
   "links": {

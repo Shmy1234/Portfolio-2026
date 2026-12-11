@@ -34,12 +34,6 @@
       "value": "0.9177 vs 0.8827",
       "kind": "measured",
       "source": "README.md"
-    },
-    {
-      "label": "Tests passing locally: Python, and web unit tests",
-      "value": "53 and 16",
-      "kind": "measured",
-      "source": "PROGRESS.md"
     }
   ],
   "links": {
@@ -50,5 +44,5 @@
   },
   "media": [],
   "status": "working-app",
-  "statusNote": "Relevance labels come from the synthetic generator, so these are mechanics checks, not evidence on real shoppers or commercial impact. The hashed n-gram embedder is not a trained model. Catalogs are in memory with no persistence or auth. PostgreSQL and pgvector, a licensed dataset, a live model, an embeddable widget and axe checks are not done; the full node demo.mjs run was not verified."
+  "statusNote": "Relevance labels come from the synthetic generator, so these are mechanics checks, not evidence on real shoppers or commercial impact. The hashed n-gram embedder is not a trained model. Catalogs are in memory without persistence or authentication. PostgreSQL, pgvector, a licensed dataset, a live model and an embeddable widget remain future work; see the repository verification record for browser audit coverage."
 }

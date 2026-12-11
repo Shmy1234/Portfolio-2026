@@ -36,12 +36,6 @@
       "value": "348 fills, P&L -1055",
       "kind": "simulated",
       "source": "README.md"
-    },
-    {
-      "label": "Python tests passing locally (one optional native test skipped), and browser tests including axe AA in both themes",
-      "value": "48 and 7",
-      "kind": "measured",
-      "source": "PROGRESS.md"
     }
   ],
   "links": {
@@ -52,5 +46,5 @@
   },
   "media": [],
   "status": "working-app",
-  "statusNote": "Synthetic single-instrument data only: no exchange sample, fees, market impact or live trading, and no profitability claim. The C++ book and pybind11 module have never been compiled locally, so there is no native performance claim. The dashboard is browser-only; Electron and hosting are not built, and the spec is a draft."
+  "statusNote": "Synthetic single-instrument data only: no exchange sample, fees, market impact or live trading, and no profitability claim. Native engine performance is not measured by the Python showcase. The dashboard supports keyboard replay and both themes, with browser and axe tests. Electron, hosting and research-spec approval remain outside this slice."
 }

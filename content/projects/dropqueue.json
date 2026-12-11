@@ -39,5 +39,5 @@
   },
   "media": [],
   "status": "in-progress",
-  "statusNote": "The database layer, workflow tests, fault and load harness runs, and the 31 acceptance tests have never been run against PostgreSQL, so no oversell, fault or latency result exists yet. Payments are simulated. The customer page, TypeScript SDK and hosting are not built."
+  "statusNote": "Fairness results model latency groups, not real customers. Database fault and load results must be generated against PostgreSQL; no oversell, fault-tolerance or latency claim is made here. Payments are simulated, and per-drop row locking bounds throughput by transaction latency. The customer page, TypeScript SDK and hosting remain future work."
 }

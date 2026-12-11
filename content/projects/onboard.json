@@ -47,12 +47,6 @@
       "value": "1.0 and 1.0",
       "kind": "measured",
       "source": "README.md"
-    },
-    {
-      "label": "Tests passing locally",
-      "value": "46 Python, 4 Vitest",
-      "kind": "measured",
-      "source": "PROGRESS.md"
     }
   ],
   "links": {
@@ -63,5 +57,5 @@
   },
   "media": [],
   "status": "working-app",
-  "statusNote": "v0.1 slice with a CLI and web app on local folders; spec is a draft pending owner approval. Not built: GitHub fetching, the 8-repository benchmark, model summaries, Electron and Expo apps. Light theme, mobile width and axe checks were not run."
+  "statusNote": "A CLI and web app for local folders with deterministic, citation-checked answers. Retrieval weights were tuned on the same small fixture question set, so these are mechanics checks. GitHub fetching, a held-out 8-repository benchmark, model summaries, Electron and Expo remain future work. The research spec and owner-authored acceptance suite remain pending."
 }
