@@ -1,7 +1,7 @@
 {
   "id": "fleetsim",
   "title": "FleetSim",
-  "tagline": "A seeded C++20 warehouse-fleet simulation comparing failure-aware local repair with global replanning, replayed in a dashboard.",
+  "tagline": "A C++20 simulation of a warehouse robot fleet that compares two ways of recovering when robots fail.",
   "area": "systems",
   "accent": "#4ADE80",
   "stack": [
@@ -9,7 +9,7 @@
     "TypeScript",
     "React"
   ],
-  "problem": "A failed robot can block an aisle, delay tasks and create a wait cycle, so warehouse failures affect more than one robot. FleetSim makes those interactions inspectable with conflict-free movement resolution and an independent collision checker.",
+  "problem": "One broken robot can block an aisle, hold up the robots behind it and leave several waiting on each other. FleetSim simulates a warehouse grid with breakdowns, resolves moves so robots never collide and checks every run with a separate collision checker.",
   "highlights": [
     "Seeded warehouse grid, task stream and breakdown, blocked-aisle and slowdown schedules, with space-time A* and reservations.",
     "Global replanning and failure-aware local repair, plus independent vertex and edge collision checks and wait-cycle deadlock detection.",
