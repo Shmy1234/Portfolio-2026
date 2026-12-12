@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const portfolioUrl = process.env.PORTFOLIO_URL ?? "http://127.0.0.1:3100";
@@ -94,48 +95,72 @@ const projectIds = [
   "sec-document-copilot",
 ];
 
-test("lists all 13 projects with working area filters", () => {
-  const section = page.slice(page.indexOf('id="builds"'));
+const contentDir = new URL("../content/projects/", import.meta.url);
+const destinations = Object.fromEntries(
+  await Promise.all(
+    projectIds.map(async (id) => {
+      const project = JSON.parse(await readFile(new URL(`${id}.json`, contentDir), "utf8"));
+      return [id, project.links.demo ?? project.links.repo];
+    }),
+  ),
+);
+
+test("links every project tile straight to its live site or repository", () => {
+  const section = page.slice(page.indexOf('id="work"'), page.indexOf('id="experience"'));
   projectIds.forEach((id) => {
-    assert.match(section, new RegExp(`href="/${id}"`), `${id} link is missing`);
+    assert.ok(section.includes(`href="${destinations[id]}"`), `${id} should link to ${destinations[id]}`);
+    assert.doesNotMatch(page, new RegExp(`href="/(projects/)?${id}"`), `${id} still links to an internal page`);
   });
   ["AI / ML", "Systems", "Product", "Hardware"].forEach((area) => {
-    assert.match(section, new RegExp(area), `${area} group is missing`);
+    assert.match(section, new RegExp(area), `${area} label is missing`);
   });
 });
 
-test("features the four selected case studies before the full project list", () => {
-  const selected = page.slice(page.indexOf('id="work"'), page.indexOf('id="experience"'));
+test("gives every project a video slot that shows the clip coming state", () => {
+  const section = page.slice(page.indexOf('id="work"'), page.indexOf('id="experience"'));
+  const placeholders = section.match(/Clip coming/g) ?? [];
+  assert.ok(placeholders.length >= projectIds.length, "Each project needs a clip placeholder");
+});
+
+test("orders the orbit with the four selected projects first", () => {
+  const section = page.slice(page.indexOf('id="work"'), page.indexOf('id="experience"'));
   const positions = ["sensorlake", "forkcache", "onboard", "chronos"].map((id) => {
-    const position = selected.indexOf(`href="/${id}"`);
+    const position = section.indexOf(`href="${destinations[id]}"`);
     assert.notEqual(position, -1, `Missing selected project ${id}`);
     return position;
   });
   assert.deepEqual([...positions].sort((a, b) => a - b), positions);
+  assert.match(section, /Projects in orbit/);
+  assert.match(section, /Arrow keys step one project/);
 });
 
-test("serves a generated page for every project and 404 for unknown ids", async () => {
+test("renders the about section with contributions and a music box that waits for the visitor", () => {
+  const about = page.slice(page.indexOf('id="about"'), page.indexOf('id="earlier"'));
+  assert.match(about, /University of Toronto/);
+  assert.match(about, /May 2028/);
+  assert.match(about, /data-contributions="(live|fallback)"/);
+  assert.match(about, /https:\/\/github\.com\/Shmy1234/);
+  assert.match(about, /Play music box/);
+  assert.doesNotMatch(page, /<audio|autoplay/i);
+});
+
+test("ships one fixed dark palette", async () => {
+  assert.match(page, /name="color-scheme" content="dark"/);
+  const sheets = [...page.matchAll(/href="(\/_next\/static\/css\/[^"]+\.css)"/g)].map((match) => match[1]);
+  assert.ok(sheets.length > 0, "Missing stylesheet");
+  for (const sheet of sheets) {
+    const css = await (await fetch(new URL(sheet, portfolioUrl))).text();
+    assert.doesNotMatch(css, /prefers-color-scheme/);
+  }
+});
+
+test("redirects old project pages to the live site or repository", async () => {
   for (const id of projectIds) {
-    const res = await fetch(new URL(`/${id}`, portfolioUrl));
-    assert.equal(res.status, 200, `/${id} should respond 200`);
-    const html = await res.text();
-    assert.match(html, /https:\/\/github\.com\/Shmy1234\//);
-    assert.match(html, /Status and limits/);
-    assert.match(html, /href="\/#projects"/);
-    const imagePaths = [...new Set(
-      [...html.matchAll(/src="([^"]+)"/g)]
-        .map((match) => new URL(match[1].replaceAll("&amp;", "&"), portfolioUrl))
-        .filter((url) => url.pathname === "/_next/image")
-        .map((url) => url.searchParams.get("url")),
-    )];
-    assert.ok(imagePaths.length > 0, `Missing rendered screenshots for ${id}`);
-    for (const imagePath of imagePaths) {
-      const image = await fetch(new URL(imagePath, portfolioUrl));
-      assert.equal(image.status, 200, `Missing screenshot ${imagePath}`);
-      assert.match(image.headers.get("content-type"), /^image\/png/);
-      await image.body.cancel();
+    for (const path of [`/${id}`, `/projects/${id}`]) {
+      const res = await fetch(new URL(path, portfolioUrl), { redirect: "manual" });
+      assert.equal(res.status, 307, `${path} should redirect`);
+      assert.equal(res.headers.get("location"), destinations[id]);
     }
-    await checkShareMetadata(html, `/${id}`, id);
   }
   const missing = await fetch(new URL("/not-a-project", portfolioUrl));
   assert.equal(missing.status, 404);
