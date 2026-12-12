@@ -11,7 +11,7 @@
   "highlights": [
     "Seeded synthetic INT8 network with an integer Python reference and an output-stationary systolic-array simulator with tiling, scratchpad residency and traffic counts.",
     "Sweeps 48 configurations, extracts the exhaustive Pareto front over cycles, area and energy, and plots a roofline.",
-    "Closed-form model with partial-tile volumes and scratchpad weight residency, fitted on 12 configurations and checked on 36 with a 10% gate; dashboard with keyboard-accessible charts and calibration diagnostics."
+    "Partial-tile residency model fitted on 12 configurations and checked on 36 with a 10% gate; linked calibration diagnostics and a conceptual PE-array flow explicitly labeled not RTL."
   ],
   "results": [
     {
@@ -53,6 +53,12 @@
     {
       "label": "Coarse v1 baseline held-out maximum / mean cycle error on the aligned workload; rejected by the calibration gate",
       "value": "31.9% / 11.8%",
+      "kind": "modeled",
+      "source": "README.md"
+    },
+    {
+      "label": "Improved model-driven Pareto front coverage on the bus-aligned workload; compared against the Python simulator, not hardware",
+      "value": "100.0% (17 of 17)",
       "kind": "modeled",
       "source": "README.md"
     }

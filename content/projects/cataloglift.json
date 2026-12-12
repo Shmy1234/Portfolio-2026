@@ -14,17 +14,17 @@
   "highlights": [
     "CSV import with column mapping and line-numbered rejections, BM25, deterministic hashed n-gram vectors and reciprocal-rank fusion, with hard price, stock and category filters.",
     "Extractive assistant whose citations must belong to retrieved items, or the answer is refused; the model is not a live language model.",
-    "React dashboard with search comparison, grounded answers, a weak-spot report and evaluation charts, started with one command and no database or API key."
+    "React dashboard with linked ranking lanes and a recorded rank-change replay, grounded answers, CSV validation and evaluation charts; no database or API key."
   ],
   "results": [
     {
-      "label": "Typo queries on a simulated 400-item catalog (seed 1234, 64 queries per row), BM25 nDCG@10",
+      "label": "Typos in both words on a synthetic 400-item catalog (seed 1234, 64 generated queries), BM25 nDCG@10",
       "value": "0.0422",
       "kind": "measured",
       "source": "README.md"
     },
     {
-      "label": "Same typo queries, hybrid retrieval nDCG@10",
+      "label": "Same queries with typos in both words, hybrid retrieval nDCG@10",
       "value": "0.8216",
       "kind": "measured",
       "source": "README.md"

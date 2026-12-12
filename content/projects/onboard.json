@@ -15,7 +15,7 @@
   "highlights": [
     "Extracts setup commands, contribution rules, directories and TODO markers from a local folder at a commit, stored in SQLite so the same commit gives the same evidence.",
     "Builds a four-section brief that rejects statements without a citation, and answers free-text questions with ranked, cited evidence or abstains.",
-    "React web app with cited answers, a source excerpt panel, a per-commit onboarding checklist, an evidence browser and an evaluation view. No model is called and nothing touches the network."
+    "React app with a question-to-excerpts-to-answer evidence replay, source inspector, per-commit checklist and evaluation view. No model is called and retrieval stays local."
   ],
   "results": [
     {

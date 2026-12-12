@@ -1,7 +1,7 @@
 {
   "id": "axiom",
   "title": "Axiom",
-  "tagline": "Chooses which experiment to run next, fits competing equations to the data, then decides or holds off.",
+  "tagline": "Chooses experiments, fits competing scientific laws and exposes misplaced confidence on held-out equations.",
   "area": "ai-ml",
   "accent": "#FBBF24",
   "stack": [
@@ -13,7 +13,7 @@
   "highlights": [
     "Damped oscillator, population growth and predator-prey environments with budget accounting, seeded noise and held-out equation families.",
     "Bounded log-space fitting with BIC posterior weights, a posterior-threshold decision, and random, space-filling, query-by-committee and expected-information-gain selectors.",
-    "One command builds an offline HTML dashboard with selector intervals, run replays against hidden truth and an outcomes table."
+    "Offline HTML dashboard with step-by-step observation replay, fitted candidate curves and equations, hidden-truth comparison and selector confidence intervals."
   ],
   "results": [
     {

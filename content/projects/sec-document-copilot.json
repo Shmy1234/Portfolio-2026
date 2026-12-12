@@ -60,7 +60,7 @@
     "/projects/sec-document-copilot/replay-mobile-light.png"
   ],
   "status": "working-app",
-  "statusNote": "Results are historical evaluation snapshots, not re-measured in this polish run. The credential-free demo replays recorded outputs with simulated timing; live operation requires Supabase, OpenAI credentials and an ingested corpus. Local Chrome and axe checks cover the audited chat and replay states. Live services, deployment and manual screen-reader testing remain unverified.",
+  "statusNote": "Historical measured evaluation snapshots, not re-measured in this polish run. The credential-free demo replays preset recorded outputs with simulated timing; it does not answer arbitrary questions. Live operation requires Supabase, OpenAI credentials and an ingested corpus. Grounding checks establish consistency with retrieved passages, not completeness or correct interpretation. Hosted deployment, live auth and retrieval, and manual assistive-technology testing need separate verification.",
   "architecture": "Ingestion chunks and embeds SEC filings into Postgres. FastAPI and LangGraph retrieve and rerank passages, then validate quotes and numbers before streaming an answer with citations or a refusal. A separate React demo uses checked-in evaluation recordings.",
   "reproduction": {
     "prerequisites": "From the repository root, with Node.js 22 or later. The launcher uses pnpm to install frontend dependencies when needed.",

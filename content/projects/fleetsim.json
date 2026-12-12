@@ -13,9 +13,40 @@
   "highlights": [
     "Seeded warehouse grid, task stream and breakdown, blocked-aisle and slowdown schedules, with space-time A* and reservations.",
     "Global replanning and failure-aware local repair, plus independent vertex and edge collision checks and wait-cycle deadlock detection.",
-    "React replay dashboard with playback controls, failure schedule, completion chart and a paired-seed planner comparison."
+    "React dashboard replays native engine traces, with a recorded aisle-blockage walkthrough, robot trails and inspector, failure timeline and paired-seed planner comparison."
   ],
-  "results": [],
+  "results": [
+    {
+      "label": "Tasks completed, local repair vs global replanning; 8 robots, 400 ticks, 10 scheduled failures, seeds 1 to 5; mean +/- sample standard deviation",
+      "value": "95.4 +/- 1.9 vs 94.0 +/- 4.6",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Robots replanned, local vs global; local lower on all five seeds",
+      "value": "576.2 +/- 123.5 vs 809.8 +/- 144.9",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Search expansions, local vs global; local higher on four of five seeds",
+      "value": "24273.0 +/- 10733.7 vs 18209.8 +/- 5969.2",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Collisions and deadlocks across both planners and all ten runs",
+      "value": "0 collisions; 0 deadlocks",
+      "kind": "simulated",
+      "source": "docs/video-notes.md"
+    },
+    {
+      "label": "Native wall time per run, local vs global; AMD Ryzen 7 5825U, Windows 11, MSVC 14.44 Release with Ninja; mean +/- sample standard deviation, varies by run and machine",
+      "value": "91.2 +/- 35.1 ms vs 72.7 +/- 24.8 ms",
+      "kind": "measured",
+      "source": "README.md"
+    }
+  ],
   "links": {
     "repo": "https://github.com/Shmy1234/FleetSim",
     "demo": null,
@@ -27,7 +58,7 @@
     "/projects/fleetsim/dashboard-mobile.png"
   ],
   "status": "base-version",
-  "statusNote": "Discrete grid simulation with no physics, sensors, physical-robot validation or warehouse deployment claim. No native benchmark results are reported here, and planner advantage is not established. Prioritized planning is not an optimal MAPF solver. Rolling-horizon CBS, live WASM execution, interactive failure injection and automated axe audits remain pending.",
+  "statusNote": "Discrete grid simulation with no physics, sensors, physical-robot validation or warehouse deployment claim. Five seeds on one map do not establish a planner advantage; task completion overlaps within one standard deviation. Prioritized planning is not an optimal MAPF solver. Rolling-horizon CBS, live WASM execution, interactive failure injection and a defined recovery-time metric remain unimplemented. Manual screen-reader walkthroughs and owner acceptance tests remain pending.",
   "architecture": "The C++ simulator combines seeded warehouse tasks and failures with reservation-based path planning. It compares local repair with global replanning and exports traces and benchmark metrics. The React dashboard replays the engine’s recorded output.",
   "reproduction": {
     "prerequisites": "From the repository root, with Node.js 22 or later, CMake 3.20 or later and a C++20 compiler. On Windows, use a developer shell with the compiler available.",
@@ -37,7 +68,7 @@
     "outcome": "The launcher builds the engine, generates paired runs and opens the replay dashboard. Use --no-serve to generate the data without starting the viewer."
   },
   "captions": {
-    "dashboard-dark.png": "The warehouse replay shows the grid, playback controls and a schedule of active and upcoming failures.",
+    "dashboard-dark.png": "Native replay at tick 69: the recorded aisle blockage appears on the warehouse grid and failure schedule. Counters are simulated.",
     "dashboard-mobile.png": "The warehouse replay visualizer in the mobile layout."
   }
 }

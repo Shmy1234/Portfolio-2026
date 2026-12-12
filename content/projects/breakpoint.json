@@ -11,7 +11,7 @@
   "highlights": [
     "Seeded checkout simulation with trace-shaped spans builds a dependency graph; ranked, seeded-random and exhaustive single-fault search.",
     "Checks double charging, negative stock and paid orders that never ship; delta debugging with a deterministic replay check.",
-    "Offline dark and light HTML dashboard with graph and table views, filters and copyable minimized reproductions."
+    "Offline dark and light HTML dashboard with dependency graph, accepted fault-reduction replay, side-by-side traces and copyable minimized reproductions."
   ],
   "results": [
     {

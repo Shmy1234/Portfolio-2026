@@ -36,6 +36,12 @@
       "value": "348 fills, P&L -1055",
       "kind": "simulated",
       "source": "README.md"
+    },
+    {
+      "label": "Optimistic minus pessimistic P&L across 8 seeds, 20,000 synthetic events per seed; positive on every seed, not a profitability claim",
+      "value": "3,162 to 6,091 ticks x lots",
+      "kind": "simulated",
+      "source": "docs/video-notes.md"
     }
   ],
   "links": {
@@ -56,7 +62,7 @@
     "commands": [
       "npm run demo"
     ],
-    "outcome": "The launcher generates the seeded sample and starts the replay dashboard. The README also lists the commands for regenerating the event log, comparison JSON and evaluation separately."
+    "outcome": "The launcher opens the replay dashboard with the bundled seed 7 report. Use npm run demo -- --generate-only to regenerate the synthetic event log and comparison JSON."
   },
   "captions": {
     "replay.png": "The replay console shows generated model results, the event timeline, order book depth and trades.",

@@ -13,9 +13,9 @@
   ],
   "problem": "When a limited drop opens, many systems oversell, confirm a payment twice, lose a paid order after a crash or favor whoever has the fastest connection. Afterwards nobody can prove the sale was fair. DropQueue is designed around each of those failures, and its lottery order can be recomputed by anyone once the seed is revealed.",
   "highlights": [
-    "Provably fair admission: the operator commits to SHA-256(seed) first, lottery-window entries are ranked by hash, and the revealed seed lets anyone recompute the order.",
+    "Verifiable lottery order: commit to SHA-256(seed) before admission, rank window entries by hash, then reveal the seed so anyone can recompute the order.",
     "Holds with deadlines, signed simulated payment webhooks, and invariants enforced in PostgreSQL with idempotency responses written in the same transaction.",
-    "Seeded fault harness kills and restarts the real service, duplicates and delays webhooks, then audits the database; React operator dashboard labels every number measured or simulated."
+    "Fault and load harnesses require PostgreSQL and have no reported measurements yet. The operator dashboard shows simulated fairness and a conceptual lottery-ranking replay."
   ],
   "results": [
     {
@@ -42,14 +42,14 @@
     "/projects/dropqueue/results-mobile.png"
   ],
   "status": "in-progress",
-  "statusNote": "Fairness results model latency groups, not real customers. Database fault and load results must be generated against PostgreSQL; no oversell, fault-tolerance or latency claim is made here. Payments are simulated, and per-drop row locking bounds throughput by transaction latency. The customer page, TypeScript SDK and hosting remain future work.",
+  "statusNote": "Fairness results model latency groups, not real customers. Database fault and load results must be generated against PostgreSQL; no oversell, fault-tolerance or latency claim is made here. Payments are simulated, and per-drop row locking bounds throughput by transaction latency. The customer page, TypeScript SDK and hosting remain future work. The lottery illustration uses fixed inputs, not recorded transactions; one person can join under several customer references.",
   "architecture": "HTTP routes handle entry tokens, simulated payment webhooks and operator requests. Application use cases apply the lottery and state transitions, with each change committed in a PostgreSQL transaction. A separate harness drives load and faults and reads audit views for its reports.",
   "reproduction": {
     "prerequisites": "From the repository root in Windows PowerShell, with Rust, Node.js 20 or later and a PostgreSQL 16 server where you can create databases. Set DATABASE_URL to your local connection string.",
     "commands": [
       ".\\scripts\\demo.ps1"
     ],
-    "outcome": "The script builds the service, generates the harness reports and opens the dashboard with a drop seeded with simulated customers."
+    "outcome": "The script builds the service, generates the harness reports and opens the dashboard with a drop seeded with simulated customers. For results only without PostgreSQL, run cd web, npm install and npm run dev, then open the Results tab; the Live drop tab reports that the service is unreachable."
   },
   "captions": {
     "results-dark.png": "The harness results view in the dark theme.",

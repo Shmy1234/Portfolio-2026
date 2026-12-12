@@ -13,7 +13,7 @@
   "highlights": [
     "Synthetic patients with a hidden severity trajectory; each site is defined purely by its observation policy.",
     "Leakage-safe features, patient-level splits, and every train-site by test-site pair over 10 seeds with AUROC, calibration error and bootstrap intervals.",
-    "Static dashboard with cross-site matrix, ROC and calibration plots, and an interactive observation-policy explorer; compares standard with policy-randomized training."
+    "Static dashboard with paired measurement-schedule replay on the same hidden physiology, cross-site matrix, linked ROC/calibration inspector and standard vs policy-randomized training."
   ],
   "results": [
     {
@@ -69,12 +69,12 @@
       "$env:APP_ENV = \"development\"",
       "$env:LOG_LEVEL = \"info\"",
       "$env:RANDOM_SEED = \"1234\"",
-      "python -m vitalshift.demo --open"
+      ".venv/Scripts/python -m vitalshift.demo --open"
     ],
     "outcome": "The demo runs the synthetic study and writes artifacts/demo/study.json and a self-contained HTML dashboard."
   },
   "captions": {
-    "dashboard-dark.png": "The results dashboard shows the cross-site matrix and ROC curves by site.",
+    "dashboard-dark.png": "The observation research lab pairs measurement schedules on the same trajectory and shows cross-site transfer results.",
     "dashboard-mobile.png": "The results dashboard in the dark mobile layout."
   }
 }

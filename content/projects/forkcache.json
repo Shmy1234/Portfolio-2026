@@ -15,7 +15,7 @@
   "highlights": [
     "Seeded Python trace generator feeds a C++ event simulator with memory budgets, shared prefixes, bounded host swap and restore costs.",
     "Four policies compared over 10 paired seeds per budget with t-based 95% confidence intervals.",
-    "React lab replays recorded simulations with a memory chart, branch phases, time scrubber, shareable URLs and JSON import and export."
+    "React lab replays recorded branch transitions alongside memory occupancy and branch phases, with a low-pressure control, shareable URLs and JSON import and export."
   ],
   "results": [
     {
@@ -25,20 +25,32 @@
       "source": "README.md"
     },
     {
-      "label": "Memory-pressure setup, lifecycle-aware goodput (the interval overlaps the LRU one; the README also gives paired differences)",
+      "label": "Memory-pressure setup, lifecycle-aware goodput; mean +/- 95% half-width over 10 paired seeds",
       "value": "103.30 +/- 8.82 tokens/s",
       "kind": "modeled",
       "source": "README.md"
     },
     {
       "label": "Memory-pressure setup, recomputed tokens, LRU versus lifecycle-aware",
-      "value": "116064 vs 5570",
+      "value": "116064.00 vs 5569.60",
       "kind": "modeled",
       "source": "README.md"
     },
     {
       "label": "Low-pressure control: all four policies give the same goodput",
       "value": "103.81 tokens/s",
+      "kind": "modeled",
+      "source": "README.md"
+    },
+    {
+      "label": "Paired lifecycle-aware goodput gain over LRU under memory pressure, 95% confidence interval",
+      "value": "+5.48 +/- 0.84 tokens/s",
+      "kind": "modeled",
+      "source": "docs/video-notes.md"
+    },
+    {
+      "label": "Memory-pressure lifecycle-aware host-link traffic; LRU moves none",
+      "value": "16003.60 MiB vs 0.00 MiB",
       "kind": "modeled",
       "source": "README.md"
     }
