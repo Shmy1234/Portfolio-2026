@@ -59,6 +59,7 @@
     "/projects/onboard/ask-dark.png",
     "/projects/onboard/ask-mobile.png"
   ],
+  "clip": null,
   "status": "working-app",
   "statusNote": "A CLI and web app for local folders with deterministic, citation-checked answers. Retrieval weights were tuned on the same small fixture question set, so these are mechanics checks. GitHub fetching, a held-out 8-repository benchmark, model summaries, Electron and Expo remain future work. The research spec and owner-authored acceptance suite remain pending.",
   "architecture": "Repository extraction writes file evidence into SQLite. The brief builder checks citations against that store, and the question-answering path ranks evidence before returning cited answers. An exported JSON bundle powers the React demo, where the TypeScript retriever is checked against the Python implementation.",

@@ -42,6 +42,7 @@
     "/projects/rota/schedule-desktop-dark.png",
     "/projects/rota/schedule-mobile-dark.png"
   ],
+  "clip": null,
   "status": "working-app",
   "statusNote": "The 14 engine acceptance tests pass on seeded, in-memory histories. The server keeps an in-memory ledger with optional append-only file journaling. Schedule generation, OR-Tools, PostgreSQL and Expo screens are unbuilt; 11 server and 10 solver/publish acceptance tests remain expected failures. The companion claim workflow is tested in Node, with no real-device evidence. Browser replicas use localStorage; offline mode is a transport toggle plus real network failures. Demo logins are fixtures, not production auth.",
   "architecture": "The browser stores scheduling changes in a local operation log. On reconnect, a Fastify API submits operations to an ordered server ledger. The shared scheduling core applies the constraints, and the ledger records outcomes in an append-only journal.",

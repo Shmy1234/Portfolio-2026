@@ -54,6 +54,7 @@
     "/projects/chronos/replay.png",
     "/projects/chronos/replay-mobile.png"
   ],
+  "clip": null,
   "status": "working-app",
   "statusNote": "Synthetic single-instrument data only: no exchange sample, fees, market impact or live trading, and no profitability claim. Native engine performance is not measured by the Python showcase. The dashboard supports keyboard replay and both themes, with browser and axe tests. Electron, hosting and research-spec approval remain outside this slice.",
   "architecture": "A seeded generator writes a market-event CSV that the deterministic Python scheduler replays. The reference Python order book and optional C++ backend share that scheduler and broker. Model comparisons, state hashes and sampled frames feed a React replay dashboard.",

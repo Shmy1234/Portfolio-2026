@@ -57,6 +57,7 @@
     "/projects/axiom/dashboard-dark.png",
     "/projects/axiom/dashboard-mobile.png"
   ],
+  "clip": null,
   "status": "working-app",
   "statusNote": "The identification intervals overlap, so these runs establish no difference between selectors. Candidate libraries are fixed; symbolic law generation and a structure-robust selector remain research work. The full benchmark is unrun. The offline dashboard supports keyboard replay, filters and desktop/mobile layouts; automated checks do not establish full assistive-technology conformance.",
   "architecture": "An episode runner gives experiment selectors the current model beliefs and a pool of experiments. After each observation, the fitting layer updates those beliefs. The runner exports reports and episode traces to a self-contained HTML replay, which can show the environment’s hidden law alongside the selected hypothesis.",

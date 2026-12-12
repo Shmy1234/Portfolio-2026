@@ -61,6 +61,13 @@ for (const file of files) {
       assert.match(result.source, /^[a-zA-Z0-9_./-]+\.md$/);
       assert.ok(kinds.includes(result.kind), `result kind must be one of ${kinds}`);
     }
+    assert.ok("clip" in project, "clip must be present, null until a clip exists");
+    if (project.clip !== null) {
+      assert.match(project.clip, new RegExp(`^(https://\S+|/projects/${project.id}/[a-z0-9-]+\.(mp4|webm))$`));
+      if (project.clip.startsWith("/")) {
+        assert.ok(existsSync(path.join(dir, "..", "..", "public", project.clip)), `Missing clip ${project.clip}`);
+      }
+    }
     assert.deepEqual(Object.keys(project.links).sort(), ["demo", "paper", "repo", "video"]);
     assert.equal(project.links.repo, `https://github.com/Shmy1234/${project.links.repo.split("/").pop()}`);
     for (const key of ["demo", "video", "paper"]) {

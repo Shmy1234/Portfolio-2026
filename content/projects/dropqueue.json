@@ -41,6 +41,7 @@
     "/projects/dropqueue/results-dark.png",
     "/projects/dropqueue/results-mobile.png"
   ],
+  "clip": null,
   "status": "in-progress",
   "statusNote": "Fairness results model latency groups, not real customers. Database fault and load results must be generated against PostgreSQL; no oversell, fault-tolerance or latency claim is made here. Payments are simulated, and per-drop row locking bounds throughput by transaction latency. The customer page, TypeScript SDK and hosting remain future work. The lottery illustration uses fixed inputs, not recorded transactions; one person can join under several customer references.",
   "architecture": "HTTP routes handle entry tokens, simulated payment webhooks and operator requests. Application use cases apply the lottery and state transitions, with each change committed in a PostgreSQL transaction. A separate harness drives load and faults and reads audit views for its reports.",

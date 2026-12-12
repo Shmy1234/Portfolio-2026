@@ -46,6 +46,7 @@
     "/projects/cataloglift/search-compare.png",
     "/projects/cataloglift/catalog-import.png"
   ],
+  "clip": null,
   "status": "working-app",
   "statusNote": "Relevance labels come from the synthetic generator, so these are mechanics checks, not evidence on real shoppers or commercial impact. The hashed n-gram embedder is not a trained model. Catalogs are in memory without persistence or authentication. PostgreSQL, pgvector, a licensed dataset, a live model and an embeddable widget remain future work; see the repository verification record for browser audit coverage.",
   "architecture": "The Python API validates imported CSV rows and keeps the active catalog in memory. BM25 and hashed n-gram indexes supply rankings that reciprocal-rank fusion merges. The React dashboard exposes import and comparison, and a separate seeded benchmark evaluates retrieval.",

@@ -47,6 +47,7 @@
     "/projects/sensorlake/overview-dark.png",
     "/projects/sensorlake/overview-mobile.png"
   ],
+  "clip": null,
   "status": "working-app",
   "statusNote": "One generated seed on one machine, not the multi-seed protocol in the spec. Peak memory and cold-cache performance are unmeasured; latency excludes Arrow serialization and the baseline shares alignment code. Full-recording queries can be slower than a scan. Chrome and axe checks cover desktop/mobile views in both themes; manual assistive-technology testing remains separate. Python SDK, licensed public recording and notebook remain future work.",
   "architecture": "The Rust CLI generates a seeded MCAP recording, indexes it and reads only the chunks needed for a query. The core aligns and interpolates samples before the store writes Arrow output. The browser inspector uses exported JSON to estimate alignment and can hand a query back to the CLI.",

@@ -57,6 +57,7 @@
     "/projects/fleetsim/dashboard-dark.png",
     "/projects/fleetsim/dashboard-mobile.png"
   ],
+  "clip": null,
   "status": "base-version",
   "statusNote": "Discrete grid simulation with no physics, sensors, physical-robot validation or warehouse deployment claim. Five seeds on one map do not establish a planner advantage; task completion overlaps within one standard deviation. Prioritized planning is not an optimal MAPF solver. Rolling-horizon CBS, live WASM execution, interactive failure injection and a defined recovery-time metric remain unimplemented. Manual screen-reader walkthroughs and owner acceptance tests remain pending.",
   "architecture": "The C++ simulator combines seeded warehouse tasks and failures with reservation-based path planning. It compares local repair with global replanning and exports traces and benchmark metrics. The React dashboard replays the engine’s recorded output.",

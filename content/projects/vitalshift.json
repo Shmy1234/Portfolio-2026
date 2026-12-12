@@ -57,6 +57,7 @@
     "/projects/vitalshift/dashboard-dark.png",
     "/projects/vitalshift/dashboard-mobile.png"
   ],
+  "clip": null,
   "status": "working-app",
   "statusNote": "Synthetic evidence only, with weak signal (in-site AUROC 0.58 to 0.68), placeholder sites and logistic regression. LightGBM, GRU, abstention analysis, clinical validation and hosting remain future work. Desktop light/dark and mobile layouts were checked locally; this does not establish full accessibility conformance or medical usefulness.",
   "architecture": "A physiology simulator generates hidden patient severity and signals. Site-specific measurement policies determine which signals are observed. Patient-split features feed standard and policy-randomized models, and the study writes cross-site results and confidence intervals to a static dashboard.",
