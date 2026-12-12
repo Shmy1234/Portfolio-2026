@@ -40,6 +40,7 @@ export interface PortfolioProject {
     paper: string | null;
   };
   media: string[];
+  clip: string | null;
   captions: Record<string, string>;
   architecture: string;
   reproduction: {
