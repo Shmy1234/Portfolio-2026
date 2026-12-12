@@ -1,7 +1,6 @@
 import type { Config } from "tailwindcss";
 
 export default {
-  darkMode: ["class"],
   content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
   prefix: "",
   theme: {
@@ -14,9 +13,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ["Playfair Display", "Georgia", "serif"],
-        body: ["Inter", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Consolas", "monospace"],
+        heading: ["var(--font-heading)", "Georgia", "serif"],
+        body: ["var(--font-body)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Consolas", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -44,10 +43,6 @@ export default {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
         },
-        highlight: {
-          DEFAULT: "hsl(var(--highlight))",
-          foreground: "hsl(var(--highlight-foreground))",
-        },
         popover: {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",
@@ -55,14 +50,6 @@ export default {
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
-        },
-        paint: {
-          cream: "hsl(var(--paint-cream))",
-          navy: "hsl(var(--paint-navy))",
-          teal: "hsl(var(--paint-teal))",
-          sienna: "hsl(var(--paint-sienna))",
-          gold: "hsl(var(--paint-gold))",
-          ochre: "hsl(var(--paint-ochre))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
@@ -89,65 +76,10 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        "paint-stroke": {
-          "0%": { 
-            transform: "scaleX(0)",
-            transformOrigin: "left center",
-          },
-          "100%": { 
-            transform: "scaleX(1)",
-            transformOrigin: "left center",
-          },
-        },
-        "paint-drip": {
-          "0%": { 
-            transform: "translateY(-100%)",
-            opacity: "0",
-          },
-          "50%": {
-            opacity: "1",
-          },
-          "100%": { 
-            transform: "translateY(0)",
-            opacity: "1",
-          },
-        },
-        shimmer: {
-          "0%": {
-            backgroundPosition: "-200% 0",
-          },
-          "100%": {
-            backgroundPosition: "200% 0",
-          },
-        },
-        "float": {
-          "0%, 100%": { 
-            transform: "translateY(0)",
-          },
-          "50%": { 
-            transform: "translateY(-10px)",
-          },
-        },
-        "brush-reveal": {
-          "0%": {
-            clipPath: "inset(0 100% 0 0)",
-          },
-          "100%": {
-            clipPath: "inset(0 0 0 0)",
-          },
-        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "paint-stroke": "paint-stroke 0.8s ease-out forwards",
-        "paint-drip": "paint-drip 0.6s ease-out forwards",
-        shimmer: "shimmer 3s infinite linear",
-        float: "float 6s ease-in-out infinite",
-        "brush-reveal": "brush-reveal 1s ease-out forwards",
-      },
-      backgroundImage: {
-        "paint-shimmer": "linear-gradient(90deg, transparent 0%, hsl(var(--paint-gold) / 0.3) 50%, transparent 100%)",
       },
     },
   },

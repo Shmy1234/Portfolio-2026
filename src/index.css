@@ -1,81 +1,31 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 220 29% 6%;
-    --foreground: 223 45% 97%;
-    --card: 220 27% 11%;
-    --card-foreground: 223 45% 97%;
-    --popover: 220 27% 11%;
-    --popover-foreground: 223 45% 97%;
-    --primary: 223 45% 97%;
-    --primary-foreground: 220 29% 6%;
-    --secondary: 217 17% 77%;
-    --secondary-foreground: 220 29% 6%;
-    --muted: 219 26% 15%;
-    --muted-foreground: 216 14% 62%;
-    --accent: 225 100% 79%;
-    --accent-foreground: 220 29% 6%;
-    --highlight: 30 72% 70%;
-    --highlight-foreground: 220 29% 6%;
-    --destructive: 359 100% 80%;
-    --destructive-foreground: 220 29% 6%;
-    --border: 218 21% 24%;
-    --input: 218 21% 24%;
-    --ring: 225 100% 79%;
-    --art-ink: 225 100% 79%;
-    --art-stroke-width: 1.2px;
-    --art-branch-opacity: 0.65;
-    --radius: 0.5rem;
-    --paint-cream: 223 45% 97%;
-    --paint-navy: 225 100% 79%;
-    --paint-teal: 153 55% 65%;
-    --paint-sienna: 30 72% 70%;
-    --paint-gold: 30 72% 70%;
-    --paint-ochre: 39 82% 71%;
-    --frame-color: 218 21% 24%;
+    --background: 90 6% 6%;
+    --foreground: 43 33% 92%;
+    --card: 100 6% 10%;
+    --card-foreground: 43 33% 92%;
+    --popover: 100 6% 10%;
+    --popover-foreground: 43 33% 92%;
+    --primary: 31 61% 65%;
+    --primary-foreground: 90 6% 6%;
+    --secondary: 47 9% 69%;
+    --secondary-foreground: 90 6% 6%;
+    --muted: 100 6% 10%;
+    --muted-foreground: 47 6% 60%;
+    --accent: 31 61% 65%;
+    --accent-foreground: 90 6% 6%;
+    --destructive: 8 70% 66%;
+    --destructive-foreground: 90 6% 6%;
+    --border: 83 8% 21%;
+    --input: 83 8% 21%;
+    --ring: 31 61% 65%;
+    --radius: 0.375rem;
+    --nav-height: 3.5rem;
     color-scheme: dark;
-  }
-
-  @media (prefers-color-scheme: light) {
-    :root {
-      --background: 43 27% 95%;
-      --foreground: 216 35% 14%;
-      --card: 0 0% 100%;
-      --card-foreground: 216 35% 14%;
-      --popover: 0 0% 100%;
-      --popover-foreground: 216 35% 14%;
-      --primary: 216 35% 14%;
-      --primary-foreground: 43 27% 95%;
-      --secondary: 214 20% 34%;
-      --secondary-foreground: 43 27% 95%;
-      --muted: 216 14% 92%;
-      --muted-foreground: 214 14% 40%;
-      --accent: 223 58% 45%;
-      --accent-foreground: 0 0% 100%;
-      --highlight: 22 65% 37%;
-      --highlight-foreground: 0 0% 100%;
-      --destructive: 353 58% 41%;
-      --destructive-foreground: 0 0% 100%;
-      --border: 216 20% 85%;
-      --input: 216 20% 85%;
-      --ring: 223 58% 45%;
-      --art-ink: 225 60% 35%;
-      --art-stroke-width: 1.6px;
-      --art-branch-opacity: 0.78;
-      --paint-cream: 216 35% 14%;
-      --paint-navy: 223 58% 45%;
-      --paint-teal: 158 64% 25%;
-      --paint-sienna: 22 65% 37%;
-      --paint-gold: 22 65% 37%;
-      --paint-ochre: 33 75% 30%;
-      --frame-color: 216 20% 85%;
-      color-scheme: light;
-    }
   }
 }
 
@@ -86,61 +36,143 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4rem;
+    scroll-padding-top: var(--nav-height);
   }
 
   body {
     @apply bg-background text-foreground font-body antialiased;
-    font-feature-settings: "rlig" 1, "calt" 1;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-semibold tracking-tight;
+    @apply font-heading font-medium;
   }
 
-  :where(a, button, summary, [tabindex="0"]):focus-visible {
+  :where(a, button, input, summary, [tabindex="0"]):focus-visible {
     outline: 2px solid hsl(var(--ring));
     outline-offset: 3px;
   }
-}
 
-@layer utilities {
-  .scroll-mt-nav {
-    scroll-margin-top: 1rem;
+  ::selection {
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
   }
 }
 
-.art-paths {
-  stroke: hsl(var(--art-ink));
-  stroke-width: var(--art-stroke-width);
+.horizon-ring {
+  animation: horizon-drift var(--drift, 24s) linear infinite;
 }
 
-.art-branch {
-  opacity: var(--art-branch-opacity);
+.horizon-still .horizon-ring,
+.horizon-paused .horizon-ring {
+  animation-play-state: paused;
 }
 
-.art-line {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: art-draw 650ms ease-out forwards;
+@keyframes horizon-drift {
+  to { stroke-dashoffset: -1000; }
 }
 
-.art-cell {
-  opacity: 0;
-  animation: art-fade 650ms ease-out 350ms forwards;
+.orbit-only {
+  display: none;
 }
 
-@keyframes art-draw {
-  to { stroke-dashoffset: 0; }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .orbit-only {
+    display: block;
+  }
+
+  .orbit-hide {
+    display: none;
+  }
+
+  .orbit-track {
+    height: calc(100svh - var(--nav-height) + var(--orbit-steps) * 30svh);
+  }
+
+  .orbit-stage {
+    position: sticky;
+    top: var(--nav-height);
+    height: calc(100svh - var(--nav-height));
+    overflow: hidden;
+    container-type: size;
+  }
 }
 
-@keyframes art-fade {
-  to { opacity: 1; }
+.orbit-stage {
+  --cx: 0.68;
+  --cy: 0.45;
+  --rx: 0.26;
+  --ry: 0.27;
+  --tile: clamp(240px, 26cqw, 480px);
+}
+
+@media (min-width: 1280px) {
+  .orbit-stage {
+    --cx: 0.65;
+    --rx: 0.29;
+    --tile: clamp(280px, 30cqw, 480px);
+  }
+}
+
+.orbit-scrim {
+  width: calc(25rem + clamp(2rem, 4vw, 3.5rem) + 7rem);
+  background: linear-gradient(90deg, hsl(var(--background)) calc(100% - 7rem), transparent);
+}
+
+.orbit-field {
+  touch-action: pan-y;
+  perspective: 1400px;
+  cursor: grab;
+}
+
+.orbit-field[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+.orbit-tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--tile);
+  aspect-ratio: 16 / 10;
+  transform: translate3d(calc((var(--cx) + var(--c) * var(--rx)) * 100cqw - 50%), calc((var(--cy) + var(--d) * var(--ry)) * 100cqh - 50%), 0) rotateY(calc(var(--turn) * 1deg)) scale(var(--s));
+  will-change: transform, opacity;
+}
+
+.orbit-horizon {
+  --hole: min(19cqh, 12.5cqw);
+  position: absolute;
+  left: calc(var(--cx) * 100cqw);
+  top: calc(var(--cy) * 100cqh);
+  width: calc(var(--hole) * 6.6667);
+  height: calc(var(--hole) * 6.6667);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.readout-swap {
+  animation: readout-in 160ms ease-out;
+}
+
+@keyframes readout-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+
+.music-drum {
+  animation: drum-turn 6s linear infinite;
+  animation-play-state: paused;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+[data-playing="true"] .music-drum {
+  animation-play-state: running;
+}
+
+@keyframes drum-turn {
+  to { transform: rotate(360deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .art-line { animation: none; stroke-dashoffset: 0; }
-  .art-cell { animation: none; opacity: 1; }
   html { scroll-behavior: auto; }
+  .horizon-ring, .music-drum, .readout-swap { animation: none; }
 }
-
