@@ -1,0 +1,79 @@
+{
+  "id": "onboard",
+  "title": "Onboard",
+  "tagline": "Answers questions about an unfamiliar codebase and cites the file, line and commit behind each answer.",
+  "area": "product",
+  "accent": "#38BDF8",
+  "stack": [
+    "Python",
+    "SQLite",
+    "TypeScript",
+    "React",
+    "Vite"
+  ],
+  "problem": "Joining a new project means hunting for setup steps, pull request rules and a place to start. Onboard reads a local repository, pulls that information out with fixed rules and only answers from what it found. When there is no evidence, it says so.",
+  "highlights": [
+    "Extracts setup commands, contribution rules, directories and TODO markers from a local folder at a commit, stored in SQLite so the same commit gives the same evidence.",
+    "Builds a four-section brief that rejects statements without a citation, and answers free-text questions with ranked, cited evidence or abstains.",
+    "React app with a question-to-excerpts-to-answer evidence replay, source inspector, per-commit checklist and evaluation view. No model is called and retrieval stays local."
+  ],
+  "results": [
+    {
+      "label": "Question answering on 2 hand-written fixture repos (14 answerable, 4 unanswerable questions): recall of expected citations. Weights were tuned on these same questions, so this is optimistic and not a benchmark",
+      "value": "0.79",
+      "kind": "measured",
+      "source": "README.md"
+    },
+    {
+      "label": "Same run: precision of cited locations, one value per fixture",
+      "value": "0.65 and 0.66",
+      "kind": "measured",
+      "source": "README.md"
+    },
+    {
+      "label": "Same run: abstention on unanswerable questions",
+      "value": "1.00",
+      "kind": "measured",
+      "source": "README.md"
+    },
+    {
+      "label": "Lexical-overlap-only ablation: recall and precision",
+      "value": "0.29 and 0.29",
+      "kind": "measured",
+      "source": "README.md"
+    },
+    {
+      "label": "Brief setup steps and contribution rules against gold on one fixture: precision and recall",
+      "value": "1.0 and 1.0",
+      "kind": "measured",
+      "source": "README.md"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/Shmy1234/Onboard",
+    "demo": null,
+    "video": null,
+    "paper": null
+  },
+  "media": [
+    "/projects/onboard/ask-dark.png",
+    "/projects/onboard/ask-mobile.png"
+  ],
+  "status": "working-app",
+  "statusNote": "A CLI and web app for local folders with deterministic, citation-checked answers. Retrieval weights were tuned on the same small fixture question set, so these are mechanics checks. GitHub fetching, a held-out 8-repository benchmark, model summaries, Electron and Expo remain future work. The research spec and owner-authored acceptance suite remain pending.",
+  "architecture": "Repository extraction writes file evidence into SQLite. The brief builder checks citations against that store, and the question-answering path ranks evidence before returning cited answers. An exported JSON bundle powers the React demo, where the TypeScript retriever is checked against the Python implementation.",
+  "reproduction": {
+    "prerequisites": "From the repository root in Windows PowerShell, with Python and npm available:",
+    "commands": [
+      "python -m venv .venv",
+      ".venv\\Scripts\\python.exe -m pip install -r requirements-dev.txt",
+      ".venv\\Scripts\\python.exe -m pip install -e .",
+      ".\\demo.ps1"
+    ],
+    "outcome": "The script regenerates data and evaluation results from the fixture repositories, then starts the web app. On macOS or Linux, use the README’s shell setup and ./demo.sh."
+  },
+  "captions": {
+    "ask-dark.png": "The Ask view shows a cited answer beside the source excerpt.",
+    "ask-mobile.png": "The Ask view in the mobile layout."
+  }
+}

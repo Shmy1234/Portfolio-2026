@@ -1,0 +1,63 @@
+{
+  "id": "cataloglift",
+  "title": "CatalogLift",
+  "tagline": "Search for a new product catalog that has no click history yet. Import a CSV and compare search methods side by side.",
+  "area": "product",
+  "accent": "#E879F9",
+  "stack": [
+    "Python",
+    "TypeScript",
+    "React",
+    "Vite"
+  ],
+  "problem": "A small store should have working search before it has any customer data. CatalogLift compares keyword, vector and combined search on the same catalog, shows answers next to the products they come from and flags weak product listings. It runs locally.",
+  "highlights": [
+    "CSV import with column mapping and line-numbered rejections, BM25, deterministic hashed n-gram vectors and reciprocal-rank fusion, with hard price, stock and category filters.",
+    "Extractive assistant whose citations must belong to retrieved items, or the answer is refused; the model is not a live language model.",
+    "React dashboard with linked ranking lanes and a recorded rank-change replay, grounded answers, CSV validation and evaluation charts; no database or API key."
+  ],
+  "results": [
+    {
+      "label": "Typos in both words on a synthetic 400-item catalog (seed 1234, 64 generated queries), BM25 nDCG@10",
+      "value": "0.0422",
+      "kind": "measured",
+      "source": "README.md"
+    },
+    {
+      "label": "Same queries with typos in both words, hybrid retrieval nDCG@10",
+      "value": "0.8216",
+      "kind": "measured",
+      "source": "README.md"
+    },
+    {
+      "label": "Exact adjective-plus-noun queries, BM25 versus hybrid nDCG@10 (hybrid is lower here)",
+      "value": "0.9177 vs 0.8827",
+      "kind": "measured",
+      "source": "README.md"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/Shmy1234/CatalogLift",
+    "demo": null,
+    "video": null,
+    "paper": null
+  },
+  "media": [
+    "/projects/cataloglift/search-compare.png",
+    "/projects/cataloglift/catalog-import.png"
+  ],
+  "status": "working-app",
+  "statusNote": "Relevance labels come from the synthetic generator, so these are mechanics checks, not evidence on real shoppers or commercial impact. The hashed n-gram embedder is not a trained model. Catalogs are in memory without persistence or authentication. PostgreSQL, pgvector, a licensed dataset, a live model and an embeddable widget remain future work; see the repository verification record for browser audit coverage.",
+  "architecture": "The Python API validates imported CSV rows and keeps the active catalog in memory. BM25 and hashed n-gram indexes supply rankings that reciprocal-rank fusion merges. The React dashboard exposes import and comparison, and a separate seeded benchmark evaluates retrieval.",
+  "reproduction": {
+    "prerequisites": "From the repository root, with Node.js 22 or later, Python 3.11 or later and local port 8000 available:",
+    "commands": [
+      "node demo.mjs"
+    ],
+    "outcome": "The launcher builds the dashboard, generates a synthetic catalog and an evaluation, then starts the local API and opens the app."
+  },
+  "captions": {
+    "search-compare.png": "Lexical and hybrid rankings side by side for a misspelled query.",
+    "catalog-import.png": "The CSV mapping screen shows rejected rows with line numbers."
+  }
+}

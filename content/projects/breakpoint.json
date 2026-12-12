@@ -1,0 +1,60 @@
+{
+  "id": "breakpoint",
+  "title": "Breakpoint",
+  "tagline": "Uses service traces to decide which faults to inject, then shrinks each failure into a replayable test.",
+  "area": "systems",
+  "accent": "#FB923C",
+  "stack": [
+    "Go"
+  ],
+  "problem": "Injecting faults at random spends a limited test budget on parts of a system that may not affect anything important. Breakpoint checks whether hints from traces can surface the failures that matter, such as double charges or paid orders that never ship, earlier in that budget.",
+  "highlights": [
+    "Seeded checkout simulation with trace-shaped spans builds a dependency graph; ranked, seeded-random and exhaustive single-fault search.",
+    "Checks double charging, negative stock and paid orders that never ship; delta debugging with a deterministic replay check.",
+    "Offline dark and light HTML dashboard with dependency graph, accepted fault-reduction replay, side-by-side traces and copyable minimized reproductions."
+  ],
+  "results": [
+    {
+      "label": "Runs that found a failure, ranked / random / exhaustive (seeds 1 to 20, fixture-specific ranking hints)",
+      "value": "20/20, 19/20, 20/20",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Mean experiments to first failure, ranked / random / exhaustive (runs with a failure only)",
+      "value": "1.00, 2.21, 3.00",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Discovered failure cases minimized from 8 orders to 1 order and 1 fault (default full campaign)",
+      "value": "all 3",
+      "kind": "simulated",
+      "source": "README.md"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/Shmy1234/Breakpoint",
+    "demo": null,
+    "video": null,
+    "paper": null
+  },
+  "media": [
+    "/projects/breakpoint/report-desktop-dark.png",
+    "/projects/breakpoint/report-mobile.png"
+  ],
+  "status": "base-version",
+  "statusNote": "Faults run in an in-process fixture with deliberately planted bugs, and ranking uses fixture-specific hints, so this does not establish an advantage on real services. No real network, process crashes, Docker or OpenTelemetry SDK integration is claimed. Go fast and full verification passed with Linux Go 1.23.12. Full WCAG and assistive-technology conformance remain unverified.",
+  "architecture": "A seeded checkout simulation produces baseline spans used to build a dependency graph. The search runs isolated fault experiments and checks business invariants. It then minimizes a failing case, checks deterministic replay and exports an HTML report with JSON evidence.",
+  "reproduction": {
+    "prerequisites": "From the repository root, with Go 1.23 or later:",
+    "commands": [
+      "go run ./cmd/breakpoint demo"
+    ],
+    "outcome": "The command generates seeded results and opens artifacts/demo/index.html. For an offline preview without Go, open the checked-in demo/index.html."
+  },
+  "captions": {
+    "report-desktop-dark.png": "The dark report shows simulated fault campaign counts and the checkout dependency graph.",
+    "report-mobile.png": "The seeded fault report in the mobile layout."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "chronos",
+  "title": "Chronos",
+  "tagline": "Replays the same market under different execution assumptions to show how each one changes a strategy's simulated P&L.",
+  "area": "systems",
+  "accent": "#FACC15",
+  "stack": [
+    "Python",
+    "C++",
+    "pybind11",
+    "TypeScript",
+    "React",
+    "Vite"
+  ],
+  "problem": "A backtest that assumes every order fills instantly can look very different from one where orders wait in line. Chronos keeps the market data and the strategy fixed and changes only how fills are modeled. Simulated fills are never treated as real exchange history.",
+  "highlights": [
+    "Deterministic price-time matching (limit, market, IOC, cancel, modify) on integer ticks and lots, with stable book hashing and a seeded synthetic order-flow generator.",
+    "Three virtual fill models with latency, arrival-sequence and queue-volume assumptions, driven by a Python Strategy protocol.",
+    "React replay dashboard with timeline, depth ladder, trade tape and JSON import and export; C++ matching sources and a pybind11 adapter are included but uncompiled locally."
+  ],
+  "results": [
+    {
+      "label": "Seed 7, 8,000 synthetic events: optimistic model (0 us latency, modeled), fills and P&L in ticks x lots",
+      "value": "943 fills, P&L 248",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Same run: realistic model (100 us latency, modeled)",
+      "value": "187 fills, P&L -627",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Same run: pessimistic model (500 us latency, modeled)",
+      "value": "348 fills, P&L -1055",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Optimistic minus pessimistic P&L across 8 seeds, 20,000 synthetic events per seed; positive on every seed, not a profitability claim",
+      "value": "3,162 to 6,091 ticks x lots",
+      "kind": "simulated",
+      "source": "docs/video-notes.md"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/Shmy1234/Chronos",
+    "demo": null,
+    "video": null,
+    "paper": null
+  },
+  "media": [
+    "/projects/chronos/replay.png",
+    "/projects/chronos/replay-mobile.png"
+  ],
+  "status": "working-app",
+  "statusNote": "Synthetic single-instrument data only: no exchange sample, fees, market impact or live trading, and no profitability claim. Native engine performance is not measured by the Python showcase. The dashboard supports keyboard replay and both themes, with browser and axe tests. Electron, hosting and research-spec approval remain outside this slice.",
+  "architecture": "A seeded generator writes a market-event CSV that the deterministic Python scheduler replays. The reference Python order book and optional C++ backend share that scheduler and broker. Model comparisons, state hashes and sampled frames feed a React replay dashboard.",
+  "reproduction": {
+    "prerequisites": "From the repository root, with Node.js 22.12 or later and Python 3.11 or later:",
+    "commands": [
+      "npm run demo"
+    ],
+    "outcome": "The launcher opens the replay dashboard with the bundled seed 7 report. Use npm run demo -- --generate-only to regenerate the synthetic event log and comparison JSON."
+  },
+  "captions": {
+    "replay.png": "The replay console shows generated model results, the event timeline, order book depth and trades.",
+    "replay-mobile.png": "The market replay console in the mobile layout."
+  }
+}

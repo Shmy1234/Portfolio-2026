@@ -1,0 +1,60 @@
+{
+  "id": "rota",
+  "title": "Rota",
+  "tagline": "Offline-first shift scheduling for a small cafe. A shift only shows as confirmed after the server has checked it.",
+  "area": "product",
+  "accent": "#A3E635",
+  "stack": [
+    "JavaScript",
+    "Node.js",
+    "Fastify",
+    "TypeScript",
+    "React",
+    "Vite"
+  ],
+  "problem": "Staff claim and swap shifts from their phones, often without signal. Ordinary offline sync merges conflicting edits quietly, so two people can both get the last slot or someone ends up on overlapping shifts. Rota keeps those actions pending until the server confirms or rejects them.",
+  "highlights": [
+    "Local-first replicas: actions go to a durable local log first, and non-exclusive edits merge deterministically with hybrid logical clocks.",
+    "Exclusive actions such as claim, assign and swap stay pending until the server ledger confirms or rejects them with a specific reason; sync is idempotent.",
+    "React schedule and two-phone conflict replay drive real replicas against the HTTP server. Only the disconnect is simulated: the first phone to reconnect wins, and the other receives capacity_full."
+  ],
+  "results": [
+    {
+      "label": "Engine acceptance tests passing, including 200 randomized offline histories that converge with no hard-constraint violation (seeded histories, in-memory ledger)",
+      "value": "14 of 14",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Concurrent claim race over HTTP, two offline clients and one slot (in-process server)",
+      "value": "one confirmed, one rejected capacity_full",
+      "kind": "measured",
+      "source": "README.md"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/Shmy1234/Rota",
+    "demo": null,
+    "video": null,
+    "paper": null
+  },
+  "media": [
+    "/projects/rota/schedule-desktop-dark.png",
+    "/projects/rota/schedule-mobile-dark.png"
+  ],
+  "status": "working-app",
+  "statusNote": "The 14 engine acceptance tests pass on seeded, in-memory histories. The server keeps an in-memory ledger with optional append-only file journaling. Schedule generation, OR-Tools, PostgreSQL and Expo screens are unbuilt; 11 server and 10 solver/publish acceptance tests remain expected failures. The companion claim workflow is tested in Node, with no real-device evidence. Browser replicas use localStorage; offline mode is a transport toggle plus real network failures. Demo logins are fixtures, not production auth.",
+  "architecture": "The browser stores scheduling changes in a local operation log. On reconnect, a Fastify API submits operations to an ordered server ledger. The shared scheduling core applies the constraints, and the ledger records outcomes in an append-only journal.",
+  "reproduction": {
+    "prerequisites": "From the repository root, with Node.js 26 or later:",
+    "commands": [
+      "npm install",
+      "npm run demo"
+    ],
+    "outcome": "The demo starts the API and web app with a seeded café schedule. Sign in as Maya or open #/demo to try the two-phone conflict scenario."
+  },
+  "captions": {
+    "schedule-desktop-dark.png": "The manager’s schedule shows open barista slots and a pending offline assignment.",
+    "schedule-mobile-dark.png": "The dark week grid in the mobile layout."
+  }
+}

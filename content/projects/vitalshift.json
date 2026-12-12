@@ -1,0 +1,80 @@
+{
+  "id": "vitalshift",
+  "title": "VitalShift",
+  "tagline": "Tests whether an early-warning model learns patient health or just how often one hospital takes measurements.",
+  "area": "ai-ml",
+  "accent": "#2DD4BF",
+  "stack": [
+    "Python",
+    "NumPy",
+    "scikit-learn"
+  ],
+  "problem": "How often a hospital measures a patient is a signal in itself. A model can learn that frequent checks mean trouble, then fail at a hospital with different habits. VitalShift builds synthetic hospitals with the same underlying physiology but different measurement schedules, and measures how much the model loses between them. Research use only.",
+  "highlights": [
+    "Synthetic patients with a hidden severity trajectory; each site is defined purely by its observation policy.",
+    "Leakage-safe features, patient-level splits, and every train-site by test-site pair over 10 seeds with AUROC, calibration error and bootstrap intervals.",
+    "Static dashboard with paired measurement-schedule replay on the same hidden physiology, cross-site matrix, linked ROC/calibration inspector and standard vs policy-randomized training."
+  ],
+  "results": [
+    {
+      "label": "AUROC drop at other sites, trained at dense site B: standard versus policy-randomized (seed 1234, 10 seeds, synthetic)",
+      "value": "+0.096 vs +0.058",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Drop removed by randomization (paired, 95% interval) at B, where the interval excludes zero",
+      "value": "+0.037 (0.003 to 0.072)",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Same at site A, where the interval includes zero",
+      "value": "+0.009 (-0.005 to 0.026)",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Same at site C, whose in-site AUROC is weakest (0.584), so its drop is negative",
+      "value": "+0.057 (0.013 to 0.111)",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Full study run time on a laptop, 10 seeds",
+      "value": "about 6 s",
+      "kind": "measured",
+      "source": "README.md"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/Shmy1234/VitalShift",
+    "demo": null,
+    "video": null,
+    "paper": null
+  },
+  "media": [
+    "/projects/vitalshift/dashboard-dark.png",
+    "/projects/vitalshift/dashboard-mobile.png"
+  ],
+  "status": "working-app",
+  "statusNote": "Synthetic evidence only, with weak signal (in-site AUROC 0.58 to 0.68), placeholder sites and logistic regression. LightGBM, GRU, abstention analysis, clinical validation and hosting remain future work. Desktop light/dark and mobile layouts were checked locally; this does not establish full accessibility conformance or medical usefulness.",
+  "architecture": "A physiology simulator generates hidden patient severity and signals. Site-specific measurement policies determine which signals are observed. Patient-split features feed standard and policy-randomized models, and the study writes cross-site results and confidence intervals to a static dashboard.",
+  "reproduction": {
+    "prerequisites": "From the repository root in Windows PowerShell, with Python available:",
+    "commands": [
+      "python -m venv .venv",
+      ".venv/Scripts/python -m pip install -r requirements-dev.txt",
+      "$env:PYTHONPATH = \"src\"",
+      "$env:APP_ENV = \"development\"",
+      "$env:LOG_LEVEL = \"info\"",
+      "$env:RANDOM_SEED = \"1234\"",
+      ".venv/Scripts/python -m vitalshift.demo --open"
+    ],
+    "outcome": "The demo runs the synthetic study and writes artifacts/demo/study.json and a self-contained HTML dashboard."
+  },
+  "captions": {
+    "dashboard-dark.png": "The observation research lab pairs measurement schedules on the same trajectory and shows cross-site transfer results.",
+    "dashboard-mobile.png": "The results dashboard in the dark mobile layout."
+  }
+}

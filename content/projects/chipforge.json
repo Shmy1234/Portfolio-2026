@@ -1,0 +1,92 @@
+{
+  "id": "chipforge",
+  "title": "ChipForge",
+  "tagline": "A cycle-level simulator and cost model for exploring INT8 systolic-array accelerator designs.",
+  "area": "hardware",
+  "accent": "#F97316",
+  "stack": [
+    "Python"
+  ],
+  "problem": "Choosing an accelerator design means trading off speed, memory traffic, area and energy, and quick formulas are only useful if they agree with slower simulation. ChipForge fits a cost model on 12 simulated designs, tests it on 36 others and refuses to rank designs when the error is too high.",
+  "highlights": [
+    "Seeded synthetic INT8 network with an integer Python reference and an output-stationary systolic-array simulator with tiling, scratchpad residency and traffic counts.",
+    "Sweeps 48 configurations, extracts the exhaustive Pareto front over cycles, area and energy, and plots a roofline.",
+    "Partial-tile residency model fitted on 12 configurations and checked on 36 with a 10% gate; linked calibration diagnostics and a conceptual PE-array flow explicitly labeled not RTL."
+  ],
+  "results": [
+    {
+      "label": "Configurations simulated; Pareto front size over simulated cycles, estimated area and modeled energy (seed 1234, synthetic workload, Python simulator, not RTL)",
+      "value": "48; front 17",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Simulated cycle range across the design space",
+      "value": "259 to 2,076",
+      "kind": "simulated",
+      "source": "README.md"
+    },
+    {
+      "label": "Smallest area, 2x2 array with 128 B scratchpad (arbitrary units from a linear estimate)",
+      "value": "1,156 a.u.",
+      "kind": "estimated",
+      "source": "README.md"
+    },
+    {
+      "label": "Lowest energy, 4x16 array with 512 B scratchpad (uncalibrated per-operation constants)",
+      "value": "33,622 pJ",
+      "kind": "modeled",
+      "source": "README.md"
+    },
+    {
+      "label": "Improved model held-out maximum / mean cycle error on the bus-aligned workload (36 configurations; compared against the Python simulator)",
+      "value": "0.0% / 0.0%; 10% gate passes",
+      "kind": "modeled",
+      "source": "README.md"
+    },
+    {
+      "label": "Non-bus-aligned workload (13, 19, 7), improved model maximum / mean error on held-out configurations",
+      "value": "1.03% / 0.55%",
+      "kind": "modeled",
+      "source": "README.md"
+    },
+    {
+      "label": "Coarse v1 baseline held-out maximum / mean cycle error on the aligned workload; rejected by the calibration gate",
+      "value": "31.9% / 11.8%",
+      "kind": "modeled",
+      "source": "README.md"
+    },
+    {
+      "label": "Improved model-driven Pareto front coverage on the bus-aligned workload; compared against the Python simulator, not hardware",
+      "value": "100.0% (17 of 17)",
+      "kind": "modeled",
+      "source": "README.md"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/Shmy1234/ChipForge",
+    "demo": null,
+    "video": null,
+    "paper": null
+  },
+  "media": [
+    "/projects/chipforge/dashboard-desktop-dark.png",
+    "/projects/chipforge/dashboard-mobile.png"
+  ],
+  "status": "base-version",
+  "statusNote": "Research prototype: the Python simulator and dashboard run locally. On the default bus-aligned workload the improved model matches the Python simulator; the non-aligned workload exposes a non-zero residual. Neither comparison validates RTL or hardware. C runtime, SystemVerilog RTL, cocotb, Verilator and Yosys integration remain planned; area and energy are placeholder estimates and models, with no synthesis result.",
+  "architecture": "A seeded generator supplies synthetic workloads to an integer reference and a cycle-stepped array simulator. Simulated cycles and traffic feed a cost model, which ranks designs only when it passes the held-out error gate. The report drives the static dashboard.",
+  "reproduction": {
+    "prerequisites": "From the repository root in Windows PowerShell, with Python 3.11 or later:",
+    "commands": [
+      "py -3 -m venv .venv",
+      "& .\\.venv\\Scripts\\python.exe -m pip install -e .",
+      "& .\\.venv\\Scripts\\python.exe -m chipforge demo"
+    ],
+    "outcome": "The demo simulates the design space, writes the dashboard files and opens the page. Add --no-open to generate the files without opening a browser."
+  },
+  "captions": {
+    "dashboard-desktop-dark.png": "The design-space dashboard shows the selected configuration, roofline and calibration diagnostics.",
+    "dashboard-mobile.png": "The design-space dashboard in the mobile layout."
+  }
+}

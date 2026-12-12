@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "next lint",
-    "test:content": "node --test tests/portfolio-page.test.mjs",
+    "test:content": "node --test tests/projects-content.test.mjs tests/portfolio-page.test.mjs",
     "start": "next start"
   },
   "dependencies": {

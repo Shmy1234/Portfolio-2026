@@ -1,0 +1,64 @@
+{
+  "id": "sensorlake",
+  "title": "SensorLake",
+  "tagline": "Pulls time-aligned training data out of robot recordings without decoding the whole file.",
+  "area": "systems",
+  "accent": "#818CF8",
+  "stack": [
+    "Rust",
+    "Apache Arrow",
+    "TypeScript",
+    "React",
+    "Python"
+  ],
+  "problem": "Cameras, IMUs and lidar record at different rates on clocks that disagree. SensorLake indexes an MCAP recording once, reads only the chunks a time window needs and returns an Arrow table that marks gaps and reused frames.",
+  "highlights": [
+    "Rust engine with a seeded recording generator (JPEG camera, JSON IMU, XYZI lidar, zstd, CRCs), a deterministic temporal index and selective chunk reads.",
+    "Nearest and bounded linear alignment with per-topic clock offsets, explicit missing values and reported frame reuse; Arrow IPC output plus a JSON I/O report.",
+    "React inspector separates timestamp-based query estimates from recorded Rust CLI chunk replays, with missing/reused rows, exportable query specs and measured benchmark results."
+  ],
+  "results": [
+    {
+      "label": "2.0 s window on a generated 60 s recording, indexed query median versus full-scan median (seed 7, release build, warm cache, 30 repeats, Windows x86_64)",
+      "value": "2.921 ms vs 48.821 ms",
+      "kind": "measured",
+      "source": "README.md"
+    },
+    {
+      "label": "Same case: share of data decompressed relative to a full scan; output identical",
+      "value": "5.06%",
+      "kind": "measured",
+      "source": "README.md"
+    },
+    {
+      "label": "Near-full 59.9 s window, indexed versus full scan (selective decoding gives no gain here)",
+      "value": "74.443 ms vs 66.985 ms",
+      "kind": "measured",
+      "source": "README.md"
+    }
+  ],
+  "links": {
+    "repo": "https://github.com/Shmy1234/SensorLake",
+    "demo": null,
+    "video": null,
+    "paper": null
+  },
+  "media": [
+    "/projects/sensorlake/overview-dark.png",
+    "/projects/sensorlake/overview-mobile.png"
+  ],
+  "status": "working-app",
+  "statusNote": "One generated seed on one machine, not the multi-seed protocol in the spec. Peak memory and cold-cache performance are unmeasured; latency excludes Arrow serialization and the baseline shares alignment code. Full-recording queries can be slower than a scan. Chrome and axe checks cover desktop/mobile views in both themes; manual assistive-technology testing remains separate. Python SDK, licensed public recording and notebook remain future work.",
+  "architecture": "The Rust CLI generates a seeded MCAP recording, indexes it and reads only the chunks needed for a query. The core aligns and interpolates samples before the store writes Arrow output. The browser inspector uses exported JSON to estimate alignment and can hand a query back to the CLI.",
+  "reproduction": {
+    "prerequisites": "From the repository root, with a stable Rust toolchain, a native linker and Node.js 22.12 or later:",
+    "commands": [
+      "node demo.mjs"
+    ],
+    "outcome": "The launcher builds the CLI, generates and indexes a recording, writes Arrow query output, runs the benchmark and opens the viewer. Use --viewer-only for the checked-in demo data."
+  },
+  "captions": {
+    "overview-dark.png": "The recording overview shows topic timelines, a selected window, estimated alignment coverage and measured latency.",
+    "overview-mobile.png": "The mobile recording overview with tabbed navigation."
+  }
+}
