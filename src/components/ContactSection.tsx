@@ -8,23 +8,23 @@ const contactLinks = [
 
 export function ContactSection() {
   return (
-    <section id="contact" tabIndex={-1} className="scroll-mt-nav border-t border-border">
-      <div className="mx-auto max-w-[1200px] px-5 md:px-12 py-16 md:py-24">
-        <h2 className="font-heading text-3xl md:text-[2.5rem] font-semibold text-foreground">Contact</h2>
-        <p className="text-base md:text-[17px] text-foreground/80 mt-4 leading-relaxed">
+    <section id="contact" tabIndex={-1} aria-labelledby="contact-heading" className="border-t border-border">
+      <div className="px-5 py-16 sm:px-8 lg:px-[clamp(2rem,4vw,3.5rem)] lg:py-24">
+        <h2 id="contact-heading" className="font-heading text-[2rem] text-foreground lg:text-[2.5rem]">Contact</h2>
+        <p className="mt-4 text-[17px] text-foreground leading-relaxed">
           Email is the fastest way to reach me. {profile.availability}
         </p>
 
         <dl className="mt-8 grid gap-y-4 sm:grid-cols-[8rem_1fr] text-base">
           {contactLinks.map((link) => (
             <div key={link.label} className="contents">
-              <dt className="text-muted-foreground">{link.label}</dt>
+              <dt className="font-mono text-[13px] uppercase tracking-[0.08em] text-secondary sm:pt-0.5">{link.label}</dt>
               <dd className="-mt-3 sm:mt-0 break-words">
                 <a
                   href={link.href}
                   target={link.external ? "_blank" : undefined}
                   rel={link.external ? "noopener noreferrer" : undefined}
-                  className="font-medium text-accent underline underline-offset-4 decoration-accent/40 hover:decoration-accent"
+                  className="font-medium text-accent underline decoration-border underline-offset-[6px] hover:decoration-accent"
                 >
                   {link.value}
                 </a>
@@ -33,7 +33,6 @@ export function ContactSection() {
           ))}
         </dl>
       </div>
-
     </section>
   );
 }
