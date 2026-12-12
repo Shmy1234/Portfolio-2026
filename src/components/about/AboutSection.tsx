@@ -1,4 +1,3 @@
-import profileImage from "@/assets/profile.png";
 import { awards, profile } from "@/data/portfolio";
 import { GithubContributions } from "@/components/about/GithubContributions";
 import { MusicBox } from "@/components/about/MusicBox";
@@ -29,14 +28,7 @@ export function AboutSection() {
           </div>
 
           <div>
-            <img
-              src={profileImage.src}
-              alt={`Portrait of ${profile.name}`}
-              width={96}
-              height={96}
-              className="h-24 w-24 rounded-full border border-border object-cover"
-            />
-            <dl className="mt-6 divide-y divide-border border-y border-border text-[15px]">
+            <dl className="divide-y divide-border border-y border-border text-[15px]">
               <div className="py-3">
                 <dt className="font-mono text-[12px] uppercase tracking-[0.08em] text-secondary">Education</dt>
                 <dd className="mt-1 text-foreground">
