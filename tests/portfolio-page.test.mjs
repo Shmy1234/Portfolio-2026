@@ -41,7 +41,6 @@ test("renders four experience entries in reverse chronological order", () => {
     "Inclusifai",
     "PashMotors",
   ];
-  // The bio names these companies too, so only look inside the Experience section.
   const section = page.slice(page.indexOf('id="experience"'));
   const positions = companies.map((company) => section.indexOf(company));
 
@@ -53,7 +52,7 @@ test("renders four experience entries in reverse chronological order", () => {
   assert.doesNotMatch(page, /estimated\s+\d+%|\(\d+\s+mos\)/i);
 });
 
-test("renders the approved six projects and links", () => {
+test("renders earlier projects and their links", () => {
   [
     "AccessiGo",
     "SEC Document Copilot",
@@ -95,19 +94,24 @@ const projectIds = [
   "sec-document-copilot",
 ];
 
-test("lists all 13 projects by area with the four featured first", () => {
+test("lists all 13 projects with working area filters", () => {
   const section = page.slice(page.indexOf('id="builds"'));
   projectIds.forEach((id) => {
     assert.match(section, new RegExp(`href="/${id}"`), `${id} link is missing`);
   });
-  const featured = ["onboard", "forkcache", "axiom", "dropqueue"].map((id) =>
-    section.indexOf(`href="/${id}"`),
-  );
-  assert.deepEqual([...featured].sort((a, b) => a - b), featured);
-  assert.ok(featured[3] < section.indexOf('href="/fleetsim"'));
   ["AI / ML", "Systems", "Product", "Hardware"].forEach((area) => {
     assert.match(section, new RegExp(area), `${area} group is missing`);
   });
+});
+
+test("features the four selected case studies before the full project list", () => {
+  const selected = page.slice(page.indexOf('id="work"'), page.indexOf('id="experience"'));
+  const positions = ["sensorlake", "forkcache", "onboard", "chronos"].map((id) => {
+    const position = selected.indexOf(`href="/${id}"`);
+    assert.notEqual(position, -1, `Missing selected project ${id}`);
+    return position;
+  });
+  assert.deepEqual([...positions].sort((a, b) => a - b), positions);
 });
 
 test("serves a generated page for every project and 404 for unknown ids", async () => {
@@ -117,6 +121,20 @@ test("serves a generated page for every project and 404 for unknown ids", async 
     const html = await res.text();
     assert.match(html, /https:\/\/github\.com\/Shmy1234\//);
     assert.match(html, /Status and limits/);
+    assert.match(html, /href="\/#projects"/);
+    const imagePaths = [...new Set(
+      [...html.matchAll(/src="([^"]+)"/g)]
+        .map((match) => new URL(match[1].replaceAll("&amp;", "&"), portfolioUrl))
+        .filter((url) => url.pathname === "/_next/image")
+        .map((url) => url.searchParams.get("url")),
+    )];
+    assert.ok(imagePaths.length > 0, `Missing rendered screenshots for ${id}`);
+    for (const imagePath of imagePaths) {
+      const image = await fetch(new URL(imagePath, portfolioUrl));
+      assert.equal(image.status, 200, `Missing screenshot ${imagePath}`);
+      assert.match(image.headers.get("content-type"), /^image\/png/);
+      await image.body.cancel();
+    }
     await checkShareMetadata(html, `/${id}`, id);
   }
   const missing = await fetch(new URL("/not-a-project", portfolioUrl));
